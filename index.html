@@ -152,13 +152,49 @@ body[data-card="verre"] .card{background:linear-gradient(140deg,rgba(255,255,255
 @keyframes fadeup{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 
 @media (max-width:700px){.hero{padding-top:56px}.card{flex-basis:calc(282px * var(--cs,1))}#verse .ar{font-size:23px}#verse .fr{font-size:18px}.nav{width:46px;height:46px}.nav.prev{left:8px}.nav.next{right:8px}}
+.dev{display:none!important}
+
+/* ===== Variante C · Lumière immersive ===== */
+.aurora{position:fixed;inset:-20% -10% auto;height:80vh;z-index:1;pointer-events:none;filter:blur(70px);opacity:.55;
+  background:radial-gradient(40% 50% at 30% 40%,rgba(235,207,148,.22),transparent 70%),radial-gradient(35% 45% at 70% 30%,rgba(90,120,220,.22),transparent 70%),radial-gradient(30% 40% at 50% 60%,rgba(140,90,200,.16),transparent 70%);
+  animation:aur 18s ease-in-out infinite alternate}
+@keyframes aur{to{transform:translate3d(4%,3%,0) scale(1.08)}}
+.grain{position:fixed;inset:0;z-index:1;pointer-events:none;opacity:.06;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.mini{position:relative;z-index:3;display:flex;justify-content:space-between;align-items:center;max-width:1300px;margin:0 auto;padding:26px 36px 0;font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:rgba(244,241,234,.7)}
+.mini b{font-family:'Cormorant Garamond',serif;font-size:22px;letter-spacing:.06em;text-transform:none;font-weight:600;color:#FBF6EC}
+.hero{padding-top:52px}
+h1{font-weight:400;letter-spacing:-.02em;text-shadow:0 0 60px rgba(235,207,148,.15)}
+h1 em{background:linear-gradient(90deg,#D9BE85 0%,#FFF3D6 25%,#EBCF94 50%,#FFF3D6 75%,#D9BE85 100%);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 6s linear infinite;padding-right:.08em}
+@keyframes shine{to{background-position:-200% 0}}
+.rule{width:140px;height:1px;position:relative;overflow:visible}
+.rule::after{content:"";position:absolute;left:50%;top:50%;width:7px;height:7px;transform:translate(-50%,-50%) rotate(45deg);background:#EBCF94;box-shadow:0 0 14px #EBCF94}
+.sub{font-size:13px;letter-spacing:.32em;text-transform:uppercase;color:rgba(248,244,236,.7)}
+#verse{margin-top:30px;padding:24px 40px 20px;border-radius:24px;background:linear-gradient(160deg,rgba(255,255,255,.08),rgba(255,255,255,.02));border:1px solid rgba(235,207,148,.22);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+body[data-read="voile"] .hero::before{opacity:.7}
+.car{margin-top:40px}
+.track{min-height:calc(440px * var(--cs,1) + 20px)}
+body[data-card="photo"] .card{flex-basis:calc(310px * var(--cs,1));height:calc(440px * var(--cs,1));border-radius:22px;border:1px solid rgba(255,255,255,.12);transition:transform .6s cubic-bezier(.2,.8,.2,1),border-color .4s,box-shadow .6s}
+body[data-card="photo"] .card::after{background:linear-gradient(180deg,rgba(3,4,10,0) 45%,rgba(3,4,10,.35))}
+body[data-card="photo"] .card .meta{margin:0 12px 12px;padding:18px 20px 18px!important;border-radius:16px;background:rgba(12,14,28,.42);border:1px solid rgba(255,255,255,.14);-webkit-backdrop-filter:blur(16px) saturate(150%);backdrop-filter:blur(16px) saturate(150%)}
+body[data-card="photo"] .card .title{font-size:calc(28px * var(--cs,1))}
+body[data-card="photo"] .card:hover,body[data-card="photo"] .card.active{transform:translateY(-12px) scale(1.02);border-color:rgba(235,207,148,.7);box-shadow:0 0 0 1px rgba(235,207,148,.3),0 30px 80px -20px rgba(235,207,148,.35)}
+.card .num{position:absolute;top:-1px;right:16px;font-family:'Cormorant Garamond',serif;font-size:15px;font-style:italic;color:#EBCF94}
+.card .meta{position:relative}
+.card .tag{display:block;padding-right:40px}
+.nav{top:calc(220px * var(--cs,1) - 1px)}
+.scrollhint{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;gap:10px;margin:-30px 0 40px;font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:rgba(244,241,234,.55)}
+.scrollhint i{width:1px;height:38px;background:linear-gradient(#EBCF94,transparent);animation:drop 2.2s ease-in-out infinite}
+@keyframes drop{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
 </style>
 </head>
 <body data-read="voile" data-card="photo" style="--cs:1">
 <div id="loader"><div class="hz"><div class="bs" lang="ar" dir="rtl">بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</div><div class="ln"></div></div></div>
 <div id="bgFix" aria-hidden="true"><div id="bgWrap"><div class="bg" id="bgA"></div><div class="bg" id="bgB"></div></div><canvas id="stars"></canvas><div id="shade"></div></div>
 
+<div class="aurora" aria-hidden="true"></div><div class="grain" aria-hidden="true"></div>
 <div class="page">
+<div class="mini reveal d1"><b>Daawa</b><span>FR · العربية</span></div>
 <section class="hero">
 <h1 class="serif reveal d1">Preuves de la véracité de <em>l'islam</em></h1>
 <div class="rule reveal d2"></div>
@@ -171,6 +207,7 @@ body[data-card="verre"] .card{background:linear-gradient(140deg,rgba(255,255,255
 <div class="viewport"><div class="track" id="track"></div></div>
 <button class="nav next" type="button" id="next" aria-label="Catégorie suivante"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 5l7 7-7 7"/></svg></button>
 </section>
+<div class="scrollhint reveal d3"><i></i>Découvrir</div>
 </div>
 
 <div class="dev" id="dev">
@@ -355,11 +392,11 @@ function start() {
 
 /* ---------- Cartes ×3 pour la boucle ---------- */
 const FB = ", radial-gradient(circle at 30% 25%, #3b4f8a, #121a33 60%, #070a14)";
-const cardHTML = c => `
+const cardHTML = (c, i) => `
 <a href="#${c.id}" class="card" data-cat="${c.id}">
   <div class="thumb" style="background-image:url('${c.thumb}')${FB}"></div>
   <div class="meta">
-    <span class="tag">${c.tag}</span>
+    <span class="num">${String(i+1).padStart(2,"0")}</span><span class="tag">${c.tag}</span>
     <span class="title">${c.title}<span class="arrow" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span>
     <div class="more"><div><p class="hook">${c.hook}</p><p class="subs">${c.subs} · ${c.time}</p></div></div>
   </div>
