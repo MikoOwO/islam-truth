@@ -1,0 +1,30 @@
+name: Déploiement VPS
+
+on:
+  push:
+    branches: [landing-youssef]
+  workflow_dispatch:
+
+concurrency: deploy-vps-ba
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      # La clé VPS_SSH_KEY_BA est bridée côté serveur (command= dans authorized_keys) :
+      # elle reçoit une archive tar, refuse une archive sans index.html,
+      # puis remplace /var/www/daawa-ba.zaanouni.com d'un coup.
+      - name: Envoi sur le VPS
+        env:
+          SSH_KEY: ${{ secrets.VPS_SSH_KEY_BA }}
+        run: |
+          mkdir -p ~/.ssh
+          printf '%s\n' "$SSH_KEY" > ~/.ssh/deploy_key
+          chmod 600 ~/.ssh/deploy_key
+          echo "daawa-ba.zaanouni.com ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIPe8i+801u27fCbR5k4Zup63eaYwqr1QD/d/fpX8AB+o" > ~/.ssh/known_hosts
+          tar -cz --exclude=.git --exclude=.github . | ssh -i ~/.ssh/deploy_key -o BatchMode=yes root@daawa-ba.zaanouni.com
+
+      - name: Vérification en ligne
+        run: test "$(curl -sf https://daawa-ba.zaanouni.com/ | sha256sum)" = "$(sha256sum < index.html)"
