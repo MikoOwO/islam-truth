@@ -10,6 +10,9 @@
 <style>
 *{box-sizing:border-box}
 html{background:#050d14}
+/* Une partie à la fois : l'écran s'arrête toujours pile sur une partie */
+html.pas{scroll-snap-type:y mandatory}
+.pas .ouverture,.pas section{height:100vh;height:100svh;scroll-snap-align:start;scroll-snap-stop:always}
 body{margin:0;color:#F3F8FB;font-family:'Mona Sans',system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
 a{color:inherit;text-decoration:none}
 :focus-visible{outline:2px solid #A9DDF2;outline-offset:4px}
@@ -23,7 +26,7 @@ a{color:inherit;text-decoration:none}
 /* La mer s'assombrit à mesure qu'on descend */
 #f-abysse{overflow:hidden}
 #f-abysse i{position:absolute;left:0;right:0;top:0;height:260%;background:url(scientifique/fond/rayons.webp) 50% 0/max(100%,1100px) 60% no-repeat,radial-gradient(60% 22% at 50% 0,rgba(214,246,250,.6),transparent),linear-gradient(180deg,#2f9db3 0,#136483 16%,#083a58 34%,#031a2c 55%,#01070d 80%)}
-#f-embryon{object-position:50% 30%}#f-neurones{object-position:50% 40%}
+#f-embryon{object-position:50% 30%}#f-galaxies{object-position:50% 20%}#f-cascade{object-position:52% 60%}#f-soleil{object-position:26% 40%}#f-aube{object-position:40% 40%}
 #voile{opacity:1!important;background:linear-gradient(180deg,rgba(4,12,19,.34),rgba(4,12,19,.06) 45%,rgba(4,12,19,.4))}
 
 .contenu{position:relative}
@@ -38,55 +41,66 @@ h1{margin:0;font-stretch:104%;letter-spacing:-.045em;font-weight:800;font-size:c
 /* Une partie par écran, la carte posée en bas de la photo */
 section{min-height:100vh;min-height:100svh;display:flex;align-items:flex-end;justify-content:center;padding:80px 24px 11vh}
 .p{display:grid;grid-template-columns:1fr 28px 1fr;gap:6px 26px;align-items:start;width:100%;max-width:1040px;font:inherit;color:inherit;text-align:left;background:rgba(6,18,28,.84);border:0;border-radius:0;padding:28px 32px 30px;cursor:pointer;transition:background .25s}
-.p:hover{background:rgba(15,42,60,.93)}
+section[data-id]{cursor:pointer}
+section[data-id]:hover .p{background:rgba(15,42,60,.93)}
 .p b{grid-column:1/-1;margin-bottom:12px;font-weight:700;letter-spacing:-.025em;font-size:clamp(25px,2.7vw,36px);line-height:1.1;text-wrap:balance}
 .p .d{display:block;font-size:14px;font-weight:600;color:#A9DDF2}
 .p .t{display:block;margin-top:6px;font-size:17px;line-height:1.5;color:#E6EFF4}
 .p .fl{align-self:center;color:#A9DDF2}
-.note{margin:0;padding:0 24px 40px;text-align:center;font-size:14px;color:#C9D8E0}
-.note a{text-decoration:underline;text-underline-offset:3px}
+.plus{grid-column:1/-1;justify-self:start;margin-top:16px;padding:13px 22px;background:#fff;color:#07131c;font-size:16px;font-weight:600;transition:background .25s}
+section[data-id]:hover .plus{background:#A9DDF2}
+.note{position:absolute;left:0;right:0;bottom:0;margin:0;padding:0 24px 28px;text-align:center;font-size:14px;color:#C9D8E0}
+
+.fin{position:relative;flex-direction:column;align-items:center;justify-content:flex-start;text-align:center;padding-top:16vh}
+h2{margin:0;font-weight:700;letter-spacing:-.03em;font-size:clamp(36px,4.4vw,58px);line-height:1.05}
+.fin .voir{margin-top:26px}
 
 /* Lecture */
-dialog{border:0;border-radius:0;padding:0;margin:auto;color:#E6EFF4;background:#0c1c28;overscroll-behavior:contain}
+dialog{width:min(720px,100%);max-width:100%;max-height:90vh;max-height:90dvh;margin:auto;padding:0;border:0;border-radius:0;background:#0c1c28;color:#E6EFF4;overflow:auto;overscroll-behavior:contain}
 dialog::backdrop{background:rgba(2,8,13,.76)}
-#lire{width:min(760px,100%);max-width:100%;max-height:90vh;max-height:90dvh;overflow:auto}
-.lecture{padding:36px 42px 42px;font-size:17px;line-height:1.68}
-.lecture h3{margin:0 56px 24px 0;color:#fff;font-weight:700;letter-spacing:-.025em;font-size:clamp(25px,3.4vw,34px);line-height:1.12;text-wrap:balance}
+.lecture{padding:34px 38px 40px;font-size:17px;line-height:1.7}
+.lecture h3{margin:0 56px 22px 0;color:#fff;font-weight:700;letter-spacing:-.025em;font-size:clamp(25px,3.4vw,34px);line-height:1.12;text-wrap:balance}
 .lecture p{margin:0 0 16px}
-.lecture a{color:#A9DDF2;text-decoration:underline;text-underline-offset:3px}
-.lecture sup{line-height:0}.lecture sup a{padding:0 1px;text-decoration:none;font-weight:600}
-.lecture .verset{margin:4px 0 22px;padding:20px 22px;background:rgba(169,221,242,.1);font-size:19px;line-height:1.5;color:#fff}
+.lecture a{text-decoration:underline;text-underline-offset:3px}
+blockquote{margin:0 0 22px;padding:20px 22px;border-radius:10px;background:rgba(169,221,242,.1)}
+blockquote+blockquote{margin-top:-10px}
+.lecture .ar{margin:0 0 8px;font-family:Amiri,serif;direction:rtl;font-size:25px;line-height:1.9;color:#fff;text-wrap:balance}
+.lecture .cit{margin:0;font-weight:500;font-size:19px;line-height:1.5;text-wrap:pretty}
+.lecture .source{margin:10px 0 0;font-size:14px;line-height:1.5;color:#A9DDF2}
+figure{margin:24px 0 26px}
+figure svg{display:block;width:100%;height:auto;background:#07131c;border-radius:10px}
+figure text{font:600 13px 'Mona Sans',system-ui,sans-serif;fill:#fff}
+figure .f{font-weight:500;font-size:12px;fill:#A9DDF2}figure .n{fill:#07131c}
+figcaption{margin-top:10px;font-size:14px;line-height:1.5;color:#BCCDD7}
+.lecture h4{margin:34px 0 12px;color:#fff;font-size:20px;line-height:1.3;letter-spacing:-.015em}.lecture h3+h4{margin-top:0}
+.lecture ul{margin:0 0 16px;padding-left:20px}.lecture li{margin:0 0 8px}.lecture li::marker{color:#A9DDF2}
+.plus i{font-style:normal;font-weight:500}
+/* Article d'islam-guide */
+.article sup{line-height:0}.article sup a{padding:0 1px;text-decoration:none;font-weight:600}.article a{color:#A9DDF2}
+.article .verset{margin:4px 0 22px;padding:20px 22px;background:rgba(169,221,242,.1);font-size:19px;line-height:1.5;color:#fff}
 .verset b{font-weight:500}.orn{font-family:Amiri,serif;color:#A9DDF2}
-.lecture .puces{padding-left:22px}.puce{font-size:9px;vertical-align:middle;margin-left:-20px;margin-right:8px;color:#A9DDF2}
-.lecture .dit{margin-top:30px}
-figure{margin:6px 0 26px}
-figure div{display:flex;justify-content:center;background:#fff;padding:14px;margin:0 0 10px}
-figure p+div{margin-top:10px}
-figure img,.cote img{display:block;max-width:100%;height:auto}
-.zoom{cursor:zoom-in}
-.lecture .leg{margin:0;font-size:14px;line-height:1.5;color:#BCCDD7}
-.cote{float:right;margin:4px 0 14px 22px;padding:8px;background:#fff}
-.lecture .suite{clear:both;margin:30px 0}.suite b{font-weight:600}
-.lecture .suite a{display:inline-block;padding:14px 20px;background:#A9DDF2;color:#07131c;text-decoration:none;line-height:1.35}
-.lecture .suite a:hover{background:#fff}
-.lecture .pieds{margin:0 0 8px;font-size:15px}
-.lecture .pied{margin:0 0 6px;font-size:14px;line-height:1.5;color:#BCCDD7}
-.lecture .pied>a:last-child{padding:0 8px;text-decoration:none}
-.lecture .origine{margin:26px 0 0;font-size:16px}
+.article figure{margin:6px 0 26px}.article figure div{display:flex;justify-content:center;background:#fff;padding:14px;margin:0 0 10px}.article figure p+div{margin-top:10px}
+.article figure img{display:block;max-width:100%;height:auto}.zoom{cursor:zoom-in}
+.article .leg{margin:0;font-size:14px;line-height:1.5;color:#BCCDD7}
+.article .suite{margin:30px 0}.article .pieds{margin:0 0 8px;font-size:15px}
+.article .pied{margin:0 0 6px;font-size:14px;line-height:1.5;color:#BCCDD7}.article .pied>a:last-child{padding:0 8px;text-decoration:none}
+.article .origine{margin:26px 0 0;font-size:16px}
+#grand{width:auto;background:#fff;max-width:96vw;max-height:94vh;cursor:zoom-out}
+#grand img{display:block;width:min(900px,96vw);height:auto;max-height:94vh;object-fit:contain}
+.sources{margin-top:28px;font-size:14px;line-height:1.5;color:#BCCDD7}
+.lecture .sources h4{margin:0 0 6px;font-size:14px;letter-spacing:0}.lecture .sources ul{margin:0;padding:0;list-style:none}.lecture .sources li{margin:0;padding:4px 0}
 .fermer{position:sticky;z-index:1;float:right;top:14px;margin:14px 14px 0 0;width:44px;height:44px;border-radius:50%;border:0;background:#1b3546;color:#fff;cursor:pointer;display:grid;place-items:center}
 .fermer:hover{background:#A9DDF2;color:#07131c}
-#grand{background:#fff;max-width:96vw;max-height:94vh;cursor:zoom-out}
-#grand img{display:block;width:min(900px,96vw);height:auto;max-height:94vh;object-fit:contain}
 
 @media(max-width:700px){
   .retour{left:20px;top:10px}
   #fond #f-terre{top:-26%;height:126%}
   section{padding:70px 14px 8vh}
-  .p{grid-template-columns:1fr;gap:16px;padding:22px 20px 24px}.p b{margin:0}.p .fl{display:none}
-  .p>span+.fl+span{padding-top:16px;border-top:1px solid rgba(169,221,242,.3)}
+  .p{grid-template-columns:1fr;gap:14px;padding:20px}.p b,.plus{margin:0}.p .fl{display:none}
+  .p>span+.fl+span{padding-top:14px;border-top:1px solid rgba(169,221,242,.3)}
   .p .t{font-size:16px}
   .lecture{padding:26px 20px 32px}
-  .cote{float:none;display:flex;justify-content:center;margin:14px 0}
+  .fin{padding-top:14vh}
 }
 </style>
 </head>
@@ -94,12 +108,15 @@ figure img,.cote img{display:block;max-width:100%;height:auto}
 <div id="fond" aria-hidden="true">
   <img id="f-voielactee" src="images/voielactee.webp" alt="">
   <img id="f-nebuleuse" data-src="images/nebuleuse.webp" alt="">
+  <img id="f-galaxies" data-src="scientifique/fond/galaxies.webp" alt="">
   <img id="f-landes" data-src="images/landes.webp" alt="">
   <img id="f-sommets" data-src="images/sommets.webp" alt="">
+  <img id="f-cascade" data-src="images/cascade.webp" alt="">
+  <img id="f-soleil" data-src="images/soleil.webp" alt="">
   <img id="f-plage" data-src="images/plage.webp" alt="">
   <div id="f-abysse"><i></i></div>
   <img id="f-embryon" data-src="scientifique/fond/embryon.jpg" alt="">
-  <img id="f-neurones" data-src="scientifique/fond/neurones.jpg" alt="">
+  <img id="f-aube" data-src="images/aube.webp" alt="">
   <img id="f-terre" data-src="images/terre.webp" alt="">
   <div id="voile"></div>
 </div>
@@ -111,132 +128,14 @@ figure img,.cote img{display:block;max-width:100%;height:auto}
   <p class="hook">Des versets du VIIe siècle, face à ce que la science a observé depuis.</p>
   <a class="voir" href="#preuves">Voir les preuves</a>
 </header>
-<main id="preuves">
-<section data-fond="nebuleuse"><button class="p" data-id="c" lang="en"><b>The Quran on the Origin of the Universe</b><span><span class="d">Quran, 41:11</span><span class="t">Then He turned to the heaven when it was smoke...</span></span><svg class="fl" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg><span><span class="d">Modern cosmology</span><span class="t">at one point in time, the whole universe was nothing but a cloud of ‘smoke’ (i.e. an opaque highly dense and hot gaseous composition).</span></span></button></section>
-<section data-fond="landes"><button class="p" data-id="g" lang="en"><b>The Quran on Clouds</b><span><span class="d">Quran, 24:43</span><span class="t">Have you not seen how God makes the clouds move gently, then joins them together, then makes them into a stack, and then you see the rain come out of it....</span></span><svg class="fl" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg><span><span class="d">Meteorology</span><span class="t">When the small clouds join together, updrafts within the larger cloud increase.</span></span></button></section>
-<section data-fond="sommets"><button class="p" data-id="b" lang="en"><b>The Quran on Mountains</b><span><span class="d">Quran, 78:6-7</span><span class="t">Have We not made the earth as a bed, and the mountains as pegs?</span></span><svg class="fl" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg><span><span class="d">Earth sciences</span><span class="t">Modern earth sciences have proven that mountains have deep roots under the surface of the ground</span></span></button></section>
-<section data-fond="plage"><button class="p" data-id="e" lang="en"><b>The Quran on Seas and Rivers</b><span><span class="d">Quran, 55:19-20</span><span class="t">He has set free the two seas meeting together. There is a barrier between them. They do not transgress.</span></span><svg class="fl" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg><span><span class="d">Oceanography</span><span class="t">This barrier divides the two seas so that each sea has its own temperature, salinity, and density.</span></span></button></section>
-<section data-fond="abysse"><button class="p" data-id="f" lang="en"><b>The Quran on Deep Seas and Internal Waves</b><span><span class="d">Quran, 24:40</span><span class="t">It is covered by waves, above which are waves, above which are clouds. Darknesses, one above another.</span></span><svg class="fl" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg><span><span class="d">Oceanography</span><span class="t">Below a depth of 1000 meters there is no light at all.</span></span></button></section>
-<section data-fond="embryon"><button class="p" data-id="a" lang="en"><b>The Quran on Human Embryonic Development</b><span><span class="d">Quran, 23:12-14</span><span class="t">We created man from an extract of clay. Then We made him as a drop in a place of settlement, firmly fixed.</span></span><svg class="fl" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg><span><span class="d">Embryology</span><span class="t">Literally, the Arabic word alaqah has three meanings: (1) leech, (2) suspended thing, and (3) blood clot.</span></span></button></section>
-<section data-fond="neurones"><button class="p" data-id="d" lang="en"><b>The Quran on the Cerebrum</b><span><span class="d">Quran, 96:15-16</span><span class="t">No! If he does not stop, We will take him by the naseyah (front of the head), a lying, sinful naseyah (front of the head)!</span></span><svg class="fl" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg><span><span class="d">Physiology</span><span class="t">If we look into the skull at the front of the head, we will find the prefrontal area of the cerebrum</span></span></button></section>
-<section data-fond="terre"><button class="p" data-id="h" lang="en"><b>Scientists’ Comments on the Scientific Miracles in the Holy Quran</b><span><span class="d">This is the Truth</span><span class="t">The following are some comments of scientists on the scientific miracles in the Holy Quran.</span></span><svg class="fl" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg><span><span class="d">The question</span><span class="t">Could it be a coincidence that all this recently discovered scientific information from different fields was mentioned in the Quran, which was revealed fourteen centuries ago?</span></span></button></section>
-</main>
-<p class="note">Version de test. Textes en anglais, repris tels quels de <a href="https://www.islam-guide.com">www.islam-guide.com</a>.</p>
+<main id="preuves"></main>
+<section class="fin" data-fond="terre"><h2>À toi de juger</h2><a class="voir" href="prophetique.html">Voir les preuves prophétiques</a><p class="note">Version de test, en cours de relecture.</p></section>
 </div>
 
-<dialog id="lire" aria-labelledby="lire-t"><button class="fermer" aria-label="Fermer"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div class="lecture" id="lecture" lang="en"></div></dialog>
+<dialog id="lire" aria-labelledby="lire-t"><button class="fermer" aria-label="Fermer"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div class="lecture" id="lecture"></div></dialog>
 <dialog id="grand" aria-label="Image agrandie"><img alt=""></dialog>
 
-<!-- Articles complets, textes d'origine : ne rien modifier (condition de reproduction) -->
-<template id="t-c">
-<h3 id="lire-t">C) The Quran on the Origin of the Universe:</h3>
-<p>The science of modern cosmology, observational and theoretical, clearly indicates that, at one point in time, the whole universe was nothing but a cloud of ‘smoke’ (i.e. an opaque highly dense and hot gaseous composition).<sup><a id="c-bf1" href="#c-footnote1">1</a></sup> This is one of the undisputed principles of standard modern cosmology. Scientists now can observe new stars forming out of the remnants of that ‘smoke’ (see figures 10 and 11).</p>
-<figure><div><img src="scientifique/fig/ch1-1-c-img1.jpg" alt="Figure 10" width="316" height="242" loading="lazy"></div><p class="leg"><b>Figure 10:</b> A new star forming out of a cloud of gas and dust (nebula), which is one of the remnants of the ‘smoke’ that was the origin of the whole universe. (<i>The Space Atlas</i>, Heather and Henbest, p. 50.)</p></figure>
-<figure><div><a class="zoom" href="scientifique/fig/ch1-1-c-img2-big.jpg"><img src="scientifique/fig/ch1-1-c-img2.jpg" alt="Figure 11" width="350" height="320" loading="lazy"></a></div><p class="leg"><b>Figure 11:</b> The Lagoon nebula is a cloud of gas and dust, about 60 light years in diameter. It is excited by the ultraviolet radiation of the hot stars that have recently formed within its bulk. (<i>Horizons, Exploring the Universe</i>, Seeds, plate 9, from Association of Universities for Research in Astronomy, Inc.) (Click on the image to enlarge it.)</p></figure>
-<p>The illuminating stars we see at night were, just as was the whole universe, in that ‘smoke’ material. God has said in the Quran:</p>
-<p class="verset"><b><span class="orn">﴾</span>  Then He turned to the heaven when it was smoke...  <span class="orn">﴿</span> </b>(Quran, 41:11)</p>
-<p>Because the earth and the heavens above (the sun, the moon, stars, planets, galaxies, etc.) have been formed from this same ‘smoke,’ we conclude that the earth and the heavens were one connected entity. Then out of this homogeneous ‘smoke,’ they formed and separated from each other. God has said in the Quran:</p>
-<p class="verset"><b><span class="orn">﴾</span>  Have not those who disbelieved known that the heavens and the earth were one connected entity, then We separated them?...  <span class="orn">﴿</span> </b>(Quran, 21:30)</p>
-<p>Dr. Alfred Kroner is one of the world’s renowned geologists. He is Professor of Geology and the Chairman of the Department of Geology at the Institute of Geosciences, Johannes Gutenberg University, Mainz, Germany. He said: “Thinking where Muhammad came from . . . I think it is almost impossible that he could have known about things like the common origin of the universe, because scientists have only found out within the last few years, with very complicated and advanced technological methods, that this is the case.”<a id="c-bf2" href="#c-footnote2"><sup>2</sup></a> (<a href="https://www.islam-guide.com/video/kroner-1.ram">To view the RealPlayer video of this comment click here </a>). Also he said: “Somebody who did not know something about nuclear physics fourteen hundred years ago could not, I think, be in a position to find out from his own mind, for instance, that the earth and the heavens had the same origin.”<a id="c-bf3" href="#c-footnote3"><sup>3</sup></a> (<a href="https://www.islam-guide.com/video/kroner-2.ram">View the RealPlayer video of this comment </a>).</p>
-<p class="suite"><b><a data-suite="d" href="https://www.islam-guide.com/ch1-1-d.htm">Next: The Quran on the Cerebrum</a></b></p>
-<p class="pieds"><b>Footnotes:</b></p>
-<p class="pied"><span id="c-footnote1">(1)</span> <i>The First Three Minutes, a Modern View of the Origin of the Universe</i>, Weinberg, pp. 94-105. <a href="#c-bf1">↑</a></p>
-<p class="pied"><span id="c-footnote2">(2)</span> The reference for this saying is <i>This is the Truth</i> (videotape). For a copy of this videotape, please visit <a href="https://www.islam-guide.com/truth.htm">this page</a>. <a href="#c-bf2">↑</a></p>
-<p class="pied"><span id="c-footnote3">(3)</span> <i>This is the Truth</i> (videotape). <a href="#c-bf3">↑  </a></p>
-<p class="origine">The source of this article is <a href="https://www.islam-guide.com">www.islam-guide.com</a></p>
-</template>
-<template id="t-g">
-<h3 id="lire-t">G) The Quran on Clouds:</h3>
-<p>Scientists have studied cloud types and have realized that rain clouds are formed and shaped according to definite systems and certain steps connected with certain types of wind and clouds.</p>
-<p>One kind of rain cloud is the cumulonimbus cloud. Meteorologists have studied how cumulonimbus clouds are formed and how they produce rain, hail, and lightning.</p>
-<p>They have found that cumulonimbus clouds go through the following steps to produce rain:</p>
-<p class="puces"><b>1) The clouds are pushed by the wind:</b> Cumulonimbus clouds begin to form when wind pushes some small pieces of clouds (cumulus clouds) to an area where these clouds converge (see figures 17 and 18).</p>
-<figure><div><a class="zoom" href="scientifique/fig/ch1-1-g-img1-big.jpg"><img src="scientifique/fig/ch1-1-g-img1.jpg" alt="Figure 17" width="310" height="219" loading="lazy"></a></div><p class="leg"><b>Figure 17:</b> Satellite photo showing the clouds moving towards the convergence areas B, C, and D. The arrows indicate the directions of the wind. (<i>The Use of Satellite Pictures in Weather Analysis and Forecasting</i>, Anderson and others, p. 188.) (Click on the image to enlarge it.)</p></figure>
-<figure><div><a class="zoom" href="scientifique/fig/ch1-1-g-img2-big.jpg"><img src="scientifique/fig/ch1-1-g-img2.jpg" alt="Figure 18" width="298" height="253" loading="lazy"></a></div><p class="leg"><b>Figure 18:</b> Small pieces of clouds (cumulus clouds) moving towards a convergence zone near the horizon, where we can see a large cumulonimbus cloud. (<i>Clouds and Storms</i>, Ludlam, plate 7.4.) (Click on the image to enlarge it.)</p></figure>
-<p class="puces"><b>2) Joining:</b> Then the small clouds join together forming a larger cloud<sup><a id="g-bf1" href="#g-footnote1">1</a></sup> (see figures 18 and 19).</p>
-<figure><div><a class="zoom" href="scientifique/fig/ch1-1-g-img3-big.jpg"><img src="scientifique/fig/ch1-1-g-img3.jpg" alt="Figure 19" width="429" height="178" loading="lazy"></a></div><p class="leg"><b>Figure 19:</b> (A) Isolated small pieces of clouds (cumulus clouds). (B) When the small clouds join together, updrafts within the larger cloud increase, so the cloud is stacked up. Water drops are indicated by <b>·</b>. (<i>The Atmosphere</i>, Anthes and others, p. 269.) (Click on the image to enlarge it.)</p></figure>
-<p class="puces"><b>3) Stacking:</b> When the small clouds join together, updrafts within the larger cloud increase. The updrafts near the center of the cloud are stronger than those near the edges.<sup><a id="g-bf2" href="#g-footnote2">2</a></sup> These updrafts cause the cloud body to grow vertically, so the cloud is stacked up (see figures 19 (B), 20, and 21). This vertical growth causes the cloud body to stretch into cooler regions of the atmosphere, where drops of water and hail formulate and begin to grow larger and larger. When these drops of water and hail become too heavy for the updrafts to support them, they begin to fall from the cloud as rain, hail, etc.<sup><a id="g-bf3" href="#g-footnote3">3</a></sup></p>
-<figure><p class="leg"><b>Figure 20:</b> A cumulonimbus cloud. After the cloud is stacked up, rain comes out of it. (<i>Weather and Climate</i>, Bodin, p.123.)</p><div><img src="scientifique/fig/ch1-1-g-img4.jpg" alt="Figure 20" width="226" height="260" loading="lazy"></div></figure>
-<figure><div><img src="scientifique/fig/ch1-1-g-img5.jpg" alt="Figure 21" width="310" height="203" loading="lazy"></div><p class="leg"><b>Figure 21:</b> A cumulonimbus cloud. (<i>A Colour Guide to Clouds</i>, Scorer and Wexler, p. 23.)</p></figure>
-<p>God has said in the Quran:</p>
-<p class="verset"><b><span class="orn">﴾</span>  Have you not seen how God makes the clouds move gently, then joins them together, then makes them into a stack, and then you see the rain come out of it....  <span class="orn">﴿</span></b> (Quran, 24:43)</p>
-<p>Meteorologists have only recently come to know these details of cloud formation, structure, and function by using advanced equipment like planes, satellites, computers, balloons, and other equipment, to study wind and its direction, to measure humidity and its variations, and to determine the levels and variations of atmospheric pressure.<sup><a id="g-bf4" href="#g-footnote4">4</a></sup></p>
-<p>The preceding verse, after mentioning clouds and rain, speaks about hail and lightning:</p>
-<p class="verset"><b><span class="orn">﴾</span>  ....And He sends down hail from mountains (clouds) in the sky, and He strikes with it whomever He wills, and turns it from whomever He wills. The vivid flash of its lightning nearly blinds the sight.  <span class="orn">﴿</span></b> (Quran, 24:43)</p>
-<p>Meteorologists have found that these cumulonimbus clouds, that shower hail, reach a height of 25,000 to 30,000 ft (4.7 to 5.7 miles),<sup><a id="g-bf5" href="#g-footnote5">5</a></sup> like mountains, as the Quran said, <b>“...And He sends down hail from mountains (clouds) in the sky...”</b> (see figure 21 above).</p>
-<p>This verse may raise a question. Why does the verse say <b> “its lightning”</b> in a reference to the hail? Does this mean that hail is the major factor in producing lightning? Let us see what the book entitled <i>Meteorology Today</i> says about this. It says that a cloud becomes electrified as hail falls through a region in the cloud of supercooled droplets and ice crystals. <span class="cote"><img src="scientifique/fig/ch1-1-g-img6.jpg" alt="" width="200" height="273" loading="lazy"></span>As liquid droplets collide with a hailstone, they freeze on contact and release latent heat. This keeps the surface of the hailstone warmer than that of the surrounding ice crystals. When the hailstone comes in contact with an ice crystal, an important phenomenon occurs: electrons flow from the colder object toward the warmer object. Hence, the hailstone becomes negatively charged. The same effect occurs when supercooled droplets come in contact with a hailstone and tiny splinters of positively charged ice break off. These lighter positively charged particles are then carried to the upper part of the cloud by updrafts. The hail, left with a negative charge, falls towards the bottom of the cloud, thus the lower part of the cloud becomes negatively charged. These negative charges are then discharged as lightning.<sup><a id="g-bf6" href="#g-footnote6">6</a></sup> We conclude from this that hail is the major factor in producing lightning.</p>
-<p>This information on lightning was discovered recently. Until 1600 AD, Aristotle’s ideas on meteorology were dominant. For example, he said that the atmosphere contains two kinds of exhalation, moist and dry. He also said that thunder is the sound of the collision of the dry exhalation with the neighboring clouds, and lightning is the inflaming and burning of the dry exhalation with a thin and faint fire.<sup><a id="g-bf7" href="#g-footnote7">7</a></sup> These are some of the ideas on meteorology that were dominant at the time of the Quran’s revelation, fourteen centuries ago.</p>
-<p class="suite"><b><a data-suite="h" href="https://www.islam-guide.com/ch1-1-h.htm">Next: Scientists’ Comments on the Scientific Miracles in the Holy Quran</a></b></p>
-<p class="pieds"><b>Footnotes:</b></p>
-<p class="pied"><span id="g-footnote1">(1)</span> See <i>The Atmosphere</i>, Anthes and others, pp. 268-269, and <i>Elements of Meteorology</i>, Miller and Thompson, p. 141. <a href="#g-bf1">↑</a></p>
-<p class="pied"><span id="g-footnote2">(2)</span> The updrafts near the center are stronger, because they are protected from the cooling effects by the outer portion of the cloud. <a href="#g-bf2">↑</a></p>
-<p class="pied"><span id="g-footnote3">(3)</span> See <i>The Atmosphere</i>, Anthes and others, p. 269, and <i>Elements of Meteorology</i>, Miller and Thompson, pp. 141-142. <a href="#g-bf3">↑</a></p>
-<p class="pied"><span id="g-footnote4">(4)</span> See <i>Ee</i>’<i>jaz al-Quran al-Kareem fee Wasf Anwa</i>’<i> al-Riyah, al-Sohob, al-Matar</i>, Makky and others, p. 55. <a href="#g-bf4">↑</a></p>
-<p class="pied"><span id="g-footnote5">(5)</span> <i>Elements of Meteorology</i>, Miller and Thompson, p. 141. <a href="#g-bf5">↑</a></p>
-<p class="pied"><span id="g-footnote6">(6)</span> <i>Meteorology Today</i>, Ahrens, p. 437. <a href="#g-bf6">↑</a></p>
-<p class="pied"><span id="g-footnote7">(7)</span> <i>The Works of Aristotle Translated into English: Meteorologica</i>, vol. 3, Ross and others, pp. 369a-369b. <a href="#g-bf7">↑  </a></p>
-<p class="origine">The source of this article is <a href="https://www.islam-guide.com">www.islam-guide.com</a></p>
-</template>
-<template id="t-b">
-<h3 id="lire-t">B) The Quran on Mountains:</h3>
-<p>A book entitled <i>Earth</i> is a basic reference textbook in many universities around the world. One of its two authors is Professor Emeritus Frank Press. He was the Science Advisor to former US President Jimmy Carter, and for 12 years was the President of the National Academy of Sciences, Washington, DC. His book says that mountains have underlying roots.<sup><a id="b-bf1" href="#b-footnote1">1</a></sup> These roots are deeply embedded in the ground, thus, mountains have a shape like a peg (see figures 7, 8, and 9).</p>
-<figure><div><img src="scientifique/fig/ch1-1-b-img1.jpg" alt="Figure 7" width="431" height="156" loading="lazy"></div><p class="leg"><b>Figure 7:</b> Mountains have deep roots under the surface of the ground. (<i>Earth</i>, Press and Siever, p. 413.)</p></figure>
-<figure><div><a class="zoom" href="scientifique/fig/ch1-1-b-img2-big.jpg"><img src="scientifique/fig/ch1-1-b-img2.jpg" alt="Figure 8" width="429" height="203" loading="lazy"></a></div><p class="leg"><b>Figure 8:</b> Schematic section. The mountains, like pegs, have deep roots embedded in the ground. (<i>Anatomy of the Earth</i>, Cailleux, p. 220.) (Click on the image to enlarge it.)</p></figure>
-<figure><div><a class="zoom" href="scientifique/fig/ch1-1-b-img3-big.jpg"><img src="scientifique/fig/ch1-1-b-img3.jpg" alt="Figure 9" width="429" height="129" loading="lazy"></a></div><p class="leg"><b>Figure 9:</b> Another illustration shows how the mountains are peg-like in shape, due to their deep roots. (<i>Earth Science</i>, Tarbuck and Lutgens, p. 158.) (Click on the image to enlarge it.)</p></figure>
-<p>This is how the Quran has described mountains. God has said in the Quran:</p>
-<p class="verset"><b><span class="orn">﴾</span>  Have We not made the earth as a bed, and the mountains as pegs?  <span class="orn">﴿</span> </b> (Quran, 78:6-7)</p>
-<p>Modern earth sciences have proven that mountains have deep roots under the surface of the ground (see figure 9) and that these roots can reach several times their elevations above the surface of the ground.<sup><a id="b-bf2" href="#b-footnote2">2</a></sup> So the most suitable word to describe mountains on the basis of this information is the word ‘peg,’ since most of a properly set peg is hidden under the surface of the ground. The history of science tells us that the theory of mountains having deep roots was introduced only in the latter half of the nineteenth century.<sup><a id="b-bf3" href="#b-footnote3">3</a></sup></p>
-<p>Mountains also play an important role in stabilizing the crust of the earth.<sup><a id="b-bf4" href="#b-footnote4">4</a></sup> They hinder the shaking of the earth. God has said in the Quran:</p>
-<p class="verset"><b><span class="orn">﴾</span>  And He has set firm mountains in the earth so that it would not shake with you...  <span class="orn">﴿</span> </b> (Quran, 16:15)</p>
-<p>Likewise, the modern theory of plate tectonics holds that mountains work as stabilizers for the earth. This knowledge about the role of mountains as stabilizers for the earth has just begun to be understood in the framework of plate tectonics since the late 1960’s.<sup><a id="b-bf5" href="#b-footnote5">5</a></sup></p>
-<p>Could anyone during the time of the Prophet Muhammad ﷺ have known of the true shape of mountains? <span class="cote"><img src="scientifique/fig/ch1-1-b-img4.jpg" alt="" width="228" height="171" loading="lazy"></span>Could anyone imagine that the solid massive mountain which he sees before him actually extends deep into the earth and has a root, as scientists assert? A large number of books of geology, when discussing mountains, only describe that part which is above the surface of the earth. This is because these books were not written by specialists in geology. However, modern geology has confirmed the truth of the Quranic verses.</p>
-<p class="suite"><b><a data-suite="c" href="https://www.islam-guide.com/ch1-1-c.htm">Next: The Quran on the Origin of the Universe</a></b></p>
-<p class="pieds"><b>Footnotes:</b></p>
-<p class="pied"><span id="b-footnote1">(1)</span> <i>Earth</i>, Press and Siever, p. 435. Also see <i>Earth Science</i>, Tarbuck and Lutgens, p. 157. <a href="#b-bf1">↑</a></p>
-<p class="pied"><span id="b-footnote2">(2)</span> <i>The Geological Concept of Mountains in the Quran</i>, El-Naggar, p. 5. <a href="#b-bf2">↑</a></p>
-<p class="pied"><span id="b-footnote3">(3)</span> <i>The Geological Concept of Mountains in the Quran</i>, p. 5. <a href="#b-bf3">↑</a></p>
-<p class="pied"><span id="b-footnote4">(4)</span> <i>The Geological Concept of Mountains in the Quran</i>, pp. 44-45. <a href="#b-bf4">↑</a></p>
-<p class="pied"><span id="b-footnote5">(5)</span> <i>The Geological Concept of Mountains in the Quran</i>, p. 5. <a href="#b-bf5">↑  </a></p>
-<p class="origine">The source of this article is <a href="https://www.islam-guide.com">www.islam-guide.com</a></p>
-</template>
-<template id="t-e">
-<h3 id="lire-t">E) The Quran on Seas and Rivers:</h3>
-<p>Modern Science has discovered that in the places where two different seas meet, there is a barrier between them. This barrier divides the two seas so that each sea has its own temperature, salinity, and density.<sup><a id="e-bf1" href="#e-footnote1">1</a></sup> For example, Mediterranean sea water is warm, saline, and less dense, compared to Atlantic ocean water. When Mediterranean sea water enters the Atlantic over the Gibraltar sill, it moves several hundred kilometers into the Atlantic at a depth of about 1000 meters with its own warm, saline, and less dense characteristics. The Mediterranean water stabilizes at this depth<sup><a id="e-bf2" href="#e-footnote2">2</a></sup> (see figure 13).</p>
-<figure><div><a class="zoom" href="scientifique/fig/ch1-1-e-img1-big.jpg"><img src="scientifique/fig/ch1-1-e-img1.jpg" alt="Figure 13" width="429" height="192" loading="lazy"></a></div><p class="leg"><b>Figure 13:</b> The Mediterranean sea water as it enters the Atlantic over the Gibraltar sill with its own warm, saline, and less dense characteristics, because of the barrier that distinguishes between them. Temperatures are in degrees Celsius (C°). (<i>Marine Geology</i>, Kuenen, p. 43, with a slight enhancement.) (Click on the image to enlarge it.)</p></figure>
-<p>Although there are large waves, strong currents, and tides in these seas, they do not mix or transgress this barrier.</p>
-<p>The Holy Quran mentioned that there is a barrier between two seas that meet and that they do not transgress. God has said:</p>
-<p class="verset"><b><span class="orn">﴾</span>  He has set free the two seas meeting together. There is a barrier between them. They do not transgress.  <span class="orn">﴿</span></b> (Quran, 55:19-20)</p>
-<p>But when the Quran speaks about the divider between fresh and salt water, it mentions the existence of “a forbidding partition” with the barrier. God has said in the Quran:</p>
-<p class="verset"><b><span class="orn">﴾</span>  He is the one who has set free the two kinds of water, one sweet and palatable, and the other salty and bitter. And He has made between them a barrier and a forbidding partition.  <span class="orn">﴿</span></b> (Quran, 25:53)</p>
-<p>One may ask, why did the Quran mention the partition when speaking about the divider between fresh and salt water, but did not mention it when speaking about the divider between the two seas?</p>
-<p>Modern science has discovered that in estuaries, where fresh (sweet) and salt water meet, the situation is somewhat different from what is found in places where two seas meet. It has been discovered that what distinguishes fresh water from salt water in estuaries is a “pycnocline zone with a marked density discontinuity separating the two layers.”<sup><a id="e-bf3" href="#e-footnote3">3</a></sup> This partition (zone of separation) has a different salinity from the fresh water and from the salt water<sup><a id="e-bf4" href="#e-footnote4">4</a></sup> (see figure 14).</p>
-<figure><div><a class="zoom" href="scientifique/fig/ch1-1-e-img2-big.jpg"><img src="scientifique/fig/ch1-1-e-img2.jpg" alt="Figure 14" width="429" height="144" loading="lazy"></a></div><p class="leg"><b>Figure 14:</b> Longitudinal section showing salinity (parts per thousand ‰) in an estuary. We can see here the partition (zone of separation) between the fresh and the salt water. (<i>Introductory Oceanography</i>, Thurman, p. 301, with a slight enhancement.) (Click on the image to enlarge it.)</p></figure>
-<p>This information has been discovered only recently, using advanced equipment to measure temperature, salinity, density, oxygen dissolubility, etc. The human eye cannot see the difference between the two seas that meet, rather the two seas appear to us as one homogeneous sea. Likewise, the human eye cannot see the division of water in estuaries into the three kinds: fresh water, salt water, and the partition (zone of separation).</p>
-<p class="suite"><b><a data-suite="f" href="https://www.islam-guide.com/ch1-1-f.htm">Next: The Quran on Deep Seas and Internal Waves</a></b></p>
-<p class="pieds"><b>Footnotes:</b></p>
-<p class="pied"><span id="e-footnote1">(1)</span> <i>Principles of Oceanography</i>, Davis, pp. 92-93. <a href="#e-bf1">↑</a></p>
-<p class="pied"><span id="e-footnote2">(2)</span> <i>Principles of Oceanography</i>, Davis, p. 93. <a href="#e-bf2">↑</a></p>
-<p class="pied"><span id="e-footnote3">(3)</span> <i>Oceanography</i>, Gross, p. 242. Also see <i> Introductory Oceanography</i>, Thurman, pp. 300-301. <a href="#e-bf3">↑</a></p>
-<p class="pied"><span id="e-footnote4">(4)</span> <i>Oceanography</i>, Gross, p. 244, and <i>Introductory Oceanography</i>, Thurman, pp. 300-301. <a href="#e-bf4">↑  </a></p>
-<p class="origine">The source of this article is <a href="https://www.islam-guide.com">www.islam-guide.com</a></p>
-</template>
-<template id="t-f">
-<h3 id="lire-t">F) The Quran on Deep Seas and Internal Waves:</h3>
-<p>God has said in the Quran:</p>
-<p class="verset"><b><span class="orn">﴾</span>  Or (the unbelievers’ state) is like the darkness in a deep sea. It is covered by waves, above which are waves, above which are clouds. Darknesses, one above another. If a man stretches out his hand, he cannot see it....  <span class="orn">﴿</span></b> (Quran, 24:40)</p>
-<p>This verse mentions the darkness found in deep seas and oceans, where if a man stretches out his hand, he cannot see it. The darkness in deep seas and oceans is found around a depth of 200 meters and below. At this depth, there is almost no light (see figure 15). Below a depth of 1000 meters there is no light at all.<sup><a id="f-bf1" href="#f-footnote1">1</a></sup> Human beings are not able to dive more than forty meters without the aid of submarines or special equipment. Human beings cannot survive unaided in the deep dark part of the oceans, such as at a depth of 200 meters.</p>
-<figure><div><img src="scientifique/fig/ch1-1-f-img1.jpg" alt="Figure 15" width="431" height="344" loading="lazy"></div><p class="leg"><b>Figure 15:</b> Between 3 and 30 percent of the sunlight is reflected at the sea surface. Then almost all of the seven colors of the light spectrum are absorbed one after another in the first 200 meters, except the blue light. (<i>Oceans</i>, Elder and Pernetta, p. 27.)</p></figure>
-<p>Scientists have recently discovered this darkness by means of special equipment and submarines that have enabled them to dive into the depths of the oceans.</p>
-<p>We can also understand from the following sentences in the previous verse, <b> “...in a deep sea. It is covered by waves, above which are waves, above which are clouds....”</b>, that the deep waters of seas and oceans are covered by waves, and above these waves are other waves. It is clear that the second set of waves are the surface waves that we see, because the verse mentions that above the second waves there are clouds. But what about the first waves? Scientists have recently discovered that there are internal waves which “occur on density interfaces between layers of different densities.”<sup><a id="f-bf2" href="#f-footnote2">2</a></sup> (see figure 16).</p>
-<figure><div><img src="scientifique/fig/ch1-1-f-img2.jpg" alt="Figure 16" width="431" height="306" loading="lazy"></div><p class="leg"><b>Figure 16:</b> Internal waves at interface between two layers of water of different densities. One is dense (the lower one), the other one is less dense (the upper one). (<i>Oceanography</i>, Gross, p. 204.)</p></figure>
-<p>The internal waves cover the deep waters of seas and oceans because the deep waters have a higher density than the waters above them. Internal waves act like surface waves. They can also break, just like surface waves. Internal waves cannot be seen by the human eye, but they can be detected by studying temperature or salinity changes at a given location.<sup><a id="f-bf3" href="#f-footnote3">3</a></sup></p>
-<p class="suite"><b><a data-suite="g" href="https://www.islam-guide.com/ch1-1-g.htm">Next: The Quran on Clouds</a></b></p>
-<p class="pieds"><b>Footnotes:</b></p>
-<p class="pied"><span id="f-footnote1">(1)</span> <i>Oceans</i>, Elder and Pernetta, p. 27. <a href="#f-bf1">↑</a></p>
-<p class="pied"><span id="f-footnote2">(2)</span> <i>Oceanography</i>, Gross, p. 205. <a href="#f-bf2">↑</a></p>
-<p class="pied"><span id="f-footnote3">(3)</span> <i>Oceanography</i>, Gross, p. 205. <a href="#f-bf3">↑  </a></p>
-<p class="origine">The source of this article is <a href="https://www.islam-guide.com">www.islam-guide.com</a></p>
-</template>
+<!-- Article d'islam-guide, texte d'origine : ne rien modifier (condition de reproduction) -->
 <template id="t-a">
 <h3 id="lire-t">A) The Quran on Human Embryonic Development:</h3>
 <p>In the Holy Quran, God speaks about the stages of man’s embryonic development:</p>
@@ -273,78 +172,221 @@ figure img,.cote img{display:block;max-width:100%;height:auto}
 <p class="pied"><span id="a-footnote11">(11)</span> <i>This is the Truth </i> (videotape). For a copy, see footnote no. 9. <a href="#a-bf11">↑</a></p>
 <p class="origine">The source of this article is <a href="https://www.islam-guide.com">www.islam-guide.com</a></p>
 </template>
-<template id="t-d">
-<h3 id="lire-t">D) The Quran on the Cerebrum:</h3>
-<p>God has said in the Quran about one of the evil unbelievers who forbade the Prophet Muhammad ﷺ from praying at the Kaaba:</p>
-<p class="verset"><b><span class="orn">﴾</span>  No! If he does not stop, We will take him by the <i> naseyah</i> (front of the head), a lying, sinful <i>naseyah</i> (front of the head)!  <span class="orn">﴿</span> </b>(Quran, 96:15-16)</p>
-<p>Why did the Quran describe the front of the head as being lying and sinful? Why didn’t the Quran say that the person was lying and sinful? What is the relationship between the front of the head and lying and sinfulness?</p>
-<p>If we look into the skull at the front of the head, we will find the prefrontal area of the cerebrum (see figure 12). What does physiology tell us about the function of this area? A book entitled <i> Essentials of Anatomy &amp; Physiology</i> says about this area, “The motivation and the foresight to plan and initiate movements occur in the anterior portion of the frontal lobes, the prefrontal area. This is a region of association cortex...”<sup><a id="d-bf1" href="#d-footnote1">1</a></sup> Also the book says, “In relation to its involvement in motivation, the prefrontal area is also thought to be the functional center for aggression....”<a id="d-bf2" href="#d-footnote2"><sup>2</sup></a></p>
-<figure><div><a class="zoom" href="scientifique/fig/ch1-1-d-img1-big.jpg"><img src="scientifique/fig/ch1-1-d-img1.jpg" alt="Figure 12" width="429" height="306" loading="lazy"></a></div><p class="leg"><b>Figure 12:</b> Functional regions of the left hemisphere of the cerebral cortex. The prefrontal area is located at the front of the cerebral cortex. (<i>Essentials of Anatomy &amp; Physiology</i>, Seeley and others, p. 210.) (Click on the image to enlarge it.)</p></figure>
-<p>So, this area of the cerebrum is responsible for planning, motivating, and initiating good and sinful behavior and is responsible for the telling of lies and the speaking of truth. Thus, it is proper to describe the front of the head as lying and sinful when someone lies or commits a sin, as the Quran has said, <b>“...A lying, sinful <i> naseyah</i> (front of the head)!”</b></p>
-<p>Scientists have only discovered these functions of the prefrontal area in the last sixty years, according to Professor Keith L. Moore.<a id="d-bf3" href="#d-footnote3"><sup>3</sup></a></p>
-<p class="suite"><b><a data-suite="e" href="https://www.islam-guide.com/ch1-1-e.htm">Next: The Quran on Seas and Rivers</a></b></p>
-<p class="pieds"><b>Footnotes:</b></p>
-<p class="pied"><span id="d-footnote1">(1)</span> <i>Essentials of Anatomy &amp; Physiology</i>, Seeley and others, p. 211. Also see <i> The Human Nervous System</i>, Noback and others, pp. 410-411. <a href="#d-bf1">↑</a></p>
-<p class="pied"><span id="d-footnote2">(2)</span> <i>Essentials of Anatomy &amp; Physiology</i>, Seeley and others, p. 211. <a href="#d-bf2">↑</a></p>
-<p class="pied"><span id="d-footnote3">(3)</span> <i>Al-E</i>’<i>jaz al-Elmy fee al-Naseyah</i> (The Scientific Miracles in the Front of the Head), Moore and others, p. 41. <a href="#d-bf3">↑  </a></p>
-<p class="origine">The source of this article is <a href="https://www.islam-guide.com">www.islam-guide.com</a></p>
-</template>
-<template id="t-h">
-<h3 id="lire-t">H) Scientists’ Comments on the Scientific Miracles in the Holy Quran:</h3>
-<p>The following are some comments of scientists<sup><a id="h-bf1" href="#h-footnote1">1</a></sup> on the scientific miracles in the Holy Quran. All of these comments have been taken from the videotape entitled <i>This is the Truth</i>. In this videotape, you can see and hear the scientists while they are giving the following comments. (To view the RealPlayer video of a comment, click on the link at the end of that comment. For a copy of this videotape, please visit <a href="https://www.islam-guide.com/truth.htm">this page</a>.)</p>
-<p class="dit"><b>1)</b> Dr. T. V. N. Persaud is Professor of Anatomy, Professor of Pediatrics and Child Health, and Professor of Obstetrics, Gynecology, and Reproductive Sciences at the University of Manitoba, Winnipeg, Manitoba, Canada. There, he was the Chairman of the Department of Anatomy for 16 years. He is well-known in his field. He is the author or editor of 22 textbooks and has published over 181 scientific papers. In 1991, he received the most distinguished award presented in the field of anatomy in Canada, the J.C.B. Grant Award from the Canadian Association of Anatomists. When he was asked about the scientific miracles in the Quran which he has researched, he stated the following:</p>
-<p>“The way it was explained to me is that Muhammad was a very ordinary man. He could not read, didn’t know [how] to write. In fact, he was an illiterate. And we’re talking about twelve [actually about fourteen] hundred years ago. You have someone illiterate making profound pronouncements and statements and that are amazingly accurate about scientific nature. And I personally can’t see how this could be a mere chance. There are too many accuracies and, like Dr. Moore, I have no difficulty in my mind that this is a divine inspiration or revelation which led him to these statements.” (<a href="https://www.islam-guide.com/video/persaud-1.ram">View the RealPlayer video of this comment </a>)</p>
-<p>Professor Persaud has included some Quranic verses and sayings of the Prophet Muhammad ﷺ in some of his books. He has also presented these verses and sayings of the Prophet Muhammad ﷺ at several conferences.</p>
-<p class="dit"><b>2)</b> Dr. Joe Leigh Simpson is the Chairman of the Department of Obstetrics and Gynecology, Professor of Obstetrics and Gynecology, and Professor of Molecular and Human Genetics at the Baylor College of Medicine, Houston, Texas, USA. Formerly, he was Professor of Ob-Gyn and the Chairman of the Department of Ob-Gyn at the University of Tennessee, Memphis, Tennessee, USA. He was also the President of the American Fertility Society. He has received many awards, including the Association of Professors of Obstetrics and Gynecology Public Recognition Award in 1992. Professor Simpson studied the following two sayings of the Prophet Muhammad ﷺ:</p>
-<p>{<b>In every one of you, all components of your creation are collected together in your mother’s womb by forty days...</b>}<sup><a id="h-bf2" href="#h-footnote2">2</a></sup></p>
-<p>{<b>If forty-two nights have passed over the embryo, God sends an angel to it, who shapes it and creates its hearing, vision, skin, flesh, and bones....</b>}<sup><a id="h-bf3" href="#h-footnote3">3</a></sup></p>
-<p>He studied these two sayings of the Prophet Muhammad ﷺ extensively, noting that the first forty days constitute a clearly distinguishable stage of embryo-genesis. He was particularly impressed by the absolute precision and accuracy of those sayings of the Prophet Muhammad ﷺ. Then, during one conference, he gave the following opinion:</p>
-<p>“So that the two <i> hadeeths</i> (the sayings of the Prophet Muhammad ﷺ) that have been noted provide us with a specific time table for the main embryological development before forty days. Again, the point has been made, I think, repeatedly by other speakers this morning: these <i> hadeeths</i> could not have been obtained on the basis of the scientific knowledge that was available [at] the time of their writing . . . . It follows, I think, that not only there is no conflict between genetics and religion but, in fact, religion can guide science by adding revelation to some of the traditional scientific approaches, that there exist statements in the Quran shown centuries later to be valid, which support knowledge in the Quran having been derived from God.” (<a href="https://www.islam-guide.com/video/simpson-1.ram">View the RealPlayer video of this comment </a>)</p>
-<p class="dit"><b>3)</b> Dr. E. Marshall Johnson is Professor Emeritus of Anatomy and Developmental Biology at Thomas Jefferson University, Philadelphia, Pennsylvania, USA. There, for 22 years he was Professor of Anatomy, the Chairman of the Department of Anatomy, and the Director of the Daniel Baugh Institute. He was also the President of the Teratology Society. He has authored more than 200 publications. In 1981, during the Seventh Medical Conference in Dammam, Saudi Arabia, Professor Johnson said in the presentation of his research paper:</p>
-<p>“Summary: The Quran describes not only the development of external form, but emphasizes also the internal stages, the stages inside the embryo, of its creation and development, emphasizing major events recognized by contemporary science.” (<a href="https://www.islam-guide.com/video/johnson-1.ram">View the RealPlayer video of this comment </a>)</p>
-<p>Also he said: “As a scientist, I can only deal with things which I can specifically see. I can understand embryology and developmental biology. I can understand the words that are translated to me from the Quran. As I gave the example before, if I were to transpose myself into that era, knowing what I knew today and describing things, I could not describe the things which were described. I see no evidence for the fact to refute the concept that this individual, Muhammad, had to be developing this information from some place. So I see nothing here in conflict with the concept that divine intervention was involved in what he was able to write.”<sup><a id="h-bf4" href="#h-footnote4">4</a></sup> (<a href="https://www.islam-guide.com/video/johnson-2.ram">View the RealPlayer video of this comment </a>)</p>
-<p class="dit"><b>4)</b> Dr. William W. Hay is a well-known marine scientist. He is Professor of Geological Sciences at the University of Colorado, Boulder, Colorado, USA. He was formerly the Dean of the Rosenstiel School of Marine and Atmospheric Science at the University of Miami, Miami, Florida, USA. After a discussion with Professor Hay about the Quran’s mention of recently discovered facts on seas, he said:</p>
-<p>“I find it very interesting that this sort of information is in the ancient scriptures of the Holy Quran, and I have no way of knowing where they would come from, but I think it is extremely interesting that they are there and that this work is going on to discover it, the meaning of some of the passages.” And when he was asked about the source of the Quran, he replied: “Well, I would think it must be the divine being.” (<a href="https://www.islam-guide.com/video/hay-1.ram">View the RealPlayer video of this comment  </a>)</p>
-<p class="dit"><b>5)</b> Dr. Gerald C. Goeringer is Course Director and Associate Professor of Medical Embryology at the Department of Cell Biology, School of Medicine, Georgetown University, Washington, DC, USA. During the Eighth Saudi Medical Conference in Riyadh, Saudi Arabia, Professor Goeringer stated the following in the presentation of his research paper:</p>
-<p>“In a relatively few <i> aayahs</i> (Quranic verses) is contained a rather comprehensive description of human development from the time of commingling of the gametes through organogenesis. No such distinct and complete record of human development, such as classification, terminology, and description, existed previously. In most, if not all, instances, this description antedates by many centuries the recording of the various stages of human embryonic and fetal development recorded in the traditional scientific literature.” (<a href="https://www.islam-guide.com/video/goeringer-1.ram">View the RealPlayer video of this comment </a>)</p>
-<p class="dit"><b>6)</b> Dr. Yoshihide Kozai is Professor Emeritus at Tokyo University, Hongo, Tokyo, Japan, and was the Director of the National Astronomical Observatory, Mitaka, Tokyo, Japan. He said:</p>
-<p>“I am very much impressed by finding true astronomical facts in [the] Quran, and for us the modern astronomers have been studying very small pieces of the universe. We’ve concentrated our efforts for understanding of [a] very small part. Because by using telescopes, we can see only very few parts [of] the sky without thinking [about the] whole universe. So, by reading [the] Quran and by answering to the questions, I think I can find my future way for investigation of the universe.” (<a href="https://www.islam-guide.com/video/kozai-1.ram">View the RealPlayer video of this comment </a>)</p>
-<p class="dit"><b>7)</b> Professor Tejatat Tejasen is the Chairman of the Department of Anatomy at Chiang Mai University, Chiang Mai, Thailand. Previously, he was the Dean of the Faculty of Medicine at the same university. During the Eighth Saudi Medical Conference in Riyadh, Saudi Arabia, Professor Tejasen stood up and said:</p>
-<p>“During the last three years, I became interested in the Quran . . . . From my study and what I have learned from this conference, I believe that everything that has been recorded in the Quran fourteen hundred years ago must be the truth, that can be proved by the scientific means. Since the Prophet Muhammad could neither read nor write, Muhammad must be a messenger who relayed this truth, which was revealed to him as an enlightenment by the one who is eligible [as the] creator. This creator must be God. Therefore, I think this is the time to say <i> La ilaha illa Allah</i>, there is no god to worship except Allah (God), <i> Muhammadur rasoolu Allah</i>, Muhammad is Messenger (Prophet) of Allah (God). Lastly, I must congratulate for the excellent and highly successful arrangement for this conference . . . . I have gained not only from the scientific point of view and religious point of view but also the great chance of meeting many well-known scientists and making many new friends among the participants. The most precious thing of all that I have gained by coming to this place is <i> La ilaha illa Allah, Muhammadur rasoolu Allah</i>, and to have become a Muslim.” (<a href="https://www.islam-guide.com/video/tejasen-1.ram">View the RealPlayer video of this comment </a>)</p>
-<p>After all these examples we have seen about the scientific miracles in the Holy Quran and all these scientists’ comments on this, let us ask ourselves these questions:</p>
-<p class="puces"><span class="puce">■</span> Could it be a coincidence that all this recently discovered scientific information from different fields was mentioned in the Quran, which was revealed fourteen centuries ago?</p>
-<p class="puces"><span class="puce">■</span> Could this Quran have been authored by Muhammad ﷺ or by any other human being?</p>
-<p>The only possible answer is that this Quran must be the literal word of God, revealed by Him.</p>
-<p class="suite"><b><a href="https://www.islam-guide.com/ch1-2.htm">Next: The Great Challenge to Produce One Chapter Like the Chapters of the Holy Quran</a></b></p>
-<p class="pieds"><b>Footnotes:</b></p>
-<p class="pied"><span id="h-footnote1">(1)</span> Note: The occupations of all the scientists mentioned in this web site were last updated in 1997. <a href="#h-bf1">↑</a></p>
-<p class="pied"><span id="h-footnote2">(2)</span> Narrated in <i> Saheeh Muslim</i>, #2643, and <i> Saheeh Al-Bukhari</i>, #3208.  Note: What is between these special brackets {...} in this guide is a translation of what the Prophet Muhammad ﷺ   said. Also note that this symbol # used in the footnotes, indicates the number of the <i> hadeeth</i>. A <i> hadeeth</i> is a reliably transmitted report by the Prophet Muhammad’s ﷺ   companions of what he said, did, or approved of. <a href="#h-bf2">↑</a></p>
-<p class="pied"><span id="h-footnote3">(3)</span> Narrated in <i>Saheeh Muslim</i>, #2645. <a href="#h-bf3">↑</a></p>
-<p class="pied"><span id="h-footnote4">(4)</span> The Prophet Muhammad ﷺ   was illiterate. He could not read nor write, but he dictated the Quran to his Companions and commanded some of them to write it down. <a href="#h-bf4">↑</a></p>
-<p class="origine">The source of this article is <a href="https://www.islam-guide.com">www.islam-guide.com</a></p>
-</template>
 
 <script>
 {
+/* ---------- Schémas ---------- */
+const svg = (h, titre, c) => `<svg viewBox="0 0 360 ${h}" role="img" aria-label="${titre}">${c}</svg>`;
+const t = (x, y, s, a = 'middle', c = '') => `<text x="${x}" y="${y}" text-anchor="${a}" class="${c}">${s}</text>`;
+const nuage = (x, y, k, c = '#dfeaf1') => `<g transform="translate(${x} ${y}) scale(${k})" fill="${c}"><circle cx="-13" cy="0" r="9"/><circle cx="0" cy="-6" r="13"/><circle cx="14" cy="0" r="9"/><rect x="-22" y="-1" width="45" height="10" rx="5"/></g>`;
+const fleche = (x1, y1, x2, y2, c = '#A9DDF2') => { const a = Math.atan2(y2 - y1, x2 - x1), p = d => `${(x2 - 7 * Math.cos(a + d)).toFixed(1)} ${(y2 - 7 * Math.sin(a + d)).toFixed(1)}`; return `<path d="M${x1} ${y1}L${x2} ${y2}M${p(.5)}L${x2} ${y2}L${p(-.5)}" fill="none" stroke="${c}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>`; };
+const semis = (n, f) => { let g = 7; const r = () => (g = g * 16807 % 2147483647) / 2147483647; return Array.from({ length: n }, () => f(r, r(), r())).join(''); };
+
+const SCHEMAS = {
+  expansion: svg(196, 'Trois moments : les mêmes galaxies, de plus en plus éloignées', (() => {
+    const pts = [[-16, -12, 0], [13, -17, 1], [19, 9, 2], [-9, 16, 1], [2, -1, 0]], teinte = ['#cfe6f5', '#f0c48a', '#e39a7c'];
+    const spirale = (x, y, i) => `<g transform="translate(${x} ${y}) rotate(${i * 57})" fill="none" stroke="${teinte[i % 3]}" stroke-width="1.7" stroke-linecap="round"><path d="M0 0c3-4 8-2 7 3M0 0c-3 4-8 2-7-3"/><circle r="1.6" fill="${teinte[i % 3]}" stroke="none"/></g>`;
+    return [[52, .72], [154, 1.32], [284, 2.1]].map(([cx, k]) => `<circle cx="${cx}" cy="84" r="${30 * k}" fill="#12304a" stroke="#A9DDF2" stroke-opacity=".45" stroke-dasharray="3 4"/>` + pts.map(([x, y], i) => spirale(cx + x * k, 84 + y * k, i)).join('')).join('')
+      + fleche(82, 84, 104, 84) + fleche(200, 84, 214, 84) + t(52, 180, 'Avant') + t(154, 180, 'Plus tard') + t(284, 180, 'Aujourd\'hui');
+  })()),
+  vivant: svg(206, 'Une cellule dont environ 70 % est de l\'eau', `
+    <defs><clipPath id="v1"><circle cx="118" cy="102" r="78"/></clipPath></defs>
+    <g clip-path="url(#v1)"><rect x="40" y="24" width="156" height="156" fill="#e3b08a"/><path d="M40 78q19.5-9 39 0t39 0 39 0 39 0V180H40Z" fill="#3d93bd"/></g>
+    <circle cx="118" cy="102" r="78" fill="none" stroke="#dfeaf1" stroke-width="3"/>
+    <circle cx="136" cy="118" r="22" fill="#1d5f86" stroke="#A9DDF2" stroke-width="1.6"/><circle cx="142" cy="113" r="7" fill="#A9DDF2"/>
+    <path d="M198 122H226M190 58H226" stroke="#A9DDF2" stroke-width="1.4"/>
+    <text x="234" y="129" style="font-size:30px;font-weight:700">70 %</text>${t(234, 148, 'd\'eau, environ', 'start', 'f')}
+    ${t(234, 56, 'Tout le reste', 'start')}${t(234, 72, 'protéines, graisses…', 'start', 'f')}`),
+  lait: svg(176, 'Quatre étapes : l\'herbe, la panse, le sang, la mamelle', `
+    <path d="M22 100c2-22-2-34-8-46M32 100c0-26 2-40 4-54M42 100c0-20 6-32 14-40M52 100c0-12 4-20 10-26" fill="none" stroke="#7fb26a" stroke-width="4" stroke-linecap="round"/>
+    ${fleche(72, 76, 92, 76)}
+    <path d="M104 62c4-20 40-24 50-6 8 16 2 42-18 46-22 4-38-16-32-40Z" fill="#c98d62"/><path d="M116 66c6 6 14-4 20 2s10-2 12 0M112 80c8 6 16-4 22 2s8 0 10-2" fill="none" stroke="#7a4a2c" stroke-width="2" stroke-linecap="round"/>
+    ${fleche(166, 76, 186, 76)}
+    <path d="M196 62h50M196 90h50" stroke="#c8453a" stroke-width="3"/><rect x="196" y="63" width="50" height="26" fill="#8e2a26"/><g fill="#e5675b"><ellipse cx="208" cy="72" rx="6" ry="4"/><ellipse cx="224" cy="80" rx="6" ry="4"/><ellipse cx="237" cy="71" rx="6" ry="4"/></g>
+    ${fleche(256, 76, 276, 76)}
+    <path d="M286 58c0-8 58-8 58 0 0 22-6 32-14 34l-2 10h-7l-2-8h-8l-2 8h-7l-2-10c-8-2-14-12-14-34Z" fill="#efb9a6"/><path d="M305 108v10M325 108v10" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-dasharray="4 5"/>
+    ${t(38, 142, 'Herbe')}${t(130, 142, 'Panse')}${t(221, 142, 'Sang')}${t(315, 142, 'Mamelle')}
+    ${t(130, 158, 'digestion', 'middle', 'f')}${t(221, 158, 'transport', 'middle', 'f')}${t(315, 158, 'lait', 'middle', 'f')}`),
+  goutte: svg(166, 'Une cellule du père et une cellule de la mère s\'unissent', `
+    <path d="M62 66c-12 2-14-10-26-6s-12 10-22 6" fill="none" stroke="#A9DDF2" stroke-width="2.4" stroke-linecap="round"/><ellipse cx="70" cy="66" rx="10" ry="7" fill="#A9DDF2"/>
+    <text x="104" y="73" text-anchor="middle" style="font-size:22px">+</text>
+    <circle cx="156" cy="66" r="34" fill="#f0b48f" stroke="#fbe3d2" stroke-width="4"/><circle cx="156" cy="66" r="11" fill="#a5503a"/>
+    ${fleche(206, 66, 240, 66)}
+    <circle cx="296" cy="66" r="38" fill="#f0b48f" stroke="#fbe3d2" stroke-width="4"/><circle cx="287" cy="66" r="12" fill="#a5503a"/><circle cx="305" cy="66" r="12" fill="#3f8db3" fill-opacity=".9"/>
+    ${t(52, 132, 'Père')}${t(156, 132, 'Mère')}${t(296, 132, 'Première cellule')}
+    ${t(52, 149, 'une moitié', 'middle', 'f')}${t(156, 149, 'une moitié', 'middle', 'f')}${t(296, 149, 'les deux réunies', 'middle', 'f')}`),
+  univers: svg(210, 'Un univers opaque qui s\'étend, puis devient transparent', `
+    <defs><linearGradient id="u1"><stop offset="0" stop-color="#fff3d6"/><stop offset=".35" stop-color="#f0a765"/><stop offset="1" stop-color="#a4482f"/></linearGradient><linearGradient id="u2"><stop offset="0" stop-color="#1c3f63"/><stop offset="1" stop-color="#0a1a2c"/></linearGradient></defs>
+    <path d="M128 66C180 42 260 30 340 26V164C260 160 180 148 128 124Z" fill="url(#u2)"/>
+    <path d="M16 95C40 84 80 78 128 66V124C80 112 40 106 16 95Z" fill="url(#u1)"/>
+    ${semis(34, (r, a, b) => { const x = 170 + a * 164, m = 40 + (x - 128) * .125; return `<circle cx="${x.toFixed(1)}" cy="${(95 + (b - .5) * 2 * (m - 8)).toFixed(1)}" r="${(.6 + r() * 1.3).toFixed(1)}" fill="#fff"/>`; })}
+    <g fill="none" stroke="#cfe6f5" stroke-width="1.6" stroke-linecap="round"><path d="M250 74c6-9 20-7 21 2s-12 11-15 4 5-8 8-4"/><path d="M296 122c5-8 18-6 19 2s-11 10-14 4 4-7 7-4"/></g>
+    <path d="M128 56V134" stroke="#A9DDF2" stroke-width="1.4" stroke-dasharray="3 4"/>
+    ${t(68, 48, 'Brouillard chaud', 'middle', 'f')}${t(234, 18, 'La lumière circule', 'middle', 'f')}
+    ${t(16, 190, 'Début', 'start')}${t(128, 190, '380 000 ans')}${t(344, 190, '13,8 milliards d\'années', 'end')}`),
+  nuages: svg(246, 'Trois étapes : les nuages sont poussés, réunis, puis montent en hauteur', `
+    ${nuage(40, 150, .62)}${nuage(80, 136, .5)}${nuage(72, 166, .56)}${fleche(18, 184, 52, 184)}${fleche(62, 184, 96, 184)}
+    ${nuage(158, 158, .95, '#cfdee8')}${nuage(186, 150, .9)}${nuage(170, 138, .8)}
+    <g fill="#dfeaf1"><path d="M236 44c26-10 88-10 112 0 4 8-8 12-30 13l-4 0c10 14 6 22 12 34 10 14 6 24 10 36 8 14 2 28-12 28h-64c-14 0-20-14-12-28 4-12 0-22 10-36 6-12 2-20 12-34l-4 0c-22-1-34-5-30-13Z"/></g><path d="M250 128c-8 14-2 27 10 27h64c14 0 20-14 12-28-20 14-60 16-86 1Z" fill="#8ea6b6"/>
+    ${fleche(293, 142, 293, 66, '#c8553a')}
+    <g stroke="#6fc3ea" stroke-width="1.8" stroke-linecap="round">${[262, 274, 286, 298, 310, 322].map((x, i) => `<path d="M${x} ${164 + i % 2 * 5}l-4 13"/>`).join('')}</g><g fill="#fff">${[268, 292, 316].map(x => `<circle cx="${x}" cy="186" r="2.6"/>`).join('')}</g>
+    ${t(60, 214, 'Poussés')}${t(172, 214, 'Réunis')}${t(292, 214, 'Entassés')}${t(292, 230, 'pluie et grêle', 'middle', 'f')}${t(228, 32, '12 à 18 km', 'end', 'f')}<path d="M232 28H352" stroke="#A9DDF2" stroke-width="1" stroke-dasharray="3 4"/>`),
+  montagnes: svg(226, 'Coupe : une montagne et sa racine dans le manteau', `
+    <rect x="0" y="100" width="360" height="126" fill="#8f3b27"/>
+    <path d="M0 78H92L128 50 144 58 178 16 206 46 222 38 262 78H360V122C310 122 276 126 246 156 222 186 200 200 180 200S138 186 114 156C84 126 50 122 0 122Z" fill="#8b9299"/>
+    <path d="M178 16l-17 21 9 6 8-6 8 8 11-9Z" fill="#fff"/>
+    <path d="M0 78H92M262 78H360" stroke="#d5dde2" stroke-width="1.6"/><path d="M92 78H262" stroke="#fff" stroke-width="1.4" stroke-dasharray="3 4"/>
+    <g class="s">${t(180, 68, 'Montagne', 'middle', 'n')}${t(180, 138, 'Racine', 'middle', 'n')}${t(12, 104, 'Croûte', 'start', 'n')}</g>${t(12, 208, 'Manteau', 'start')}
+    ${fleche(292, 78, 292, 196, '#fff')}${t(300, 160, 'partie', 'start')}${t(300, 175, 'cachée', 'start')}`),
+  eaux: svg(206, 'Coupe d\'un estuaire : l\'eau douce au-dessus, l\'eau salée en dessous', `
+    <path d="M0 48H360V176H360L70 128 0 116Z" fill="#7cc7dd"/>
+    <path d="M96 132C170 118 250 92 360 80V180L96 134Z" fill="#175a86"/>
+    <path d="M0 116L70 128 360 176V206H0Z" fill="#6d5a45"/>
+    <path d="M96 132C170 118 250 92 360 80" fill="none" stroke="#fff" stroke-width="2.4"/>
+    <path d="M0 48H360" stroke="#e6f7fb" stroke-width="1.6"/>
+    ${t(8, 34, 'Fleuve', 'start')}${t(352, 34, 'Mer', 'end')}
+    ${t(18, 88, 'Eau douce', 'start', 'n')}${fleche(100, 84, 160, 84, '#0b2a3a')}${t(346, 132, 'Eau salée', 'end')}${fleche(276, 128, 222, 128, '#fff')}
+    ${t(216, 72, 'limite nette', 'middle', 'n')}<path d="M216 78V99" stroke="#0b2a3a" stroke-width="1.4"/>`),
+  profondeurs: svg(256, 'La lumière diminue avec la profondeur ; des vagues circulent sous la surface', `
+    <defs><linearGradient id="p1" x2="0" y2="1"><stop offset="0" stop-color="#5cc3dc"/><stop offset=".22" stop-color="#1b7ba3"/><stop offset=".48" stop-color="#0a3a5c"/><stop offset=".85" stop-color="#020d17"/></linearGradient></defs>
+    ${nuage(70, 18, .7)}${nuage(118, 24, .55)}${nuage(300, 18, .7)}
+    <path d="M0 48q15-11 30 0t30 0 30 0 30 0 30 0 30 0 30 0 30 0 30 0 30 0 30 0 30 0V256H0Z" fill="url(#p1)"/>
+    <g fill="#e9fbff" opacity=".2"><path d="M150 50h16l-10 96h-26Z"/><path d="M196 50h12l12 82h-24Z"/><path d="M96 50h10l-22 70h-18Z"/></g>
+    <path d="M0 98q45-22 90 0t90 0 90 0 90 0" fill="none" stroke="#c9f1fb" stroke-width="2.2"/>
+    <g stroke="#fff" stroke-width="1" stroke-dasharray="3 4" opacity=".8"><path d="M0 142H360M0 212H360"/></g>
+    ${t(10, 71, 'Vagues de surface', 'start', 'n')}${t(350, 122, 'Vagues internes', 'end')}
+    ${t(10, 136, '200 m', 'start', 'f')}${t(10, 160, 'Presque plus de lumière', 'start')}${t(10, 206, '1 000 m', 'start', 'f')}${t(10, 234, 'Plus aucune lumière du soleil', 'start')}`),
+  embryon: svg(320, 'Quatre étapes : fixation, premiers battements, somites, premiers os', `
+    <path d="M180 0V320M0 160H360" stroke="#fff" stroke-opacity=".14"/>
+    <path d="M22 84C60 74 120 74 158 84V104H22Z" fill="#a43d31"/><circle cx="90" cy="68" r="25" fill="#f0b48f"/><circle cx="90" cy="68" r="16" fill="#a9503a"/><circle cx="82" cy="75" r="7" fill="#ffe2cc"/>
+    <path d="M250 30c26-6 44 10 42 32s-22 36-42 30c-9-3-7-13 2-13 14 0 20-8 20-18s-8-15-20-13c-13 2-15-15-2-18Z" fill="#f0b48f"/><circle cx="262" cy="70" r="7.5" fill="#d8372a"/><path d="M246 70h-6M250 61l-5-4M250 79l-5 4" stroke="#d8372a" stroke-width="2" stroke-linecap="round"/>
+    <path d="M70 188c32-8 56 12 54 40s-28 44-52 36c-10-4-7-15 3-15 16 0 25-9 25-22s-10-19-25-16c-16 3-20-19-5-23Z" fill="#f0b48f"/><g fill="#a9503a">${[[108, 200], [115, 209], [119, 219], [120, 230], [117, 241], [110, 250], [101, 257]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="3.7"/>`).join('')}</g><circle cx="74" cy="198" r="2.6" fill="#4a1a14"/>
+    <circle cx="262" cy="196" r="21" fill="#f0b48f"/><path d="M262 212c24 2 32 18 28 36-3 14-16 20-28 18-10-2-12-10-12-22s2-24 12-32Z" fill="#f0b48f"/><g stroke="#f0b48f" stroke-width="12" stroke-linecap="round" fill="none"><path d="M258 228l-22 10"/><path d="M264 260l-24 6"/></g><g stroke="#fff" stroke-width="3.4" stroke-linecap="round" fill="none"><path d="M255 230l-9 4M241 236l-5 2M261 260l-9 3M246 264l-6 2"/><path d="M281 222c5 10 5 24-3 34" stroke-dasharray="1 6"/></g><circle cx="252" cy="196" r="3.2" fill="#4a1a14"/>
+    ${t(90, 126, 'L\'embryon se fixe')}${t(90, 143, 'jours 7 à 12', 'middle', 'f')}${t(270, 126, 'Le cœur bat')}${t(270, 143, 'vers le jour 22', 'middle', 'f')}
+    ${t(90, 292, 'Les somites')}${t(90, 309, 'semaine 4, 2 à 5 mm', 'middle', 'f')}${t(270, 292, 'Les premiers os')}${t(270, 309, 'vers la semaine 7', 'middle', 'f')}`),
+};
+
+/* ---------- Les preuves ---------- */
+const coran = (ar, fr, ref, url) => `<blockquote><p class="ar" lang="ar">${ar}</p><p class="cit">«~${fr}~»</p><p class="source"><a href="https://quran.com/${url}?translations=31">Coran, ${ref}, traduction Hamidullah</a></p></blockquote>`;
+const schema = (dessin, legende) => `<figure>${dessin}<figcaption>${legende}</figcaption></figure>`;
+const sources = (...l) => `<div class="sources"><h4>Sources</h4><ul>${l.map(([t, u]) => `<li><a href="${u}">${t}</a></li>`).join('')}</ul></div>`;
+const TAFSIR = (ref, u) => [`Ibn Kathir, commentaire du verset ${ref} (en arabe)`, `https://quran.com/fr/${u}/tafsirs/ar-tafsir-ibn-kathir`];
+
+const PREUVES = [
+  { id: 'univers', fond: 'nebuleuse', titre: 'L\'origine de l\'univers', ref: 'Coran, 21:30', verset: 'Les cieux et la terre formaient une masse compacte, puis ils ont été séparés.', science: 'L\'univers commence chaud, dense et opaque. Il s\'étend, puis la lumière y circule.',
+    texte: coran('أَوَلَمْ يَرَ ٱلَّذِينَ كَفَرُوٓا۟ أَنَّ ٱلسَّمَٰوَٰتِ وَٱلْأَرْضَ كَانَتَا رَتْقًۭا فَفَتَقْنَٰهُمَا', 'Ceux qui ont mécru, n\'ont-ils pas vu que les cieux et la terre formaient une masse compacte~? Ensuite Nous les avons séparés…', 'Al-Anbiya 21:30 (extrait)', '21:30')
+      + coran('ثُمَّ ٱسْتَوَىٰٓ إِلَى ٱلسَّمَآءِ وَهِىَ دُخَانٌۭ', 'Il S\'est ensuite adressé au ciel qui était alors fumée…', 'Fussilat 41:11 (extrait)', '41:11')
+      + `<p>Selon le modèle actuel, l'univers était au départ extrêmement chaud et dense, il y a environ 13,8~milliards d'années. Il ressemblait à un brouillard~: la lumière ne pouvait pas y circuler librement.</p><p>Environ 380~000~ans plus tard, ce brouillard se dissipe. Les étoiles se forment ensuite, et la Terre bien plus tard.</p>`
+      + schema(SCHEMAS.univers, 'L\'univers s\'étend et devient transparent. Le dessin n\'est pas à l\'échelle.')
+      + `<p>Au XIVe~siècle, Ibn Kathir explique que les cieux et la terre étaient d'abord attachés l'un à l'autre, puis séparés. Il rapporte aussi une autre explication, celle d'Ibn Abbas~: le ciel ne donnait pas de pluie et la terre pas de plantes, puis Dieu les a ouverts.</p><p>Pour la «~fumée~» du second verset, il pense à une vapeur d'eau qui montait quand la terre a été créée. Y voir le brouillard des débuts de l'univers est donc une lecture moderne. Le Coran ne donne ni date ni mesure.</p>`
+      + sources(['NASA, histoire de l\'univers', 'https://science.nasa.gov/universe/overview/'], ['NASA, le brouillard des débuts', 'https://imagine.gsfc.nasa.gov/observatories/satellite/wmap/foggy_universe.html'], TAFSIR('21:30', '21:30'), TAFSIR('41:11', '41:11')) },
+
+  { id: 'expansion', fond: 'galaxies', titre: 'L\'expansion de l\'univers', ref: 'Coran, 51:47', verset: 'Le ciel a été construit avec puissance, et Dieu l\'étend.', science: 'Les galaxies s\'éloignent les unes des autres, et de plus en plus vite.',
+    texte: coran('وَٱلسَّمَآءَ بَنَيْنَٰهَا بِأَيْي۟دٍۢ وَإِنَّا لَمُوسِعُونَ', 'Le ciel, Nous l\'avons construit par Notre puissance~: et Nous l\'étendons [constamment] dans l\'immensité.', 'Adh-Dhariyat 51:47', '51:47')
+      + `<p>Au début du XXe~siècle, beaucoup de savants pensaient que l'univers ne changeait pas de taille. Einstein lui-même avait construit un modèle immobile.</p><p>Dans les années~1920, Edwin Hubble observe que la lumière des galaxies est décalée vers le rouge~: elles s'éloignent de nous. L'univers grandit. En~1998, deux équipes découvrent même que cette expansion s'accélère.</p>`
+      + schema(SCHEMAS.expansion, 'Les galaxies ne grossissent pas~: c\'est la distance entre elles qui augmente.')
+      + `<p>Le mot arabe <i>moussi'oun</i> vient d'une racine qui évoque l'ampleur et la capacité. Les commentateurs anciens l'ont compris de deux façons. Pour Ibn Kathir, Dieu a élargi les étendues du ciel. Pour Tabari, le mot dit surtout que Dieu en a la capacité.</p><p>Le mot «~constamment~» est entre crochets~: c'est un ajout du traducteur. Une expansion qui continue aujourd'hui est donc une lecture possible du verset, pas la seule.</p>`
+      + sources(['NASA, Edwin Hubble', 'https://science.nasa.gov/people/edwin-hubble'], ['NASA, l\'expansion s\'accélère', 'https://imagine.gsfc.nasa.gov/science/questions/dark_energy.html'], ['L\'univers immobile d\'Einstein', 'https://en.wikipedia.org/wiki/Static_universe'], TAFSIR('51:47', '51:47'), ['Tabari, commentaire du verset 51:47 (en arabe)', 'https://quran.com/fr/51:47/tafsirs/ar-tafsir-al-tabari']) },
+
+  { id: 'nuages', fond: 'landes', titre: 'La formation de la pluie', ref: 'Coran, 24:43', verset: 'Des nuages sont poussés, réunis, puis entassés, et la pluie en sort.', science: 'De petits nuages se rejoignent, montent très haut, puis donnent la pluie et la grêle.',
+    texte: coran('أَلَمْ تَرَ أَنَّ ٱللَّهَ يُزْجِى سَحَابًۭا ثُمَّ يُؤَلِّفُ بَيْنَهُۥ ثُمَّ يَجْعَلُهُۥ رُكَامًۭا فَتَرَى ٱلْوَدْقَ يَخْرُجُ مِنْ خِلَٰلِهِۦ', 'N\'as-tu pas vu qu\'Allah pousse les nuages~? Ensuite Il les réunit et Il en fait un amas, et tu vois la pluie sortir de son sein.', 'An-Nur 24:43 (extrait)', '24:43')
+      + `<p>Un nuage d'orage commence par un petit nuage, porté par de l'air chaud et humide qui monte. Il grandit jusqu'à 6~km de haut environ, puis atteint souvent 12 à 18~km. C'est à ce stade que peut tomber la grosse grêle.</p><p>La réunion des nuages compte beaucoup. Dans une étude menée au nord de l'Australie, environ 90~% de la pluie venait de nuages qui avaient fusionné, alors qu'ils représentaient moins de 10~% de l'ensemble.</p>`
+      + schema(SCHEMAS.nuages, 'De petits nuages se rejoignent, puis le nuage grandit en hauteur.')
+      + `<p>Ibn Kathir décrit les mêmes étapes~: des nuages d'abord faibles, rassemblés après avoir été dispersés, puis montés les uns sur les autres.</p><p>Une partie de ces étapes se voit à l'œil nu. La météorologie moderne a surtout montré ce qui se passe à l'intérieur du nuage.</p>`
+      + `<h4>Des vents qui fécondent</h4>`
+      + coran('وَأَرْسَلْنَا ٱلرِّيَٰحَ لَوَٰقِحَ فَأَنزَلْنَا مِنَ ٱلسَّمَآءِ مَآءًۭ', 'Et Nous envoyons les vents fécondants~; et Nous faisons alors descendre du ciel une eau…', 'Al-Hijr 15:22 (extrait)', '15:22')
+      + `<p>Pour qu'un nuage se forme, la vapeur d'eau a besoin de minuscules particules en suspension dans l'air, sur lesquelles se poser. Sans elles, le ciel resterait clair. Le vent transporte aussi le pollen~: la plupart des conifères et environ 12~% des plantes à fleurs en dépendent.</p><p>Ibn Kathir relevait déjà ces deux rôles~: les vents fécondent les nuages, qui donnent l'eau, et les arbres, qui ouvrent leurs feuilles.</p>`
+      + `<h4>Des nuages lourds</h4>`
+      + coran('وَيُنشِئُ ٱلسَّحَابَ ٱلثِّقَالَ', 'et Il crée les nuages lourds.', 'Ar-Ra\'d 13:12 (extrait)', '13:12')
+      + `<p>Un nuage paraît léger. Pourtant, un cumulus d'un kilomètre cube contient environ 500~tonnes d'eau. Il flotte parce que cette eau est répartie en gouttelettes minuscules. Pour Ibn Kathir, ces nuages sont lourds parce qu'ils sont chargés d'eau~: c'est le sens simple du verset.</p>`
+      + sources(['NOAA, la vie d\'un orage', 'https://www.noaa.gov/jetstream/thunderstorms/life-cycle-of-thunderstorm'], ['Simpson et al., 1993, la fusion des nuages', 'https://impacts.ucar.edu/en/publications/cumulus-mergers-in-the-maritime-continent-region/'], ['NASA, comment naissent les gouttelettes', 'https://science.nasa.gov/earth/earth-observatory/every-cloud-has-a-filthy-lining/'], ['Service des forêts américain, la pollinisation par le vent', 'https://fs.usda.gov/wildflowers/pollinators/wind.shtml'], ['USGS, le poids d\'un nuage', 'https://www.usgs.gov/water-science-school/science/how-much-does-a-cloud-weigh'], TAFSIR('24:43', '24:43'), TAFSIR('15:22', '15:22'), TAFSIR('13:12', '13:12')) },
+
+  { id: 'montagnes', fond: 'sommets', titre: 'Les racines des montagnes', ref: 'Coran, 78:6-7', verset: 'Les montagnes sont comparées à des piquets.', science: 'Sous les hautes montagnes, la croûte terrestre s\'enfonce le plus souvent en profondeur.',
+    texte: coran('أَلَمْ نَجْعَلِ ٱلْأَرْضَ مِهَٰدًۭا ۝ وَٱلْجِبَالَ أَوْتَادًۭا', 'N\'avons-Nous pas fait de la terre une couche~? et (placé) les montagnes comme des piquets~?', 'An-Naba 78:6-7', '78:6-7')
+      + `<p>Un piquet de tente est en grande partie caché dans le sol. Beaucoup de montagnes ont elles aussi une partie cachée~: une racine, là où la croûte terrestre est plus épaisse.</p><p>Sous les continents, cette croûte mesure en moyenne 40~km. Elle dépasse 50~km sous la haute Sierra Nevada, en Californie, et peut approcher 70~km ailleurs. La règle a toutefois des exceptions.</p>`
+      + schema(SCHEMAS.montagnes, 'La racine descend bien plus bas que le sommet ne monte. Le dessin n\'est pas à l\'échelle.')
+      + `<p>L'idée de ces racines est proposée en 1855 par l'astronome George Airy. Dans son modèle, elles sont environ cinq fois plus profondes que la montagne n'est haute.</p><p>Pour Ibn Kathir, l'image du piquet veut dire que les montagnes fixent la terre et la stabilisent. On lit parfois qu'elles empêchent les séismes. Nous n'avons pas trouvé de source scientifique solide qui le confirme, donc nous n'utilisons pas cet argument.</p>`
+      + sources(['Service géologique américain (USGS), la croûte terrestre', 'https://pubs.usgs.gov/misc/tl/0020/tl0020.pdf'], ['Isostasie, le modèle d\'Airy', 'https://en.wikipedia.org/wiki/Isostasy'], TAFSIR('78:7', '78:7')) },
+
+  { id: 'vivant', fond: 'cascade', titre: 'L\'eau et le vivant', ref: 'Coran, 21:30', verset: 'Toute chose vivante a été faite à partir de l\'eau.', science: 'Les êtres vivants sont faits d\'eau à environ 70 %, et aucun ne peut s\'en passer.',
+    texte: coran('وَجَعَلْنَا مِنَ ٱلْمَآءِ كُلَّ شَىْءٍ حَىٍّ ۖ أَفَلَا يُؤْمِنُونَ', '… et fait de l\'eau toute chose vivante. Ne croiront-ils donc pas~?', 'Al-Anbiya 21:30 (extrait)', '21:30')
+      + `<p>De la bactérie à l'être humain, l'eau représente environ 70~% d'un être vivant. Cette valeur est une moyenne~: elle change d'une espèce à l'autre.</p><p>Tous les êtres vivants connus ont besoin d'eau, même ceux des déserts. C'est pourquoi la recherche de vie ailleurs dans l'univers commence souvent par la recherche d'eau.</p>`
+      + schema(SCHEMAS.vivant, 'La part de l\'eau dans un être vivant, en moyenne.')
+      + `<p>Pour Ibn Kathir, le verset veut dire que l'eau est l'origine de tous les êtres vivants. Ici, la lecture ancienne et la lecture moderne sont proches.</p><p>L'importance de l'eau n'était pas une idée inconnue. Plus de mille ans avant le Coran, le Grec Thalès faisait déjà de l'eau le principe de toutes choses. Le verset, lui, parle précisément du vivant.</p>`
+      + sources(['BioNumbers (Harvard), l\'eau dans les êtres vivants', 'https://bionumbers.hms.harvard.edu/bionumber.aspx?id=108816'], ['NASA, pourquoi l\'eau est importante pour la vie', 'https://science.nasa.gov/astrobiology/learning-resources/alp/water-so-important-for-life/'], ['Thalès et l\'eau (Internet Encyclopedia of Philosophy)', 'https://iep.utm.edu/thales/'], TAFSIR('21:30', '21:30')) },
+
+  { id: 'lait', fond: 'soleil', titre: 'L\'origine du lait', ref: 'Coran, 16:66', verset: 'Un lait pur, issu de ce qui se trouve entre le contenu du ventre et le sang.', science: 'La mamelle fabrique le lait avec ce que le sang lui apporte de la digestion.',
+    texte: coran('وَإِنَّ لَكُمْ فِى ٱلْأَنْعَٰمِ لَعِبْرَةًۭ ۖ نُّسْقِيكُم مِّمَّا فِى بُطُونِهِۦ مِنۢ بَيْنِ فَرْثٍۢ وَدَمٍۢ لَّبَنًا خَالِصًۭا سَآئِغًۭا لِّلشَّٰرِبِينَ', 'Il y a certes un enseignement pour vous dans les bestiaux~: Nous vous abreuvons de ce qui est dans leurs ventres, - [un produit] extrait du [mélange] des excréments [intestinaux] et du sang - un lait pur, délicieux pour les buveurs.', 'An-Nahl 16:66', '16:66')
+      + `<p>L'estomac d'une vache a quatre compartiments. Dans le plus grand, la panse, des microbes transforment l'herbe en substances simples. Celles-ci passent dans le sang, qui les transporte jusqu'à la mamelle.</p><p>C'est là que le lait est fabriqué. Il faut 400 à 800~litres de sang en circulation pour produire un seul litre de lait.</p>`
+      + schema(SCHEMAS.lait, 'Le trajet, de l\'herbe au lait. Le dessin est simplifié.')
+      + `<p>Le verset cite les deux éléments de ce trajet, le contenu du ventre et le sang, puis souligne que le lait en sort pur. Le mot arabe <i>farth</i> désigne ce qui se trouve dans le ventre de l'animal.</p><p>Au XIVe~siècle, Ibn Kathir imaginait que la nourriture se séparait dans l'estomac~: le sang allait vers les veines et le lait vers la mamelle. On sait aujourd'hui que le lait est produit dans la mamelle elle-même. Le verset ne donne pas ces détails.</p>`
+      + sources(['Université de Guelph, la fabrication du lait', 'https://books.lib.uoguelph.ca/dairyscienceandtechnologyebook/chapter/milk-biosynthesis/'], ['Université d\'État de Pennsylvanie, la digestion de la vache', 'https://extension.psu.edu/from-feed-to-milk-understanding-rumen-function'], TAFSIR('16:66', '16:66')) },
+
+  { id: 'eaux', fond: 'plage', titre: 'L\'eau douce et l\'eau salée', ref: 'Coran, 25:53', verset: 'Deux eaux, l\'une douce, l\'autre salée, et une barrière entre les deux.', science: 'Dans certains estuaires, l\'eau douce glisse sur l\'eau salée, avec une limite nette.',
+    texte: coran('وَهُوَ ٱلَّذِى مَرَجَ ٱلْبَحْرَيْنِ هَٰذَا عَذْبٌۭ فُرَاتٌۭ وَهَٰذَا مِلْحٌ أُجَاجٌۭ وَجَعَلَ بَيْنَهُمَا بَرْزَخًۭا وَحِجْرًۭا مَّحْجُورًۭا', 'Et c\'est Lui qui donne libre cours aux deux mers~: l\'une douce, rafraîchissante, l\'autre salée, amère. Et Il assigne entre les deux une zone intermédiaire et un barrage infranchissable.', 'Al-Furqan 25:53', '25:53')
+      + `<p>Un estuaire est l'endroit où un fleuve rejoint la mer. Quand le fleuve est puissant et les marées faibles, les deux eaux se superposent~: l'eau douce, plus légère, passe au-dessus, et l'eau salée avance en dessous, en forme de coin.</p><p>Entre les deux, la limite est nette. C'est ce qu'on observe par exemple à l'embouchure du Mississippi.</p>`
+      + schema(SCHEMAS.eaux, 'Coupe d\'un estuaire où les deux eaux restent superposées.')
+      + `<p>Cette séparation n'est pas totale~: un léger mélange se fait à la limite. Dans d'autres estuaires, les marées mélangent beaucoup plus les deux eaux.</p><p>Ibn Kathir comprend ce verset autrement. Pour lui, la barrière est la terre ferme, qui sépare les fleuves et les sources de la mer. Y voir la limite d'un estuaire est une lecture moderne.</p>`
+      + sources(['NOAA, la circulation de l\'eau dans les estuaires', 'https://oceanservice.noaa.gov/education/tutorial_estuaries/est05_circulation.html'], TAFSIR('25:53', '25:53')) },
+
+  { id: 'profondeurs', fond: 'abysse', titre: 'L\'obscurité des profondeurs', ref: 'Coran, 24:40', verset: 'Une mer profonde, des vagues au-dessus des vagues, et l\'obscurité.', science: 'Presque plus de lumière sous 200 mètres, et des vagues cachées sous la surface.',
+    texte: coran('أَوْ كَظُلُمَٰتٍۢ فِى بَحْرٍۢ لُّجِّىٍّۢ يَغْشَىٰهُ مَوْجٌۭ مِّن فَوْقِهِۦ مَوْجٌۭ مِّن فَوْقِهِۦ سَحَابٌۭ ۚ ظُلُمَٰتٌۢ بَعْضُهَا فَوْقَ بَعْضٍ إِذَآ أَخْرَجَ يَدَهُۥ لَمْ يَكَدْ يَرَىٰهَا', '[Les actions des mécréants] sont encore semblables à des ténèbres sur une mer profonde~: des vagues la recouvrent, [vagues] au dessus desquelles s\'élèvent [d\'autres] vagues, sur lesquelles il y a [d\'épais] nuages. Ténèbres [entassées] les unes au-dessus des autres. Quand quelqu\'un étend la main, il ne la distingue presque pas.', 'An-Nur 24:40 (extrait)', '24:40')
+      + `<p>Dans l'océan, la lumière faiblit vite. Au-delà de 200~mètres, il en reste rarement une quantité notable. Au-delà de 1~000~mètres, la lumière du soleil n'arrive plus du tout.</p><p>Il existe aussi des vagues sous la surface, appelées vagues internes. Elles se déplacent entre des couches d'eau différentes~: l'eau froide et salée, plus lourde, se trouve sous une eau plus chaude et plus légère. On ne les voit pas directement.</p>`
+      + schema(SCHEMAS.profondeurs, 'La lumière disparaît avec la profondeur. Le dessin n\'est pas à l\'échelle.')
+      + `<p>Ce verset est d'abord une image. Ibn Kathir l'explique ainsi~: ces ténèbres décrivent le cœur de celui qui refuse la foi et avance sans savoir où il va.</p><p>Reconnaître les vagues internes dans ces «~vagues au-dessus des vagues~» est une lecture moderne.</p>`
+      + sources(['NOAA, la lumière dans l\'océan', 'https://oceanservice.noaa.gov/facts/light_travel.html'], ['NASA, les vagues internes', 'https://science.nasa.gov/earth/earth-observatory/internal-waves-in-the-indian-ocean-44567/'], TAFSIR('24:40', '24:40')) },
+
+  { id: 'embryon', fond: 'embryon', titre: 'Les étapes de l\'embryon', ref: 'Coran, 76:2 et 23:13-14', verset: 'Une goutte mélangée, une adhérence, un embryon, puis des os et de la chair.', science: 'Deux cellules s\'unissent, l\'embryon se fixe, puis son cœur se met à battre.',
+    texte: `<h4>La goutte mélangée</h4>`
+      + coran('إِنَّا خَلَقْنَا ٱلْإِنسَٰنَ مِن نُّطْفَةٍ أَمْشَاجٍۢ', 'En effet, Nous avons créé l\'homme d\'une goutte de sperme mélangé [aux composantes diverses]…', 'Al-Insan 76:2 (extrait)', '76:2')
+      + `<p>Un enfant commence par l'union de deux cellules, une du père et une de la mère. Chacune apporte la moitié de ses chromosomes.</p>`
+      + schema(SCHEMAS.goutte, 'Deux cellules, une moitié chacune, puis une seule.')
+      + `<p>Ibn Abbas, cousin du Prophète, expliquait déjà ce «~mélange~» comme l'eau de l'homme et l'eau de la femme qui se réunissent. C'est Ibn Kathir qui le rapporte.</p><p>Ce n'était pas l'avis d'Aristote, dont l'autorité était immense. Pour lui, la femme fournit seulement la matière, et l'homme ce qui lui donne forme. Il compare la semence à la présure qui fait cailler le lait. En revanche, des médecins grecs comme Galien parlaient déjà de deux semences qui se mélangent. Le Coran n'était donc pas le seul à le dire.</p>`
+      + `<h4>Les étapes</h4>`
+      + coran('ثُمَّ جَعَلْنَٰهُ نُطْفَةًۭ فِى قَرَارٍۢ مَّكِينٍۢ ۝ ثُمَّ خَلَقْنَا ٱلنُّطْفَةَ عَلَقَةًۭ فَخَلَقْنَا ٱلْعَلَقَةَ مُضْغَةًۭ فَخَلَقْنَا ٱلْمُضْغَةَ عِظَٰمًۭا فَكَسَوْنَا ٱلْعِظَٰمَ لَحْمًۭا', 'puis Nous en fîmes une goutte de sperme dans un reposoir solide. Ensuite, Nous avons fait du sperme une adhérence~; et de l\'adhérence Nous avons créé un embryon~; puis, de cet embryon Nous avons créé des os et Nous avons revêtu les os de chair.', 'Al-Mu\'minun 23:13-14 (extrait)', '23:12-14')
+      + `<p>Entre le 7e et le 12e~jour, l'embryon se fixe dans la paroi de l'utérus. Vers le 22e~jour, son cœur commence à battre. À la 4e~semaine, il mesure de 2 à 5~mm et son dos porte une série de petits blocs, les somites. Vers la 7e~semaine, les premiers os commencent à se former.</p>`
+      + schema(SCHEMAS.embryon, 'Quatre moments du développement. Les tailles ne sont pas à l\'échelle.')
+      + `<p>Le mot traduit par «~adhérence~», <i>'alaqa</i>, peut désigner une chose accrochée, une sangsue ou du sang coagulé. Ibn Kathir décrit une forme rouge et allongée, comme une sangsue. Le mot suivant, <i>moudgha</i>, est pour lui un morceau de chair encore sans forme.</p><p>Deux précisions. Au IIe~siècle, Galien décrivait déjà quatre étapes. Et le verset cite les os avant la chair~: nos sources ne permettent pas d'affirmer que tous les os se forment avant les muscles, donc nous ne présentons pas cet ordre comme une preuve.</p>`
+      + sources(['StatPearls, la fécondation', 'https://www.ncbi.nlm.nih.gov/books/NBK542186/'], ['Aristote, De la génération des animaux (en anglais)', 'https://www.faculty.umb.edu/gary_zabel/Courses/Bodies,%20Souls,%20and%20Robots/Texts/Aristotle/on_the_generation_of_animals.htm'], ['Les deux semences chez Hippocrate et Galien', 'https://library.oapen.org/bitstream/20.500.12657/54634/1/9780429438974_10.4324_9780429438974-14.pdf'], ['Université de Nouvelle-Galles du Sud (UNSW), les stades de l\'embryon', 'https://embryology.med.unsw.edu.au/embryology/index.php/Carnegie_stage_table'], ['UNSW, la 4e~semaine', 'https://embryology.med.unsw.edu.au/embryology/index.php/Week_4'], ['Liana Saif, 2016, les étapes selon Galien', 'https://www.lancaster.ac.uk/jais/volume/docs/vol16/v16_07_saif_181-198.pdf'], TAFSIR('76:2', '76:2'), TAFSIR('23:12', '23:12')) },
+
+  /* Article d'islam-guide : texte d'origine dans <template id="t-a">, à ne jamais modifier */
+  { id: 'a', article: true, fond: 'embryon', titre: 'The Quran on Human Embryonic Development', ref: 'Quran, 23:12-14', verset: 'We created man from an extract of clay. Then We made him as a drop in a place of settlement, firmly fixed.', labo: 'Embryology', science: 'Literally, the Arabic word alaqah has three meanings: (1) leech, (2) suspended thing, and (3) blood clot.' },
+
+  { id: 'objections', fond: 'aube', titre: 'Notre méthode et les objections', ref: 'Notre méthode', verset: 'Des faits établis, le sens des mots arabes, et les limites dites clairement.', labo: 'Les objections', science: 'Les Grecs le savaient-ils déjà ? Le Coran se trompe-t-il sur l\'origine du sperme ?',
+    texte: `<h4>Notre méthode</h4><ul><li>Nous utilisons des faits scientifiques établis, pas des hypothèses.</li><li>Nous respectons le sens des mots arabes, sans forcer le texte.</li><li>Nous ne disons jamais que la lecture scientifique est le seul sens d'un verset. Quand les commentateurs anciens comprenaient autre chose, nous le signalons.</li><li>Nous ne mêlons pas à la science ce qui relève de l'invisible, comme les anges ou l'au-delà.</li><li>Ces rapprochements viennent en complément d'autres preuves. La foi ne repose pas sur eux seuls.</li></ul>`
+      + `<h4>«~Vous lisez la science d'aujourd'hui dans un texte ancien~»</h4><p>Le risque existe. C'est pourquoi chaque partie distingue ce que dit le verset, ce que comprenaient les anciens et ce qui est une lecture moderne. À toi de voir si le rapprochement te convainc.</p>`
+      + `<h4>«~Les Grecs le savaient déjà~»</h4><p>Pour certains points, oui~: Galien décrivait des étapes de l'embryon, et Thalès parlait de l'eau. Nous le disons dans les parties concernées. Un verset proche d'une idée déjà connue n'est pas une preuve à lui seul.</p>`
+      + `<h4>«~Le Coran se trompe sur l'origine du sperme~»</h4>`
+      + coran('خُلِقَ مِن مَّآءٍۢ دَافِقٍۢ ۝ يَخْرُجُ مِنۢ بَيْنِ ٱلصُّلْبِ وَٱلتَّرَآئِبِ', 'Il a été créé d\'une giclée d\'eau sortie d\'entre les lombes et les côtes.', 'At-Tariq 86:6-7', '86:6-7')
+      + `<p>L'objection est connue~: le sperme ne se forme pas entre le dos et les côtes. Le liquide vient surtout des vésicules séminales, situées dans le bassin, qui en fournissent environ 70~%.</p><p>Les savants musulmans ont compris ce verset de plusieurs façons~:</p><ul><li>Pour Ibn Abbas et Ibn Kathir, il s'agit du dos de l'homme et du haut de la poitrine de la femme. Le verset désigne alors les deux parents.</li><li>Pour Ibn al-Qayyim, les deux mots parlent du corps de l'homme.</li><li>Certains traducteurs modernes comprennent que c'est l'être humain qui sort, à la naissance, et non le liquide.</li></ul><p>Aucune de ces lectures n'est une description médicale précise. Nous ne présentons donc pas ce verset comme une preuve scientifique, et il ne suffit pas non plus à démontrer une erreur.</p>`
+      + sources(['StatPearls, les vésicules séminales', 'https://www.ncbi.nlm.nih.gov/books/NBK499854/'], ['IslamQA, les avis des savants sur 86:7 (en anglais)', 'https://islamqa.info/en/answers/118879'], ['Traductions comparées de 86:7', 'https://islamawakened.com/quran/86/7/'], TAFSIR('86:7', '86:7')) },
+];
+
+/* ---------- Affichage ---------- */
 const $ = s => document.querySelector(s);
-const lire = $('#lire'), lecture = $('#lecture'), grand = $('#grand');
 const CALME = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const borne = x => Math.min(1, Math.max(0, x));
-
-/* ---------- Lecture ---------- */
-const ouvre = id => {
-  lecture.replaceChildren($('#t-' + id).content.cloneNode(true));
-  if (!lire.open) { document.documentElement.style.overflow = 'hidden'; lire.showModal(); }
-  lire.scrollTop = 0;
-};
-$('#preuves').addEventListener('click', e => { const b = e.target.closest('[data-id]'); if (b) ouvre(b.dataset.id); });
+const fin = s => s.replace(/~/g, '\u00a0');
+const lire = $('#lire');
+$('#preuves').innerHTML = fin(PREUVES.map(p => `<section data-fond="${p.fond}" data-id="${p.id}"><button class="p"${p.article ? ' lang="en"' : ''}><b>${p.titre}</b><span><span class="d">${p.ref}</span><span class="t">${p.verset}</span></span><svg class="fl" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg><span><span class="d">${p.labo || "Ce qu'on observe"}</span><span class="t">${p.science}</span></span><span class="plus" lang="fr">Voir plus${p.article ? ' <i>(article en anglais)</i>' : ''}</span></button></section>`).join(''));
+$('#preuves').addEventListener('click', e => {
+  const b = e.target.closest('[data-id]'); if (!b) return;
+  const p = PREUVES.find(p => p.id === b.dataset.id);
+  const lecture = $('#lecture');
+  lecture.classList.toggle('article', !!p.article);
+  lecture.lang = p.article ? 'en' : 'fr';
+  if (p.article) lecture.replaceChildren($('#t-' + p.id).content.cloneNode(true));
+  else lecture.innerHTML = `<h3 id="lire-t">${p.titre}</h3>` + fin(p.texte);
+  document.documentElement.style.overflow = 'hidden';
+  lire.showModal(); lire.scrollTop = 0;
+});
 lire.addEventListener('close', () => { document.documentElement.style.overflow = ''; });
+const grand = $('#grand');
 lire.addEventListener('click', e => {
   if (e.target === lire || e.target.closest('.fermer')) return lire.close();
   const a = e.target.closest('a'); if (!a) return;
   const h = a.getAttribute('href');
-  if (a.dataset.suite) { e.preventDefault(); ouvre(a.dataset.suite); }
-  else if (a.classList.contains('zoom')) { e.preventDefault(); const i = grand.firstChild; i.src = h; i.alt = a.firstChild.alt; grand.showModal(); }
+  if (a.classList.contains('zoom')) { e.preventDefault(); const i = grand.firstChild; i.src = h; i.alt = a.firstChild.alt; grand.showModal(); }
   else if (h.startsWith('#')) { e.preventDefault(); document.getElementById(h.slice(1))?.scrollIntoView({ block: 'center' }); }
 });
 grand.addEventListener('click', () => grand.close());
@@ -363,6 +405,7 @@ const peint = () => {
   prevu = false;
   const y = scrollY / parties[0].offsetTop <= 1 ? scrollY / parties[0].offsetTop : 1 + parties.reduce((n, s) => n + borne((scrollY - s.offsetTop) / s.offsetHeight), 0);
   couches.forEach((c, i) => {
+    if (c.dataset.src && y > plages[i][0] - 2.5) { c.src = c.dataset.src; delete c.dataset.src; }
     const [a, b] = plages[i], avance = borne((y - a + .7) / (b - a + .4));
     c.style.opacity = i ? borne((y - a + .7) / .5) : 1;
     if (!CALME && c.id !== 'f-abysse') c.style.transform = `scale(${1 + avance * .09})`;
@@ -372,8 +415,71 @@ const peint = () => {
 const demande = () => { if (!prevu) { prevu = true; requestAnimationFrame(peint); } };
 addEventListener('scroll', demande, { passive: true });
 addEventListener('resize', demande);
-document.querySelectorAll('#fond [data-src]').forEach(i => { i.src = i.dataset.src; });
-$('.voir').addEventListener('click', e => { e.preventDefault(); $('#preuves').scrollIntoView({ behavior: CALME ? 'auto' : 'smooth' }); });
+/* ---------- Une partie à la fois : molette, clavier ; le doigt suit l'accroche CSS ---------- */
+const ecrans = [$('.ouverture'), ...parties];
+const DUREE = 750;                             // pendant ce temps, les crans suivants sont ignorés
+let cible = 0, verrou = 0, dernier = 0, force = 0, pas = false;
+const haut = e => e.getBoundingClientRect().top + scrollY;
+const actuel = () => ecrans.reduce((m, e, i) => Math.abs(haut(e) - scrollY) < Math.abs(haut(ecrans[m]) - scrollY) ? i : m, 0);
+const va = i => {
+  cible = Math.min(ecrans.length - 1, Math.max(0, i));
+  verrou = performance.now() + (CALME ? 250 : DUREE);
+  scrollTo({ top: haut(ecrans[cible]), behavior: CALME ? 'auto' : 'smooth' });
+};
+const avance = sens => va((performance.now() < verrou ? cible : actuel()) + sens);
+// Écran trop bas pour contenir une carte entière : on garde le défilement ordinaire
+const mesure = () => {
+  const c = document.documentElement.classList, i = actuel(), avant = pas;
+  c.remove('pas');
+  pas = ecrans.every(e => e.offsetHeight <= innerHeight + 1);
+  c.toggle('pas', pas);
+  if (pas && avant) scrollTo({ top: haut(ecrans[i]), behavior: 'instant' });
+};
+addEventListener('wheel', e => {
+  if (!pas || lire.open || e.ctrlKey || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
+  e.preventDefault();
+  const f = Math.abs(e.deltaY) * (e.deltaMode ? 40 : 1), t = performance.now();
+  if (f < 4) return;
+  // Un pavé tactile continue d'envoyer des valeurs décroissantes après le geste : elles ne comptent pas
+  const nouveau = t - dernier > 150 || (f >= 50 && f >= force);
+  dernier = t; force = f;
+  if (nouveau && t > verrou) avance(Math.sign(e.deltaY));
+}, { passive: false });
+addEventListener('keydown', e => {
+  if (!pas || lire.open || e.ctrlKey || e.metaKey || e.altKey) return;
+  const surBouton = e.target.closest?.('a,button');
+  const i = { ArrowDown: 1, PageDown: 1, ArrowUp: -1, PageUp: -1, ' ': surBouton ? 0 : e.shiftKey ? -1 : 1 }[e.key];
+  if (i) { e.preventDefault(); avance(i); }
+  else if (e.key === 'Home' || e.key === 'End') { e.preventDefault(); va(e.key === 'Home' ? 0 : ecrans.length - 1); }
+});
+// Au doigt : un glissement trop court pour l'accroche CSS mène quand même à la partie suivante
+let doigt = null, repos = 0;
+const verifie = () => {
+  clearTimeout(repos);
+  repos = setTimeout(() => {
+    const d = doigt; doigt = null;
+    if (d && d.fini && pas && !lire.open && Math.abs(d.dy) > 45 && actuel() === d.i) va(d.i + Math.sign(d.dy));
+  }, 120);
+};
+addEventListener('touchstart', e => {
+  clearTimeout(repos);
+  doigt = e.touches.length === 1 && !lire.open ? { x: e.touches[0].clientX, y: e.touches[0].clientY, i: actuel(), dy: 0 } : null;
+}, { passive: true });
+addEventListener('touchend', e => {
+  if (!doigt) return;
+  const { clientX, clientY } = e.changedTouches[0];
+  doigt.dy = Math.abs(doigt.y - clientY) > Math.abs(doigt.x - clientX) ? doigt.y - clientY : 0;
+  doigt.fini = true; verifie();
+}, { passive: true });
+addEventListener('scroll', () => { if (doigt?.fini) verifie(); }, { passive: true });
+let largeur = innerWidth, hauteur = innerHeight;
+addEventListener('resize', () => {             // la barre d'adresse mobile ne doit pas relancer la mesure
+  if (innerWidth === largeur && Math.abs(innerHeight - hauteur) < 120) return;
+  largeur = innerWidth; hauteur = innerHeight; mesure();
+});
+document.fonts?.ready.then(mesure);
+mesure();
+$('.voir').addEventListener('click', e => { e.preventDefault(); va(1); });
 peint();
 }
 </script>
