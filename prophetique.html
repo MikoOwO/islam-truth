@@ -4,15 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Prophétique · Preuves de la véracité de l'islam</title>
-<meta name="description" content="Des événements annoncés bien avant qu'ils n'arrivent, dans la Bible et dans le Coran.">
+<meta name="description" content="Des événements annoncés bien avant qu'ils n'arrivent, et ce qui s'est passé ensuite.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Amiri&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="prophetique/dune.jpg">
 <style>
 *{box-sizing:border-box}
-html{background:#1a100a;scroll-behavior:smooth}
+html{background:#1a100a}
 body{margin:0;color:#FBF6EC;font-family:Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
 a{color:inherit;text-decoration:none}
+#preuves{outline:none}
 :focus-visible{outline:2px solid #EBCF94;outline-offset:4px}
 
 /* Désert animé, fixe derrière la page */
@@ -32,45 +33,46 @@ h1{margin:0;font-family:'Cormorant Garamond',Georgia,serif;font-weight:500;font-
 .axes a{min-width:180px;padding:15px 26px;border-radius:999px;border:1px solid rgba(235,207,148,.8);background:rgba(26,14,6,.4);font-weight:500;transition:background .3s,color .3s}
 .axes a:hover{background:#EBCF94;color:#1a100a}
 
-/* Traversée : le désert avance avec le défilement */
-.traversee{height:260vh;padding-top:70vh}
-.verset{position:sticky;top:50vh;transform:translateY(-50%);max-width:760px;margin:0 auto;padding:0 24px;text-align:center;text-shadow:0 1px 20px rgba(26,14,6,.9),0 0 4px rgba(26,14,6,.5)}
+/* Preuves */
+.preuves{max-width:1040px;margin:0 auto;padding:72px 24px 120px;min-height:100vh}
+.tete{max-width:640px;margin-bottom:44px}
+h2{margin:0;font-family:'Cormorant Garamond',Georgia,serif;font-weight:500;font-size:clamp(40px,5vw,60px);line-height:1.05;text-wrap:balance}
+.tete p{margin:14px 0 0;font-size:17px;line-height:1.6;color:#F0E4CF;text-wrap:balance}
+h3{margin:0;font-family:'Cormorant Garamond',Georgia,serif;font-weight:500;font-size:clamp(28px,3.2vw,38px);line-height:1.12;text-wrap:balance}
+.p{display:block;width:100%;font:inherit;color:inherit;text-align:left;background:rgba(30,18,10,.84);border:0;border-radius:14px;padding:22px 26px;cursor:pointer;transition:background .25s}
+.p:hover{background:rgba(58,36,20,.92)}
+.p b{display:block;font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;font-size:26px;line-height:1.15}
+.p .d{display:block;font-size:14px;font-weight:600;color:#EBCF94;font-variant-numeric:tabular-nums}
+.p .t{display:block;margin-top:6px;font-size:16px;line-height:1.5;color:#F3EADB}
+.pile{display:grid;gap:12px}
+.duo .p{display:grid;grid-template-columns:1fr 28px 1fr;gap:6px 22px;align-items:start}
+.duo .p b{grid-column:1/-1;margin-bottom:8px}
+.duo .fl{align-self:center;color:#EBCF94}
+/* Lecture */
+dialog{width:min(720px,100%);max-height:88vh;max-height:88dvh;margin:auto;padding:0;border:0;border-radius:18px;background:#24160d;color:#F3EADB;overflow:auto;overscroll-behavior:contain}
+dialog::backdrop{background:rgba(18,9,3,.7)}
+.lecture{padding:34px 38px 40px;font-size:17px;line-height:1.7}
+.lecture h3{margin:0 56px 22px 0;color:#FBF6EC}
+.lecture p{margin:0 0 16px}
+.lecture p:last-child{margin:0}
+.fermer{position:sticky;float:right;top:14px;margin:14px 14px 0 0;width:44px;height:44px;border-radius:50%;border:0;background:#3d281a;color:#FBF6EC;cursor:pointer;display:grid;place-items:center}
+.fermer:hover{background:#EBCF94;color:#1a100a}
 .ar,.fr,.cit,.hook{text-wrap:balance}
 .ar{font-family:Amiri,serif;direction:rtl;line-height:1.9;color:#FBEFD2}
-.verset .ar{margin:0;font-size:clamp(25px,3vw,38px)}
-.verset .fr{margin:10px 0 0;font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-size:clamp(21px,2.1vw,27px);line-height:1.35}
-.source{margin:12px 0 0;font-size:14px;color:#F0DDB4}
+blockquote{margin:0 0 22px;padding:20px 22px;border-radius:10px;background:rgba(235,207,148,.1)}
+.lecture .ar{margin:0 0 8px;font-size:25px}
+.lecture .cit{margin:0;font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-size:22px;line-height:1.4}
+.lecture .source{margin:10px 0 0;font-size:14px;line-height:1.5;color:#E6D0A2}
+.lecture a{text-decoration:underline;text-underline-offset:3px}
+.note{margin:56px 0 0;font-size:14px;color:#E6D6B8}
 
-/* Articles */
-.articles{max-width:780px;margin:0 auto;padding:40px 24px 120px}
-.groupe{scroll-margin-top:32px;padding-top:40px}
-.groupe+.groupe{margin-top:56px}
-h2{margin:0 0 18px;font-family:'Cormorant Garamond',Georgia,serif;font-weight:500;font-size:clamp(38px,5vw,56px);line-height:1.05}
-details{background:rgba(30,18,10,.86);border-radius:14px;margin-top:12px}
-summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:1fr 24px;gap:4px 18px;align-items:center;padding:22px 26px;border-radius:14px}
-summary::-webkit-details-marker{display:none}
-summary:hover h3{color:#EBCF94}
-h3{margin:0;font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;font-size:clamp(23px,2.6vw,28px);line-height:1.15;transition:color .3s}
-summary .ou{grid-row:2;font-size:14px;color:#D8C4A0}
-summary svg{grid-row:1/3;grid-column:2;transition:transform .3s;color:#EBCF94}
-details[open] summary svg{transform:rotate(180deg)}
-.texte{padding:0 26px 28px;font-size:17px;line-height:1.7;color:#F3EADB}
-.texte p{margin:0 0 16px;max-width:65ch}
-.texte p:last-child{margin:0}
-blockquote{margin:4px 0 22px;padding:20px 22px;border-radius:10px;background:rgba(235,207,148,.1)}
-blockquote .ar{margin:0 0 8px;font-size:25px}
-blockquote .cit{margin:0;font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-size:22px;line-height:1.4}
-blockquote .source{margin:10px 0 0}
-.note{margin:56px 0 0;font-size:14px;line-height:1.6;color:#E6D6B8}
-.source a,.note a{text-decoration:underline;text-underline-offset:3px}
-@media(max-width:600px){
+@media(max-width:700px){
   .retour{left:20px;top:10px}
-  .axes{flex-direction:column;width:100%;max-width:300px}
-  .articles{padding:20px 14px 90px}
-  .groupe h2,.note{padding:0 6px}
-  summary{padding:20px 18px}.texte{padding:0 18px 24px}
+  .preuves{padding:56px 14px 110px}.tete,.note{padding:0 6px}
+  .p{padding:20px 18px}
+  .duo .p{grid-template-columns:1fr;gap:4px}.duo .fl{transform:rotate(90deg);justify-self:start}
+  .lecture{padding:26px 20px 32px}
 }
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.traversee{height:auto;padding:12vh 0}.verset{position:static;transform:none}}
 </style>
 </head>
 <body>
@@ -86,79 +88,70 @@ blockquote .source{margin:10px 0 0}
 <header class="ouverture">
   <h1>Prophétique</h1>
   <p class="hook">Des événements annoncés bien avant qu'ils n'arrivent.</p>
-  <nav class="axes" aria-label="Les deux axes"><a href="#bible">Dans la Bible</a><a href="#coran">Dans le Coran</a></nav>
+  <div class="axes"><a href="#preuves">Voir les preuves</a></div>
 </header>
 
-<section class="traversee" id="traversee">
-  <div class="verset">
-    <p class="ar" lang="ar">ٱلرَّسُولَ ٱلنَّبِىَّ ٱلْأُمِّىَّ ٱلَّذِى يَجِدُونَهُۥ مَكْتُوبًا عِندَهُمْ فِى ٱلتَّوْرَىٰةِ وَٱلْإِنجِيلِ</p>
-    <p class="fr">« … le Messager, le Prophète illettré qu’ils trouvent écrit (mentionné) chez eux dans la Thora et l’Évangile. »</p>
-    <p class="source"><a href="https://quran.com/7:157?translations=31">Coran, Al-A'raf 7:157 (extrait)</a></p>
-  </div>
-</section>
-
-<main class="articles" id="articles">
-  <section class="groupe" id="bible">
-    <h2>Dans la Bible</h2>
-
-    <details open><summary><h3>Un prophète comme Moïse</h3><span class="ou">Deutéronome 18:18</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
-      <div class="texte">
-        <blockquote><p class="cit">« Je leur susciterai du milieu de leurs frères un prophète comme toi… »</p><p class="source">Deutéronome 18:18, traduction Louis Segond 1910</p></blockquote>
-        <p>Dans ce passage, Dieu s'adresse à Moïse et lui annonce un prophète à venir, dans la bouche duquel Il mettra Ses paroles.</p>
-        <p>Des auteurs musulmans y reconnaissent Muhammad ﷺ. Les « frères » des enfants d'Israël seraient les descendants d'Ismaël, et la ressemblance avec Moïse est forte : tous deux ont reçu une loi, guidé un peuple et connu l'exil.</p>
-        <p>Les chrétiens, eux, appliquent ce verset à Jésus (Actes 3:22). À chacun de comparer les textes.</p>
-      </div></details>
-
-    <details><summary><h3>Le serviteur et les villages de Kédar</h3><span class="ou">Ésaïe 42:1 et 42:11</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
-      <div class="texte">
-        <blockquote><p class="cit">« Voici mon serviteur, que je soutiendrai, Mon élu, en qui mon âme prend plaisir. »</p><p class="source">Ésaïe 42:1, traduction Louis Segond 1910</p></blockquote>
-        <p>Le chapitre décrit un serviteur choisi par Dieu, chargé d'apporter la justice aux nations. Quelques versets plus loin, le texte invite le désert et les villages de Kédar à élever la voix.</p>
-        <p>Or Kédar est, dans la Genèse (25:13), l'un des fils d'Ismaël. Des auteurs musulmans y voient donc une allusion à l'Arabie, la terre où est né le Prophète ﷺ.</p>
-        <p>L'Évangile de Matthieu (12:18) applique ce passage à Jésus.</p>
-      </div></details>
-
-    <details><summary><h3>Un autre consolateur</h3><span class="ou">Jean 14:16</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
-      <div class="texte">
-        <blockquote><p class="cit">« Et moi, je prierai le Père, et il vous donnera un autre consolateur, afin qu'il demeure éternellement avec vous »</p><p class="source">Jean 14:16, traduction Louis Segond 1910</p></blockquote>
-        <p>Jésus annonce à ses disciples la venue d'« un autre » consolateur après lui. Des auteurs musulmans y lisent l'annonce d'un messager à venir, dont l'enseignement resterait.</p>
-        <p>La lecture chrétienne s'appuie sur Jean 14:26, qui identifie ce consolateur à l'Esprit saint.</p>
-      </div></details>
-  </section>
-
-  <section class="groupe" id="coran">
-    <h2>Dans le Coran</h2>
-
-    <details><summary><h3>La victoire annoncée des Romains</h3><span class="ou">Ar-Rum 30:2-4</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
-      <div class="texte">
-        <blockquote><p class="ar" lang="ar">غُلِبَتِ ٱلرُّومُ ۝ فِىٓ أَدْنَى ٱلْأَرْضِ وَهُم مِّنۢ بَعْدِ غَلَبِهِمْ سَيَغْلِبُونَ ۝ فِى بِضْعِ سِنِينَ</p><p class="cit">« Les Romains ont été vaincus, dans le pays voisins, et après leur défaite ils seront les vainqueurs, dans quelques années. »</p><p class="source"><a href="https://quran.com/30:2-4?translations=31">Coran, Ar-Rum 30:2-4 (extrait), traduction Hamidullah</a></p></blockquote>
-        <p>Quand ces versets sont révélés à La Mecque, les Perses dominent les Romains d'Orient. Ils ont notamment pris Jérusalem en 614.</p>
-        <p>Ibn Kathir rapporte qu'Abou Bakr proclama ces versets dans La Mecque, et que des Quraychites parièrent contre lui. L'empereur Héraclius reprit ensuite l'avantage, jusqu'à sa victoire de Ninive en 627.</p>
-      </div></details>
-
-    <details><summary><h3>L'entrée dans la Mosquée sacrée</h3><span class="ou">Al-Fath 48:27</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
-      <div class="texte">
-        <blockquote><p class="ar" lang="ar">لَتَدْخُلُنَّ ٱلْمَسْجِدَ ٱلْحَرَامَ إِن شَآءَ ٱللَّهُ ءَامِنِينَ</p><p class="cit">« … vous entrerez dans la Mosquée Sacrée si Allah veut, en toute sécurité… »</p><p class="source"><a href="https://quran.com/48:27?translations=31">Coran, Al-Fath 48:27 (extrait), traduction Hamidullah</a></p></blockquote>
-        <p>En l'an 6 de l'Hégire, les musulmans partent vers La Mecque, mais doivent faire demi-tour après la trêve de Hudaybiya. Certains compagnons sont déçus : le Prophète ﷺ leur avait raconté s'être vu en rêve entrer à La Mecque.</p>
-        <p>Selon Ibn Kathir, l'annonce s'accomplit l'année suivante, en l'an 7, lorsque le Prophète ﷺ et ses compagnons entrent à La Mecque pour la 'Omra.</p>
-      </div></details>
-
-    <details><summary><h3>La déroute annoncée avant Badr</h3><span class="ou">Al-Qamar 54:45</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
-      <div class="texte">
-        <blockquote><p class="ar" lang="ar">سَيُهْزَمُ ٱلْجَمْعُ وَيُوَلُّونَ ٱلدُّبُرَ</p><p class="cit">« Leur rassemblement sera bientôt mis en déroute, et ils fuiront. »</p><p class="source"><a href="https://quran.com/54:45?translations=31">Coran, Al-Qamar 54:45, traduction Hamidullah</a></p></blockquote>
-        <p>Ce verset vise les Quraychites, sûrs de leur nombre et de leur force. 'Aïcha rapporte que le verset qui le suit fut révélé à La Mecque, alors qu'elle était encore une petite fille.</p>
-        <p>Des années plus tard, le jour de la bataille de Badr, le Prophète ﷺ sortit de sa tente en récitant ces versets. L'armée de Quraych fut vaincue ce jour-là. Ces deux récits sont rapportés par al-Bukhari et cités par Ibn Kathir.</p>
-      </div></details>
-  </section>
-
-  <p class="note">Articles d'exemple, en cours de rédaction et de relecture.</p>
+<main class="preuves" id="preuves" tabindex="-1">
+  <div class="tete"><h2>Annoncé, puis arrivé</h2><p>D'abord l'annonce, ensuite ce qui s'est passé. À vous de juger.</p></div>
+  <div id="vue"></div>
+  <p class="note">Textes d'exemple, en cours de rédaction et de relecture.</p>
 </main>
 </div>
 
+<dialog id="lire" aria-labelledby="lire-t"><button class="fermer" aria-label="Fermer"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div class="lecture" id="lecture"></div></dialog>
+
 <script>
+/* ---------- Les preuves ---------- */
+const coran = (ar, fr, ref, url) => `<blockquote><p class="ar" lang="ar">${ar}</p><p class="cit">«~${fr}~»</p><p class="source"><a href="https://quran.com/${url}?translations=31">Coran, ${ref}, traduction Hamidullah</a></p></blockquote>`;
+const bible = (fr, ref) => `<blockquote><p class="cit">«~${fr}~»</p><p class="source">${ref}, traduction Louis Segond 1910</p></blockquote>`;
+const PREUVES = [
+  { id: 'romains', titre: 'La victoire des Romains', annonceLe: 'Avant 622', annonce: 'Les Romains, vaincus par les Perses, l\'emporteront dans quelques années.', arriveLe: '627', arrive: 'L\'empereur Héraclius bat les Perses à Ninive.',
+    texte: coran('غُلِبَتِ ٱلرُّومُ ۝ فِىٓ أَدْنَى ٱلْأَرْضِ وَهُم مِّنۢ بَعْدِ غَلَبِهِمْ سَيَغْلِبُونَ ۝ فِى بِضْعِ سِنِينَ', 'Les Romains ont été vaincus, dans le pays voisins, et après leur défaite ils seront les vainqueurs, dans quelques années.', 'Ar-Rum 30:2-4 (extrait)', '30:2-4')
+      + `<p>Quand ces versets sont révélés à La Mecque, les Perses dominent les Romains d'Orient. Ils ont notamment pris Jérusalem en 614.</p><p>Ibn Kathir rapporte qu'Abou Bakr proclama ces versets dans La Mecque, et que des Quraychites parièrent contre lui. Héraclius reprit ensuite l'avantage, jusqu'à sa victoire de Ninive en 627.</p>` },
+  { id: 'feu', titre: 'Le feu du Hijaz', annonceLe: 'Avant 632', annonce: 'Un feu sortira de la terre du Hijaz, en Arabie.', arriveLe: '1256', arrive: 'Un volcan entre en éruption près de Médine pendant 52 jours.',
+    texte: `<blockquote><p class="cit">Le Prophète ﷺ annonce qu'un feu sortira de la terre du Hijaz, et que sa lueur atteindra le cou des chameaux à Bosra, en Syrie.</p><p class="source">Résumé du hadith, <a href="https://sunnah.com/bukhari:7118">Sahih al-Bukhari 7118</a></p></blockquote><p>Al-Bukhari, qui consigne cette parole dans son recueil, meurt en 870. Près de quatre siècles plus tard, en 1256, un volcan entre en éruption près de Médine, dans le Hijaz.</p><p>Le <a href="https://sgs.gov.sa/public/en/pages/historical-volcanism">service géologique saoudien</a> décrit une série de séismes, puis 52 jours d'activité et une coulée de lave arrivée à environ 12 km de la ville.</p>` },
+  { id: 'perse', titre: 'Les trésors de l\'empereur perse', annonceLe: 'Avant 632', annonce: 'Les trésors de Khosro, le roi de Perse, seront ouverts.', arriveLe: '637', arrive: 'Les musulmans prennent Ctésiphon, la capitale perse.',
+    texte: `<blockquote><p class="cit">Le Prophète ﷺ dit à 'Adi ibn Hatim que, s'il vit assez longtemps, il verra s'ouvrir les trésors de Khosro.</p><p class="source">Résumé du hadith, <a href="https://sunnah.com/bukhari:3595">Sahih al-Bukhari 3595</a></p></blockquote><p>La Perse est alors l'une des deux grandes puissances de la région. En 637, quelques années après la mort du Prophète ﷺ, sa capitale Ctésiphon tombe.</p><p>Dans le même récit, 'Adi raconte qu'il faisait partie de ceux qui ont ouvert ces trésors.</p>` },
+  { id: 'tours', titre: 'Les bergers et les tours', annonceLe: 'Avant 632', annonce: 'Des bergers pauvres et pieds nus rivaliseront dans la construction de hauts bâtiments.', arriveLe: 'Aujourd\'hui', arrive: 'L\'Arabie et le Golfe se disputent les plus hautes tours du monde.',
+    texte: `<blockquote><p class="cit">Parmi les signes de l'Heure, le Prophète ﷺ cite des bergers pauvres, aux pieds nus, qui rivalisent dans la construction de hauts bâtiments.</p><p class="source">Résumé du hadith, <a href="https://sunnah.com/muslim:8a">Sahih Muslim 8</a></p></blockquote><p>Muslim, qui consigne cette parole dans son recueil, meurt en 875. Beaucoup de musulmans la rapprochent de l'Arabie et du Golfe d'aujourd'hui, passés en quelques générations de la vie pastorale aux gratte-ciel.</p><p>La plus haute tour du monde, le Burj Khalifa de Dubaï, mesure 828 mètres. À Djeddah, une tour encore plus haute est en construction.</p>` },
+  { id: 'mosquee', titre: 'L\'entrée à La Mecque', annonceLe: '628', annonce: 'Les musulmans, refoulés de La Mecque, y entreront en sécurité.', arriveLe: '629', arrive: 'Ils entrent à La Mecque et accomplissent le petit pèlerinage.',
+    texte: coran('لَتَدْخُلُنَّ ٱلْمَسْجِدَ ٱلْحَرَامَ إِن شَآءَ ٱللَّهُ ءَامِنِينَ', '… vous entrerez dans la Mosquée Sacrée si Allah veut, en toute sécurité…', 'Al-Fath 48:27 (extrait)', '48:27')
+      + `<p>En l'an 6 de l'Hégire, les musulmans partent vers La Mecque, mais doivent faire demi-tour après la trêve de Hudaybiya. Certains compagnons sont déçus~: le Prophète ﷺ leur avait raconté s'être vu en rêve entrer à La Mecque.</p><p>Selon Ibn Kathir, l'annonce s'accomplit l'année suivante, en l'an 7.</p>` },
+  { id: 'badr', titre: 'La déroute de Quraych', annonceLe: 'Avant 622', annonce: 'Leur rassemblement sera mis en déroute.', arriveLe: '624', arrive: 'L\'armée de Quraych est vaincue à Badr.',
+    texte: coran('سَيُهْزَمُ ٱلْجَمْعُ وَيُوَلُّونَ ٱلدُّبُرَ', 'Leur rassemblement sera bientôt mis en déroute, et ils fuiront.', 'Al-Qamar 54:45', '54:45')
+      + `<p>Ce verset vise les Quraychites, sûrs de leur nombre et de leur force. 'Aïcha rapporte que le verset qui le suit fut révélé à La Mecque, alors qu'elle était encore une petite fille.</p><p>Des années plus tard, le jour de la bataille de Badr, le Prophète ﷺ sortit de sa tente en récitant ces versets. L'armée de Quraych fut vaincue ce jour-là. Ces deux récits sont rapportés par al-Bukhari et cités par Ibn Kathir.</p>` },
+  { id: 'moise', titre: 'Un prophète comme Moïse', annonceLe: 'Avant notre ère', annonce: 'Un prophète semblable à Moïse viendra du milieu de leurs frères.', arriveLe: 'VIIe siècle', arrive: 'Des auteurs musulmans y reconnaissent Muhammad ﷺ.',
+    texte: bible('Je leur susciterai du milieu de leurs frères un prophète comme toi…', 'Deutéronome 18:18')
+      + `<p>Dieu s'adresse ici à Moïse et lui annonce un prophète à venir. Des auteurs musulmans y reconnaissent Muhammad ﷺ~: les «~frères~» des enfants d'Israël seraient les descendants d'Ismaël, et les deux hommes ont reçu une loi, guidé un peuple et connu l'exil.</p><p>Les chrétiens appliquent ce verset à Jésus (Actes 3:22).</p>` },
+  { id: 'kedar', titre: 'Le serviteur et Kédar', annonceLe: 'Avant notre ère', annonce: 'Un serviteur apportera la justice aux nations, et les villages de Kédar élèveront la voix.', arriveLe: 'VIIe siècle', arrive: 'Des auteurs musulmans y voient une allusion à l\'Arabie.',
+    texte: bible('Voici mon serviteur, que je soutiendrai, Mon élu, en qui mon âme prend plaisir.', 'Ésaïe 42:1')
+      + `<p>Quelques versets plus loin (42:11), le texte invite le désert et les villages de Kédar à élever la voix. Or Kédar est, dans la Genèse (25:13), l'un des fils d'Ismaël. Des auteurs musulmans y voient donc une allusion à l'Arabie.</p><p>L'Évangile de Matthieu (12:18) applique ce passage à Jésus.</p>` },
+  { id: 'consolateur', titre: 'Un autre consolateur', annonceLe: 'Ier siècle', annonce: 'Jésus annonce la venue d\'un «~autre consolateur~» après lui.', arriveLe: 'VIIe siècle', arrive: 'Des auteurs musulmans y lisent l\'annonce d\'un messager à venir.',
+    texte: bible('Et moi, je prierai le Père, et il vous donnera un autre consolateur, afin qu\'il demeure éternellement avec vous', 'Jean 14:16')
+      + `<p>Des auteurs musulmans y lisent l'annonce d'un messager à venir, dont l'enseignement resterait.</p><p>La lecture chrétienne s'appuie sur Jean 14:26, qui identifie ce consolateur à l'Esprit saint.</p>` },
+];
+
+/* ---------- Affichage ---------- */
+const fin = t => t.replace(/~/g, '\u00a0');
+const vue = document.getElementById('vue'), lire = document.getElementById('lire');
+vue.innerHTML = fin(`<div class="duo pile">${PREUVES.map(p => `<button class="p" data-id="${p.id}"><b>${p.titre}</b><span><span class="d">${p.annonceLe}</span><span class="t">${p.annonce}</span></span><svg class="fl" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg><span><span class="d">${p.arriveLe}</span><span class="t">${p.arrive}</span></span></button>`).join('')}</div>`);
+vue.onclick = e => {
+  const b = e.target.closest('[data-id]');
+  if (b) {
+    const p = PREUVES.find(p => p.id === b.dataset.id);
+    document.getElementById('lecture').innerHTML = `<h3 id="lire-t">${p.titre}</h3>` + fin(p.texte);
+    document.documentElement.style.overflow = 'hidden';
+    lire.showModal(); lire.scrollTop = 0;
+  }
+};
+lire.addEventListener('close', () => document.documentElement.style.overflow = '');
+lire.onclick = e => { if (e.target === lire || e.target.closest('.fermer')) lire.close(); };
+
+/* ---------- Désert animé ---------- */
 const CALME = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const N = 96, film = document.getElementById('film'), ctx = film.getContext('2d');
 const dune = document.getElementById('dune'), nuit = document.getElementById('nuit');
-const trav = document.getElementById('traversee'), arts = document.getElementById('articles');
+const heros = document.querySelector('.ouverture'), preuves = document.getElementById('preuves');
 const images = new Array(N);
 const borne = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
 
@@ -195,27 +188,72 @@ function dessine(f) {
   if (b > a) peint(images[b], borne((f - a) / (b - a)));
 }
 
-/* Défilement -> position dans le film, fondu et assombrissement */
+/* Un écran de défilement = toute l'animation ; la suite avance un peu pendant la lecture */
 function lit() {
-  const y = scrollY, vh = innerHeight, debut = vh * .35, fin = arts.offsetTop - vh * .5;
-  const bas = document.documentElement.scrollHeight - vh;
-  /* 80 % du film pendant la traversée, le reste pendant la lecture */
-  cible = (borne((y - debut) / (fin - debut)) * .8 + borne((y - fin) / Math.max(1, bas - fin)) * .2) * (N - 1);
-  const z = borne(y / (vh * .9));
-  dune.style.opacity = 1 - borne((z - .35) / .65);
-  if (!CALME) dune.style.transform = 'scale(' + (1 + z * .9) + ')';
-  nuit.style.opacity = borne((y - fin + vh * .3) / (vh * .8)) * .45;
-  if (!CALME) { if (z >= 1) dune.pause(); else if (dune.paused) dune.play().catch(() => {}); }
+  const y = scrollY, vh = preuves.offsetTop, bas = document.documentElement.scrollHeight - innerHeight;
+  const z = borne(y / vh);
+  cible = (z * .85 + borne((y - vh) / Math.max(1, bas - vh)) * .15) * (N - 1);
+  dune.style.opacity = 1 - borne((z - .12) / .3);
+  if (!CALME) dune.style.transform = 'scale(' + (1 + z * 1.6) + ')';
+  heros.style.opacity = 1 - borne(z / .35);
+  preuves.style.opacity = CALME ? 1 : borne((z - .55) / .4);
+  nuit.style.opacity = borne((z - .6) / .4) * .45;
+  if (!CALME) { if (z >= .5) dune.pause(); else if (dune.paused) dune.play().catch(() => {}); }
 }
+
+/* Un seul geste fait passer du héros aux preuves (et retour) */
+let vol = null, libre = 0;
+function glisse(but) {
+  if (CALME) { scrollTo(0, but); return; }
+  const de = scrollY, t0 = performance.now(), duree = Math.min(1500, 500 + Math.abs(but - de) * 1.3);
+  cancelAnimationFrame(vol);
+  const pas = t => {
+    const k = borne((t - t0) / duree), e = k < .5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2;
+    scrollTo(0, de + (but - de) * e);
+    if (k < 1) vol = requestAnimationFrame(pas); else { vol = null; libre = performance.now() + 250; }
+  };
+  vol = requestAnimationFrame(pas);
+}
+/* sens > 0 : vers les preuves ; sens < 0 : vers le héros. Renvoie vrai si le geste est pris en charge */
+function geste(sens) {
+  if (CALME || lire.open) return false;
+  if (vol) return true;
+  const y = scrollY, but = preuves.offsetTop;
+  if (sens > 0 && y < but - 4) { glisse(but); return true; }
+  if (sens < 0 && y > 0 && y <= but + 4) { glisse(0); return true; }
+  return false;
+}
+addEventListener('wheel', e => {
+  if (e.ctrlKey || lire.open || !e.deltaY) return;
+  /* l'inertie du pavé tactile ne doit pas faire filer la page après l'arrivée */
+  if (!vol && performance.now() < libre) { libre = Math.min(libre + 40, performance.now() + 250); e.preventDefault(); return; }
+  if (geste(e.deltaY)) e.preventDefault();
+}, { passive: false });
+let doigt = null;
+addEventListener('touchstart', e => { doigt = e.touches.length === 1 ? e.touches[0].clientY : null; }, { passive: true });
+addEventListener('touchmove', e => {
+  if (vol) { if (e.cancelable) e.preventDefault(); return; }
+  if (doigt === null || CALME || lire.open || e.touches.length > 1) return;
+  const d = doigt - e.touches[0].clientY, but = preuves.offsetTop, y = scrollY;
+  if ((d > 0 && y < but - 4) || (d < 0 && y > 0 && y <= but + 4)) {
+    if (e.cancelable) e.preventDefault();
+    if (Math.abs(d) > 24) { doigt = null; geste(d); }
+  }
+}, { passive: false });
+addEventListener('keydown', e => {
+  if (e.target.closest('button,a,dialog') && e.key === ' ') return;
+  const s = { ArrowDown: 1, PageDown: 1, ' ': e.shiftKey ? -1 : 1, ArrowUp: -1, PageUp: -1 }[e.key];
+  if (s && geste(s)) e.preventDefault();
+});
+document.querySelector('.axes a').onclick = e => { e.preventDefault(); glisse(preuves.offsetTop); preuves.focus({ preventScroll: true }); };
 function boucle() {
   const ecart = cible - pos;
-  if (Math.abs(ecart) > .01) { pos += ecart * .14; sale = true; }
+  if (Math.abs(ecart) > .01) { pos += ecart * .22; sale = true; }
   if (sale) { sale = false; dessine(pos); }
   requestAnimationFrame(boucle);
 }
 addEventListener('scroll', lit, { passive: true });
 addEventListener('resize', () => { taille(); lit(); });
-document.querySelectorAll('details').forEach(d => d.addEventListener('toggle', lit));
 if (CALME) { dune.removeAttribute('autoplay'); dune.pause(); }
 taille(); lit(); pos = cible; charge(); boucle();
 </script>
