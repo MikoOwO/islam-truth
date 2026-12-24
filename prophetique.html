@@ -39,37 +39,15 @@ h1{margin:0;font-family:'Cormorant Garamond',Georgia,serif;font-weight:500;font-
 h2{margin:0;font-family:'Cormorant Garamond',Georgia,serif;font-weight:500;font-size:clamp(40px,5vw,60px);line-height:1.05;text-wrap:balance}
 .tete p{margin:14px 0 0;font-size:17px;line-height:1.6;color:#F0E4CF;text-wrap:balance}
 h3{margin:0;font-family:'Cormorant Garamond',Georgia,serif;font-weight:500;font-size:clamp(28px,3.2vw,38px);line-height:1.12;text-wrap:balance}
-.bloc+.bloc{margin-top:56px}
-.bloc>h3{margin-bottom:18px}
 .p{display:block;width:100%;font:inherit;color:inherit;text-align:left;background:rgba(30,18,10,.84);border:0;border-radius:14px;padding:22px 26px;cursor:pointer;transition:background .25s}
 .p:hover{background:rgba(58,36,20,.92)}
 .p b{display:block;font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;font-size:26px;line-height:1.15}
 .p .d{display:block;font-size:14px;font-weight:600;color:#EBCF94;font-variant-numeric:tabular-nums}
 .p .t{display:block;margin-top:6px;font-size:16px;line-height:1.5;color:#F3EADB}
 .pile{display:grid;gap:12px}
-/* 1. Annoncé, arrivé */
 .duo .p{display:grid;grid-template-columns:1fr 28px 1fr;gap:6px 22px;align-items:start}
 .duo .p b{grid-column:1/-1;margin-bottom:8px}
 .duo .fl{align-self:center;color:#EBCF94}
-/* 2. Frise */
-.frise .bloc{position:relative;padding-left:34px}
-.frise .bloc::before{content:"";position:absolute;left:6px;top:20px;bottom:-56px;width:2px;background:rgba(235,207,148,.45)}
-.frise .bloc:last-child::before{bottom:0}
-.frise .bloc::after{content:"";position:absolute;left:0;top:14px;width:14px;height:14px;border-radius:50%;background:#EBCF94}
-.frise .p{display:grid;grid-template-columns:150px 1fr;gap:4px 22px;align-items:baseline}
-.frise .p .an{font-family:'Cormorant Garamond',Georgia,serif;font-size:32px;line-height:1;color:#EBCF94}
-.frise .p .t{grid-column:2}
-/* 3. Thèmes */
-.filtres{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
-.filtres button{font:inherit;font-size:15px;color:inherit;background:rgba(30,18,10,.6);border:1px solid rgba(235,207,148,.45);border-radius:999px;padding:11px 18px;cursor:pointer}
-.filtres button[aria-pressed=true]{background:#EBCF94;border-color:#EBCF94;color:#1a100a;font-weight:600}
-.cartes{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px}
-.cartes .p{display:flex;flex-direction:column;min-height:190px}
-.cartes .p .d{margin-top:auto;padding-top:18px}
-/* 4. Questions */
-.questions .bloc{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:20px 48px;align-items:start}
-.questions .bloc>h3{margin:14px 0 0}
-
 /* Lecture */
 dialog{width:min(720px,100%);max-height:88vh;max-height:88dvh;margin:auto;padding:0;border:0;border-radius:18px;background:#24160d;color:#F3EADB;overflow:auto;overscroll-behavior:contain}
 dialog::backdrop{background:rgba(18,9,3,.7)}
@@ -88,20 +66,12 @@ blockquote{margin:0 0 22px;padding:20px 22px;border-radius:10px;background:rgba(
 .lecture a{text-decoration:underline;text-underline-offset:3px}
 .note{margin:56px 0 0;font-size:14px;color:#E6D6B8}
 
-/* Barre d'essai, visible seulement avec ?options */
-#essai{position:fixed;z-index:5;left:0;right:0;bottom:0;display:flex;gap:6px;justify-content:center;padding:10px;background:#140b05;font-size:14px}
-#essai[hidden]{display:none}
-#essai button{font:inherit;color:#FBF6EC;background:none;border:1px solid rgba(255,255,255,.28);border-radius:8px;padding:11px 14px;cursor:pointer}
-#essai button[aria-pressed=true]{background:#FBF6EC;color:#140b05}
 @media(max-width:700px){
   .retour{left:20px;top:10px}
-  .preuves{padding:56px 14px 110px}.tete,.bloc>h3,.note{padding:0 6px}
+  .preuves{padding:56px 14px 110px}.tete,.note{padding:0 6px}
   .p{padding:20px 18px}
   .duo .p{grid-template-columns:1fr;gap:4px}.duo .fl{transform:rotate(90deg);justify-self:start}
-  .frise .bloc{padding-left:26px}.frise .p{grid-template-columns:1fr}.frise .p .t{grid-column:1}
-  .questions .bloc{grid-template-columns:1fr;gap:16px}.cartes .p{min-height:0}
   .lecture{padding:26px 20px 32px}
-  #essai{display:grid;grid-template-columns:1fr 1fr}#essai[hidden]{display:none}
 }
 </style>
 </head>
@@ -122,7 +92,7 @@ blockquote{margin:0 0 22px;padding:20px 22px;border-radius:10px;background:rgba(
 </header>
 
 <main class="preuves" id="preuves" tabindex="-1">
-  <div class="tete"><h2 id="titre"></h2><p id="intro"></p></div>
+  <div class="tete"><h2>Annoncé, puis arrivé</h2><p>D'abord l'annonce, ensuite ce qui s'est passé. À vous de juger.</p></div>
   <div id="vue"></div>
   <p class="note">Textes d'exemple, en cours de rédaction et de relecture.</p>
 </main>
@@ -130,86 +100,43 @@ blockquote{margin:0 0 22px;padding:20px 22px;border-radius:10px;background:rgba(
 
 <dialog id="lire" aria-labelledby="lire-t"><button class="fermer" aria-label="Fermer"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div class="lecture" id="lecture"></div></dialog>
 
-<div id="essai" hidden></div>
-
 <script>
 /* ---------- Les preuves ---------- */
 const coran = (ar, fr, ref, url) => `<blockquote><p class="ar" lang="ar">${ar}</p><p class="cit">«~${fr}~»</p><p class="source"><a href="https://quran.com/${url}?translations=31">Coran, ${ref}, traduction Hamidullah</a></p></blockquote>`;
 const bible = (fr, ref) => `<blockquote><p class="cit">«~${fr}~»</p><p class="source">${ref}, traduction Louis Segond 1910</p></blockquote>`;
 const PREUVES = [
   { id: 'romains', titre: 'La victoire des Romains', annonceLe: 'Avant 622', annonce: 'Les Romains, vaincus par les Perses, l\'emporteront dans quelques années.', arriveLe: '627', arrive: 'L\'empereur Héraclius bat les Perses à Ninive.',
-    theme: 'guerres', epoque: 'vivant', question: 'deviner',
     texte: coran('غُلِبَتِ ٱلرُّومُ ۝ فِىٓ أَدْنَى ٱلْأَرْضِ وَهُم مِّنۢ بَعْدِ غَلَبِهِمْ سَيَغْلِبُونَ ۝ فِى بِضْعِ سِنِينَ', 'Les Romains ont été vaincus, dans le pays voisins, et après leur défaite ils seront les vainqueurs, dans quelques années.', 'Ar-Rum 30:2-4 (extrait)', '30:2-4')
       + `<p>Quand ces versets sont révélés à La Mecque, les Perses dominent les Romains d'Orient. Ils ont notamment pris Jérusalem en 614.</p><p>Ibn Kathir rapporte qu'Abou Bakr proclama ces versets dans La Mecque, et que des Quraychites parièrent contre lui. Héraclius reprit ensuite l'avantage, jusqu'à sa victoire de Ninive en 627.</p>` },
   { id: 'feu', titre: 'Le feu du Hijaz', annonceLe: 'Avant 632', annonce: 'Un feu sortira de la terre du Hijaz, en Arabie.', arriveLe: '1256', arrive: 'Un volcan entre en éruption près de Médine pendant 52 jours.',
-    theme: 'nature', epoque: 'siecles', question: 'apres',
     texte: `<blockquote><p class="cit">Le Prophète ﷺ annonce qu'un feu sortira de la terre du Hijaz, et que sa lueur atteindra le cou des chameaux à Bosra, en Syrie.</p><p class="source">Résumé du hadith, <a href="https://sunnah.com/bukhari:7118">Sahih al-Bukhari 7118</a></p></blockquote><p>Al-Bukhari, qui consigne cette parole dans son recueil, meurt en 870. Près de quatre siècles plus tard, en 1256, un volcan entre en éruption près de Médine, dans le Hijaz.</p><p>Le <a href="https://sgs.gov.sa/public/en/pages/historical-volcanism">service géologique saoudien</a> décrit une série de séismes, puis 52 jours d'activité et une coulée de lave arrivée à environ 12 km de la ville.</p>` },
   { id: 'perse', titre: 'Les trésors de l\'empereur perse', annonceLe: 'Avant 632', annonce: 'Les trésors de Khosro, le roi de Perse, seront ouverts.', arriveLe: '637', arrive: 'Les musulmans prennent Ctésiphon, la capitale perse.',
-    theme: 'guerres', epoque: 'siecles', question: 'deviner',
     texte: `<blockquote><p class="cit">Le Prophète ﷺ dit à 'Adi ibn Hatim que, s'il vit assez longtemps, il verra s'ouvrir les trésors de Khosro.</p><p class="source">Résumé du hadith, <a href="https://sunnah.com/bukhari:3595">Sahih al-Bukhari 3595</a></p></blockquote><p>La Perse est alors l'une des deux grandes puissances de la région. En 637, quelques années après la mort du Prophète ﷺ, sa capitale Ctésiphon tombe.</p><p>Dans le même récit, 'Adi raconte qu'il faisait partie de ceux qui ont ouvert ces trésors.</p>` },
   { id: 'tours', titre: 'Les bergers et les tours', annonceLe: 'Avant 632', annonce: 'Des bergers pauvres et pieds nus rivaliseront dans la construction de hauts bâtiments.', arriveLe: 'Aujourd\'hui', arrive: 'L\'Arabie et le Golfe se disputent les plus hautes tours du monde.',
-    theme: 'nature', epoque: 'epoque', question: 'apres',
     texte: `<blockquote><p class="cit">Parmi les signes de l'Heure, le Prophète ﷺ cite des bergers pauvres, aux pieds nus, qui rivalisent dans la construction de hauts bâtiments.</p><p class="source">Résumé du hadith, <a href="https://sunnah.com/muslim:8a">Sahih Muslim 8</a></p></blockquote><p>Muslim, qui consigne cette parole dans son recueil, meurt en 875. Beaucoup de musulmans la rapprochent de l'Arabie et du Golfe d'aujourd'hui, passés en quelques générations de la vie pastorale aux gratte-ciel.</p><p>La plus haute tour du monde, le Burj Khalifa de Dubaï, mesure 828 mètres. À Djeddah, une tour encore plus haute est en construction.</p>` },
   { id: 'mosquee', titre: 'L\'entrée à La Mecque', annonceLe: '628', annonce: 'Les musulmans, refoulés de La Mecque, y entreront en sécurité.', arriveLe: '629', arrive: 'Ils entrent à La Mecque et accomplissent le petit pèlerinage.',
-    theme: 'guerres', epoque: 'vivant', question: 'sur',
     texte: coran('لَتَدْخُلُنَّ ٱلْمَسْجِدَ ٱلْحَرَامَ إِن شَآءَ ٱللَّهُ ءَامِنِينَ', '… vous entrerez dans la Mosquée Sacrée si Allah veut, en toute sécurité…', 'Al-Fath 48:27 (extrait)', '48:27')
       + `<p>En l'an 6 de l'Hégire, les musulmans partent vers La Mecque, mais doivent faire demi-tour après la trêve de Hudaybiya. Certains compagnons sont déçus~: le Prophète ﷺ leur avait raconté s'être vu en rêve entrer à La Mecque.</p><p>Selon Ibn Kathir, l'annonce s'accomplit l'année suivante, en l'an 7.</p>` },
   { id: 'badr', titre: 'La déroute de Quraych', annonceLe: 'Avant 622', annonce: 'Leur rassemblement sera mis en déroute.', arriveLe: '624', arrive: 'L\'armée de Quraych est vaincue à Badr.',
-    theme: 'guerres', epoque: 'vivant', question: 'sur',
     texte: coran('سَيُهْزَمُ ٱلْجَمْعُ وَيُوَلُّونَ ٱلدُّبُرَ', 'Leur rassemblement sera bientôt mis en déroute, et ils fuiront.', 'Al-Qamar 54:45', '54:45')
       + `<p>Ce verset vise les Quraychites, sûrs de leur nombre et de leur force. 'Aïcha rapporte que le verset qui le suit fut révélé à La Mecque, alors qu'elle était encore une petite fille.</p><p>Des années plus tard, le jour de la bataille de Badr, le Prophète ﷺ sortit de sa tente en récitant ces versets. L'armée de Quraych fut vaincue ce jour-là. Ces deux récits sont rapportés par al-Bukhari et cités par Ibn Kathir.</p>` },
   { id: 'moise', titre: 'Un prophète comme Moïse', annonceLe: 'Avant notre ère', annonce: 'Un prophète semblable à Moïse viendra du milieu de leurs frères.', arriveLe: 'VIIe siècle', arrive: 'Des auteurs musulmans y reconnaissent Muhammad ﷺ.',
-    theme: 'textes', epoque: 'avant', question: 'autres',
     texte: bible('Je leur susciterai du milieu de leurs frères un prophète comme toi…', 'Deutéronome 18:18')
       + `<p>Dieu s'adresse ici à Moïse et lui annonce un prophète à venir. Des auteurs musulmans y reconnaissent Muhammad ﷺ~: les «~frères~» des enfants d'Israël seraient les descendants d'Ismaël, et les deux hommes ont reçu une loi, guidé un peuple et connu l'exil.</p><p>Les chrétiens appliquent ce verset à Jésus (Actes 3:22).</p>` },
   { id: 'kedar', titre: 'Le serviteur et Kédar', annonceLe: 'Avant notre ère', annonce: 'Un serviteur apportera la justice aux nations, et les villages de Kédar élèveront la voix.', arriveLe: 'VIIe siècle', arrive: 'Des auteurs musulmans y voient une allusion à l\'Arabie.',
-    theme: 'textes', epoque: 'avant', question: 'autres',
     texte: bible('Voici mon serviteur, que je soutiendrai, Mon élu, en qui mon âme prend plaisir.', 'Ésaïe 42:1')
       + `<p>Quelques versets plus loin (42:11), le texte invite le désert et les villages de Kédar à élever la voix. Or Kédar est, dans la Genèse (25:13), l'un des fils d'Ismaël. Des auteurs musulmans y voient donc une allusion à l'Arabie.</p><p>L'Évangile de Matthieu (12:18) applique ce passage à Jésus.</p>` },
   { id: 'consolateur', titre: 'Un autre consolateur', annonceLe: 'Ier siècle', annonce: 'Jésus annonce la venue d\'un «~autre consolateur~» après lui.', arriveLe: 'VIIe siècle', arrive: 'Des auteurs musulmans y lisent l\'annonce d\'un messager à venir.',
-    theme: 'textes', epoque: 'avant', question: 'autres',
     texte: bible('Et moi, je prierai le Père, et il vous donnera un autre consolateur, afin qu\'il demeure éternellement avec vous', 'Jean 14:16')
       + `<p>Des auteurs musulmans y lisent l'annonce d'un messager à venir, dont l'enseignement resterait.</p><p>La lecture chrétienne s'appuie sur Jean 14:26, qui identifie ce consolateur à l'Esprit saint.</p>` },
 ];
 
-/* ---------- Quatre présentations ---------- */
+/* ---------- Affichage ---------- */
 const fin = t => t.replace(/~/g, '\u00a0');
-const an = p => parseInt(p.arriveLe) || 0;
-const par = (cle, v) => PREUVES.filter(p => p[cle] === v).sort((a, b) => cle === 'epoque' ? an(a) - an(b) : 0);
-const bouton = (p, dedans) => `<button class="p" data-id="${p.id}">${dedans}</button>`;
-const groupes = (cle, liste, rendu) => liste.map(([v, t]) => `<section class="bloc"><h3>${t}</h3><div class="pile">${par(cle, v).map(rendu).join('')}</div></section>`).join('');
-const VUES = [
-  { nom: 'Annoncé, arrivé', titre: 'Annoncé, puis arrivé', intro: 'D\'abord l\'annonce, ensuite ce qui s\'est passé. À vous de juger.',
-    html: () => `<div class="duo pile">${PREUVES.map(p => bouton(p, `<b>${p.titre}</b><span><span class="d">${p.annonceLe}</span><span class="t">${p.annonce}</span></span><svg class="fl" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg><span><span class="d">${p.arriveLe}</span><span class="t">${p.arrive}</span></span>`)).join('')}</div>` },
-  { nom: 'Frise du temps', titre: 'Quand est-ce arrivé~?', intro: 'Certaines annonces se sont réalisées en quelques années, d\'autres des siècles plus tard.',
-    html: () => `<div class="frise">${groupes('epoque', [['vivant', 'De son vivant'], ['siecles', 'Après sa mort'], ['epoque', 'À notre époque'], ['avant', 'Et avant lui~?']], p => bouton(p, `<span class="an">${p.epoque === 'avant' ? p.annonceLe : p.arriveLe}</span><b>${p.titre}</b><span class="t">${p.epoque === 'avant' ? p.annonce : p.arrive}</span>`))}</div>` },
-  { nom: 'Par thème', titre: 'Les preuves par thème', intro: 'Choisissez un sujet, ou parcourez tout.',
-    html: () => `<div class="filtres">${[['', 'Tout'], ['guerres', 'Guerres et empires'], ['nature', 'Nature et société'], ['textes', 'Textes plus anciens']].map(([v, t], i) => `<button data-f="${v}" aria-pressed="${!i}">${t}</button>`).join('')}</div><div class="cartes">${PREUVES.map(p => bouton(p, `<b>${p.titre}</b><span class="t">${p.annonce}</span><span class="d">${p.annonceLe} → ${p.arriveLe}</span>`)).join('')}</div>` },
-  { nom: 'Par question', titre: 'Les questions qu\'on se pose', intro: 'Douter est normal. Voici les objections les plus courantes, et les faits à examiner.',
-    html: () => `<div class="questions">${groupes('question', [['apres', 'Et si c\'était écrit après coup~?'], ['deviner', 'Pouvait-il le deviner~?'], ['sur', 'S\'était-il engagé à l\'avance~?'], ['autres', 'D\'autres textes en parlaient-ils~?']], p => bouton(p, `<b>${p.titre}</b><span class="t">${p.arrive}</span>`))}</div>` },
-];
-const vue = document.getElementById('vue'), lire = document.getElementById('lire'), essai = document.getElementById('essai');
-const params = new URLSearchParams(location.search);
-function affiche(i) {
-  const v = VUES[i];
-  document.getElementById('titre').textContent = fin(v.titre);
-  document.getElementById('intro').textContent = fin(v.intro);
-  vue.innerHTML = fin(v.html());
-  essai.querySelectorAll('button').forEach((b, k) => b.setAttribute('aria-pressed', k === i));
-}
-if (params.has('options')) {
-  essai.hidden = false;
-  essai.innerHTML = VUES.map((v, i) => `<button data-v="${i}">${i + 1}. ${v.nom}</button>`).join('');
-  essai.onclick = e => { const b = e.target.closest('button'); if (!b) return; affiche(+b.dataset.v); lit(); glisse(preuves.offsetTop); };
-}
-affiche(Math.min(3, Math.max(0, (parseInt(params.get('options')) || 1) - 1)));
+const vue = document.getElementById('vue'), lire = document.getElementById('lire');
+vue.innerHTML = fin(`<div class="duo pile">${PREUVES.map(p => `<button class="p" data-id="${p.id}"><b>${p.titre}</b><span><span class="d">${p.annonceLe}</span><span class="t">${p.annonce}</span></span><svg class="fl" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg><span><span class="d">${p.arriveLe}</span><span class="t">${p.arrive}</span></span></button>`).join('')}</div>`);
 vue.onclick = e => {
-  const f = e.target.closest('[data-f]'), b = e.target.closest('[data-id]');
-  if (f) {
-    vue.querySelectorAll('[data-f]').forEach(x => x.setAttribute('aria-pressed', x === f));
-    vue.querySelectorAll('[data-id]').forEach(x => x.hidden = !!f.dataset.f && PREUVES.find(p => p.id === x.dataset.id).theme !== f.dataset.f);
-    vue.querySelectorAll('[data-id]').forEach(x => x.style.display = x.hidden ? 'none' : '');
-  }
+  const b = e.target.closest('[data-id]');
   if (b) {
     const p = PREUVES.find(p => p.id === b.dataset.id);
     document.getElementById('lecture').innerHTML = `<h3 id="lire-t">${p.titre}</h3>` + fin(p.texte);
