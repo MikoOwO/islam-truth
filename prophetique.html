@@ -6,12 +6,12 @@
 <title>Prophétique · Preuves de la véracité de l'islam</title>
 <meta name="description" content="Des événements annoncés bien avant qu'ils n'arrivent, et ce qui s'est passé ensuite.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Amiri&family=Mona+Sans:ital,wdth,wght@0,75..125,400..900;1,75..125,400..900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Amiri&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="prophetique/dune.jpg">
 <style>
 *{box-sizing:border-box}
 html{background:#1a100a}
-body{margin:0;color:#FBF6EC;font-family:'Mona Sans',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+body{margin:0;color:#FBF6EC;font-family:Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
 a{color:inherit;text-decoration:none}
 #preuves{outline:none}
 :focus-visible{outline:2px solid #EBCF94;outline-offset:4px}
@@ -27,50 +27,62 @@ a{color:inherit;text-decoration:none}
 .retour{position:absolute;z-index:2;top:20px;left:32px;padding:12px 0;font-size:14px}
 .retour:hover{color:#EBCF94}
 .ouverture{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:90px 24px}
-h1{margin:0;font-stretch:104%;letter-spacing:-.045em;font-family:'Mona Sans',system-ui,sans-serif;font-weight:800;font-size:clamp(56px,10.5vw,168px);line-height:1;text-shadow:0 2px 30px rgba(26,14,6,.55)}
-.hook{margin:18px 0 0;max-width:560px;font-size:clamp(17px,1.5vw,20px);line-height:1.5;text-shadow:0 1px 14px rgba(26,14,6,.8)}
+h1{margin:0;font-family:'Cormorant Garamond',Georgia,serif;font-weight:500;font-size:clamp(56px,9vw,124px);line-height:1;text-shadow:0 2px 30px rgba(26,14,6,.55)}
+.hook{margin:22px 0 0;max-width:680px;font-size:clamp(18px,1.7vw,23px);line-height:1.5;text-shadow:0 1px 14px rgba(26,14,6,.8)}
+.hook span{display:block;animation:vient 1.1s .5s both}.hook span+span{animation-delay:2s}
+@keyframes vient{from{opacity:0;transform:translateY(8px)}}
 .axes{display:flex;flex-wrap:wrap;justify-content:center;gap:14px;margin-top:38px}
 .axes a{padding:15px 26px;background:#fff;color:#1a100a;font-weight:600;transition:background .3s,color .3s}
 .axes a:hover{background:#EBCF94;color:#1a100a}
 
-/* Preuves : un écran = le titre, trois panneaux, « Lire plus » */
-.preuves{--barre:68px;--creme:#FBF6EC;--or:#EBCF94;--ease:cubic-bezier(.2,.8,.2,1)}
-.premier{display:grid;grid-template-rows:auto 1fr;height:calc(100vh - var(--barre));height:calc(100svh - var(--barre));min-height:560px}
-.tete{display:flex;align-items:baseline;justify-content:space-between;gap:8px 32px;flex-wrap:wrap;padding:clamp(18px,3vh,34px) clamp(20px,2vw,32px) clamp(16px,2.4vh,26px)}
-h2{margin:0;font-weight:800;font-stretch:90%;letter-spacing:-.035em;font-size:clamp(32px,3.4vw,52px);line-height:1}
-.tete p{margin:0;font-size:17px;line-height:1.4;color:#F0E4CF}
-h3{margin:0;font-weight:700;letter-spacing:-.02em;font-size:clamp(25px,2.6vw,34px);line-height:1.12;text-wrap:balance}
-.rang{display:grid;grid-template:1fr auto/repeat(3,1fr)}
-.p{position:relative;isolation:isolate;overflow:hidden;display:grid;grid-row:span 2;grid-template-rows:subgrid;min-width:0;background:#24150b;color:var(--creme)}
-.p+.p{border-left:1px solid rgba(251,246,236,.16)}
-/* la photo, la date, puis le premier plan de la photo par-dessus la date */
-.scene{position:absolute;inset:0;z-index:-1;container-type:size;overflow:hidden}
-.scene>div{position:absolute;top:0;left:50%;width:max(100cqw,66.667cqh);aspect-ratio:2/3;transform:translateX(-50%)}
-.scene img{position:absolute;left:0;top:0;width:100%;height:auto}
-.scene::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(26,14,6,0) 34%,rgba(26,14,6,.86) 56%,#1a0e06 78%)}
-.an{font-weight:800;font-stretch:82%;letter-spacing:-.035em;line-height:.72;font-variant-numeric:lining-nums}
-.scene .an{position:absolute;left:0;right:0;top:var(--crete);text-align:center;font-size:min(43cqw,25cqh);transform:translateY(-84%);transition:transform .7s var(--ease)}
-.bas{grid-row:2;padding:0 clamp(20px,2vw,32px) clamp(18px,3vh,32px)}
-.p h3{font-size:clamp(23px,1.9vw,29px)}
-.p .titre{all:unset;cursor:pointer;display:block;margin-top:clamp(12px,2.2vh,22px);font-size:16px;font-weight:600}
-.p .titre svg{vertical-align:-5px;margin-left:8px;transition:transform .3s var(--ease)}
-.p:hover .titre{color:var(--or)}.p:hover .titre svg{transform:translateX(5px)}
-.p .titre::after{content:"";position:absolute;inset:0}
-.p .titre:focus-visible::after{outline:2px solid var(--or);outline-offset:-6px}
-.p dl{margin:clamp(10px,1.8vh,18px) 0 0;display:grid;grid-template-columns:auto 1fr;gap:8px 16px;font-size:16px;line-height:1.4}
-.p dt{color:var(--or);font-weight:600}
-.p dt small{display:block;font-size:13px;font-weight:500;color:#E6D6B8}
-.p dd{margin:0;color:#F3EADB}
-.p dd a{position:relative;z-index:1;display:inline-block;padding:3px 0;font-size:15px;font-weight:600;text-decoration:underline;text-decoration-color:rgba(235,207,148,.55);text-underline-offset:4px}
-.p dd a:hover{color:var(--or)}
-/* rangs suivants : sans photo, la date en grand */
-.suite .p{background:rgba(30,18,10,.88);transition:background .3s;padding-top:clamp(28px,5vh,52px);min-height:min(560px,calc(100svh - var(--barre)))}
-.suite{border-top:1px solid rgba(251,246,236,.16);outline:none}
-.suite .an{padding:0 clamp(20px,2vw,32px) clamp(28px,6vh,64px);font-size:min(11.5vw,190px);margin-left:-.03em;color:var(--or)}
-.plus{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:12px;width:100%;height:var(--barre);background:#fff;color:#1a100a;font-weight:600;font-size:17px;text-align:center;transition:background .3s}
+/* Preuves : trois à la fois sur un écran, puis « Lire plus » */
+.preuves{--or:#EBCF94;box-sizing:border-box;max-width:1088px;margin:0 auto;padding:28px 24px 32px;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:center}
+.tete{display:flex;align-items:baseline;justify-content:space-between;gap:8px 32px;flex-wrap:wrap;margin-bottom:clamp(16px,3vh,30px)}
+h2,h3{margin:0;font-family:'Cormorant Garamond',Georgia,serif;font-weight:500;text-wrap:balance}
+h2{font-size:clamp(38px,4.2vw,54px);line-height:1.05}
+h3{font-size:clamp(25px,2.2vw,30px);line-height:1.12}
+.choix{display:flex;align-items:center;gap:4px;font-size:14px;color:#F0E4CF}
+.choix button{all:unset;box-sizing:border-box;cursor:pointer;width:44px;height:44px;text-align:center;font-weight:600;border-bottom:2px solid transparent}
+.choix button[aria-pressed=true]{color:var(--or);border-color:var(--or)}
+.choix button:focus-visible,.plus:focus-visible,.titre:focus-visible{outline:2px solid var(--or);outline-offset:2px}
+#vue{display:grid;gap:12px}
+.p{position:relative;min-width:0;background:rgba(30,18,10,.86);padding:clamp(14px,2.2vh,22px) 26px;scroll-margin-top:20px;outline:none}
+.p p{margin:4px 0 0;font-size:16px;line-height:1.45;color:#F3EADB}
+.d{font-size:14px;font-weight:600;color:var(--or)}
+.p p a{display:inline-block;padding:2px 0;font-size:14px;font-weight:500;color:#E6D0A2;text-decoration:underline;text-decoration-color:rgba(235,207,148,.5);text-underline-offset:4px}
+.p p a:hover{color:#fff}
+.titre{all:unset;cursor:pointer;font-size:14px;font-weight:600;padding:6px 0;white-space:nowrap}
+.titre:hover{color:var(--or)}
+.haut{display:flex;justify-content:space-between;align-items:baseline;gap:16px}
+/* 1 : l'annonce, une flèche, l'événement */
+.v1 .duo{display:grid;grid-template-columns:1fr 28px 1fr;gap:22px;margin-top:6px}
+.v1 .fl{align-self:center;color:var(--or)}
+/* 2 : une ligne du temps au milieu */
+.v2 #vue,#vue.v2{gap:0;background:rgba(30,18,10,.86)}
+.v2 .p{background:none;display:grid;grid-template-columns:1fr 132px 1fr;gap:0 24px;padding-top:0;padding-bottom:0}
+.v2 .p>div{padding:clamp(16px,3vh,28px) 0}
+.v2 .g{text-align:right}
+.v2 .p .m{position:relative;display:grid;place-items:center;text-align:center;padding:0}
+.v2 .m::before{content:"";position:absolute;top:0;bottom:0;left:50%;width:1px;background:var(--or);opacity:.55}
+.v2 .m span{position:relative;background:#24160d;padding:8px 4px;font-size:14px;line-height:1.35;color:#F0E4CF}
+.v2 .m b{display:block;font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;font-size:30px;line-height:1;color:var(--or);font-variant-numeric:lining-nums}
+/* 3 : trois cartes, de haut en bas */
+#vue.v3{grid-template-columns:repeat(3,1fr)}
+.v3 .p{display:flex;flex-direction:column;padding:26px 24px 20px}
+.v3 h3{min-height:2.24em}
+.v3 .duo{display:contents}.v3 .duo>div{margin-top:14px}
+.v3 .ec{display:flex;align-items:center;gap:10px;font-size:14px;color:#F0E4CF}.v3 .ec svg{color:var(--or);flex:none}
+.v3 .a{min-height:112px}.v3 .titre{margin-top:auto;padding-top:18px;align-self:start}
+/* 4 : une liste de titres qui s'ouvrent */
+#vue.v4{gap:0;background:rgba(30,18,10,.86)}
+.v4 .p{background:none;padding:0 26px}.v4 .p+.p{border-top:1px solid rgba(251,246,236,.16)}
+.v4 summary{display:grid;grid-template-columns:1fr auto 20px;align-items:center;gap:20px;padding:clamp(15px,2.6vh,24px) 0;cursor:pointer;list-style:none}
+.v4 summary::-webkit-details-marker{display:none}
+.v4 summary:hover h3{color:var(--or)}.v4 summary svg{color:var(--or);transition:transform .25s}
+.v4 details[open] summary svg{transform:rotate(180deg)}
+.v4 .duo{display:grid;grid-template-columns:1fr 1fr;gap:28px}.v4 .titre{margin:8px 0 18px}
+.plus{all:unset;box-sizing:border-box;cursor:pointer;align-self:center;margin-top:clamp(16px,2.6vh,26px);padding:14px 30px;background:#fff;color:#1a100a;font-weight:600;font-size:16px;transition:background .3s}
 .plus:hover{background:var(--or)}
-.plus:focus-visible{outline:3px solid #8a5a1c;outline-offset:-7px}
-@media(hover:hover){.p:hover .scene .an{transform:translateY(-94%)}.suite .p:hover{background:rgba(58,36,20,.94)}}
 /* Lecture */
 dialog{width:min(720px,100%);max-height:88vh;max-height:88dvh;margin:auto;padding:0;border:0;border-radius:0;background:#24160d;color:#F3EADB;overflow:auto;overscroll-behavior:contain}
 dialog::backdrop{background:rgba(18,9,3,.7)}
@@ -84,25 +96,27 @@ dialog::backdrop{background:rgba(18,9,3,.7)}
 .ar{font-family:Amiri,serif;direction:rtl;line-height:1.9;color:#FBEFD2}
 blockquote{margin:0 0 22px;padding:20px 22px;background:rgba(235,207,148,.1)}
 .lecture .ar{margin:0 0 8px;font-size:25px}
-.lecture .cit{margin:0;font-family:'Mona Sans',system-ui,sans-serif;font-weight:500;font-size:19px;line-height:1.5}
+.lecture .cit{margin:0;font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-weight:500;font-size:22px;line-height:1.4}
 .lecture .source{margin:10px 0 0;font-size:14px;line-height:1.5;color:#E6D0A2}
 .lecture a{text-decoration:underline;text-underline-offset:3px}
 .lecture h4{margin:26px 0 8px;font-size:17px;font-weight:700;color:#EBCF94}
 .lecture ul{margin:0;padding:0;list-style:none}.lecture li{padding:12px 0;border-top:1px solid rgba(251,246,236,.16);line-height:1.5}.lecture li a{font-weight:600}
 
-@media(max-width:860px){
+@media(max-width:760px){
   .retour{left:20px;top:10px}
-  .premier{display:block;height:auto;min-height:0}
-  .tete{padding:28px 20px 22px}
-  .rang{display:block}
-  .p{display:flex;flex-direction:column;justify-content:flex-end;min-height:min(82svh,640px)}
-  .p+.p{border-left:0;border-top:1px solid rgba(251,246,236,.16)}
-  .scene .an{font-size:min(40cqw,30cqh)}
-  .suite .p{min-height:0;padding-top:34px}
-  .suite .an{font-size:min(30vw,150px);padding-bottom:26px}
+  .preuves{padding:26px 14px 60px;justify-content:flex-start}
+  .tete{padding:0 6px}
+  .p{padding:18px}
+  .v1 .duo,.v4 .duo{grid-template-columns:1fr;gap:12px}.v1 .fl{transform:rotate(90deg);justify-self:start}
+  #vue.v3{grid-template-columns:1fr}.v3 h3,.v3 .a{min-height:0}
+  .v2 .p{grid-template-columns:1fr;padding:22px 18px 22px 40px}.v2 .p+.p{border-top:1px solid rgba(251,246,236,.16)}
+  .v2 .p>div{padding:0}.v2 .g{text-align:left}
+  .v2 .p .m{display:block;text-align:left;margin:10px 0}.v2 .m::before{display:none}.v2 .m span{background:none;padding:0}.v2 .m b{display:inline;margin:0 7px;font-size:26px}
+  .v2 .p::before{content:"";position:absolute;left:20px;top:28px;bottom:28px;width:1px;background:var(--or);opacity:.55}
+  .v4 .p{padding:0 18px}.v4 summary{gap:12px}
   .lecture{padding:26px 20px 32px}
 }
-@media(prefers-reduced-motion:reduce){.scene .an{transition:none}}
+@media(prefers-reduced-motion:reduce){.hook span{animation:none}}
 </style>
 </head>
 <body>
@@ -117,15 +131,13 @@ blockquote{margin:0 0 22px;padding:20px 22px;background:rgba(235,207,148,.1)}
 
 <header class="ouverture">
   <h1>Prophétique</h1>
-  <p class="hook">Des événements annoncés bien avant qu'ils n'arrivent.</p>
+  <p class="hook"><span>Au VIIe siècle, un homme du désert annonce des faits à venir.</span> <span>Ils arrivent des années, parfois des siècles plus tard.</span></p>
   <div class="axes"><a href="#preuves">Voir les preuves</a></div>
 </header>
 
 <main class="preuves" id="preuves" tabindex="-1">
-  <div class="premier">
-    <div class="tete"><h2>Annoncé, puis arrivé</h2><p>Vérifie par toi-même : chaque preuve a ses sources.</p></div>
-    <div class="rang" id="vue"></div>
-  </div>
+  <div class="tete"><h2>Annoncé, puis arrivé</h2><div class="choix" id="choix" role="group" aria-label="Mise en page, à comparer">Mise en page <button>1</button><button>2</button><button>3</button><button>4</button></div></div>
+  <div id="vue"></div>
   <button class="plus" id="plus">Lire plus</button>
 </main>
 </div>
@@ -134,19 +146,19 @@ blockquote{margin:0 0 22px;padding:20px 22px;background:rgba(235,207,148,.1)}
 
 <script>
 /* ---------- Les preuves ---------- */
-/* Trois par rang, dans l'ordre d'affichage. `photo` : image + premier plan détouré ; `crete` : hauteur de la ligne derrière laquelle la date se lève.
-   islam : source de l'annonce ; verif : sources pour vérifier, la première est affichée sur le panneau. ~ = espace insécable */
+/* Affichées trois par trois, dans cet ordre. `an` : année de l'événement ; islam : source de l'annonce ;
+   verif : sources pour vérifier, la première est affichée directement. ~ = espace insécable */
 const coran = (ar, fr, ref, url) => `<blockquote><p class="ar" lang="ar">${ar}</p><p class="cit">«~${fr}~»</p><p class="source">Coran, ${ref}, traduction Hamidullah</p></blockquote>`;
 const hadith = (resume, ref) => `<blockquote><p class="cit">${resume}</p><p class="source">Résumé du hadith, ${ref}</p></blockquote>`;
 const PREUVES = [
-  { id: 'romains', an: '627', photo: 'ruines', crete: 31.5, titre: 'La victoire des Romains',
+  { id: 'romains', an: '627', titre: 'La victoire des Romains',
     avant: 'Avant 622', annonce: 'Les Romains, battus par les Perses, gagneront dans quelques années.', arrive: 'L\'empereur Héraclius bat l\'armée perse à Ninive.',
     islam: ['Coran 30:2-4', 'https://quran.com/30:2-4?translations=31'],
     verif: [['World History Encyclopedia', 'https://www.worldhistory.org/trans/fr/1-729/heraclius', 'Jérusalem perdue en 614, contre-attaque en 622, victoire de Ninive en 627.']],
     texte: coran('غُلِبَتِ ٱلرُّومُ ۝ فِىٓ أَدْنَى ٱلْأَرْضِ وَهُم مِّنۢ بَعْدِ غَلَبِهِمْ سَيَغْلِبُونَ ۝ فِى بِضْعِ سِنِينَ', 'Les Romains ont été vaincus, dans le pays voisins, et après leur défaite ils seront les vainqueurs, dans quelques années.', 'Ar-Rum 30:2-4 (extrait)')
       + `<p>Quand ces versets sont récités à La Mecque, l'Empire romain d'Orient s'effondre. Les Perses lui ont pris Jérusalem en 614, et ils atteindront l'Égypte en 618.</p><p>Le verset annonce pourtant un retournement, et donne un délai~: le mot arabe <i>bid'</i> désigne moins de dix ans, explique Ibn Kathir. Il rapporte aussi qu'Abou Bakr paria là-dessus avec des Mecquois.</p><p>Héraclius contre-attaque en 622 et bat l'armée perse à Ninive en 627.</p>`,
     limite: 'La date exacte de la révélation nous vient de la tradition musulmane. Al-Tafsir al-Muyassar compte sept ans entre l\'annonce et la victoire.' },
-  { id: 'arabie', an: '2025', photo: 'sable', crete: 35, titre: 'L\'Arabie, terre de rivières',
+  { id: 'arabie', an: '2025', titre: 'L\'Arabie, terre de rivières',
     avant: 'Avant 632', annonce: 'L\'Arabie redeviendra des prairies et des rivières.', verbe: 'Confirmé', arrive: 'Une étude dans Nature retrace le passé vert du désert d\'Arabie.',
     islam: ['Sahih Muslim 157', 'https://sunnah.com/muslim:157c'],
     verif: [['Étude de Nature', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC12018461', 'Plusieurs périodes humides en Arabie sur 8 millions d\'années (en anglais).'],
@@ -155,7 +167,7 @@ const PREUVES = [
     texte: hadith('Le Prophète ﷺ annonce que l\'Heure ne viendra pas avant que la terre d\'Arabie ne redevienne des prairies et des rivières.', 'Sahih Muslim 157')
       + `<p>Tout est dans le mot «~redevienne~». Il suppose que l'un des plus grands déserts du monde a déjà été vert.</p><p>C'est ce que la science a établi. En 2025, une étude parue dans la revue Nature retrace plusieurs périodes humides en Arabie sur 8 millions d'années, avec des rivières, des lacs, des crocodiles et des hippopotames.</p>`,
     limite: 'Seul le passé vert est confirmé. Le retour des rivières, lui, reste à venir~: les champs verts visibles aujourd\'hui dans le désert saoudien sont surtout irrigués avec de l\'<a href="https://science.nasa.gov/earth/earth-observatory/crop-circles-in-the-desert-77900/" target="_blank" rel="noopener">eau souterraine ancienne (NASA)</a>.' },
-  { id: 'tours', an: '2010', photo: 'tour', crete: 31.5, titre: 'Les bergers et les tours',
+  { id: 'tours', an: '2010', titre: 'Les bergers et les tours',
     avant: 'Avant 632', annonce: 'Des bergers pauvres, pieds nus, rivaliseront de hauts bâtiments.', arrive: 'Dubaï achève la plus haute tour du monde~: 828 mètres.',
     islam: ['Sahih Muslim 8', 'https://sunnah.com/muslim:8a'],
     verif: [['Skyscraper Center', 'https://www.skyscrapercenter.com/building/burj-khalifa/3', 'Burj Khalifa~: 828 m, achevé en 2010, le plus haut du monde (en anglais).']],
@@ -213,20 +225,42 @@ const PREUVES = [
 /* ---------- Affichage ---------- */
 const fin = t => t.replace(/~/g, '\u00a0');
 const lien = ([nom, url]) => `<a href="${url}" target="_blank" rel="noopener">${nom}</a>`;
-const panneau = p => fin(`<article class="p">${p.photo
-  ? `<div class="scene" aria-hidden="true"><div style="--crete:${p.crete}%"><img src="prophetique/${p.photo}.webp" alt=""><div class="an">${p.an}</div><img src="prophetique/${p.photo}-avant.webp" alt=""></div></div>`
-  : `<div class="an" aria-hidden="true">${p.an}</div>`}<div class="bas"><h3>${p.titre}</h3><dl><dt><small>Annoncé</small>${p.avant}</dt><dd>${p.annonce} ${lien(p.islam)}</dd><dt><small>${p.verbe || 'Arrivé'}</small>${p.an}</dt><dd>${p.arrive} ${lien(p.verif[0])}</dd></dl><button class="titre" data-id="${p.id}" aria-haspopup="dialog" aria-label="Lire le détail~: ${p.titre.replace(/"/g, '')}">Lire le détail<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></button></div></article>`);
-const main = document.getElementById('preuves'), vue = document.getElementById('vue'), plus = document.getElementById('plus'), lire = document.getElementById('lire');
-let montre = 3;
-vue.innerHTML = PREUVES.slice(0, montre).map(panneau).join('');
+const FLECHE = '<svg class="fl" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg>';
+const BAS = d => `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="${d}"/></svg>`;
+/* l'annonce précède au moins cette date : l'écart est donc un minimum */
+const ecart = p => (p.an - p.avant.slice(-4)).toLocaleString('fr-FR') + '~ans';
+const annonce = p => `<span class="d">Annoncé ${p.avant.toLowerCase()}</span><p>${p.annonce} ${lien(p.islam)}</p>`;
+const arrive = p => `<span class="d">${p.verbe || 'Arrivé'} en ${p.an}</span><p>${p.arrive} ${lien(p.verif[0])}</p>`;
+const detail = p => `<button class="titre" data-id="${p.id}" aria-haspopup="dialog" aria-label="Lire le détail~: ${p.titre}">Lire le détail</button>`;
+const VUES = {
+  1: p => `<article class="p"><div class="haut"><h3>${p.titre}</h3>${detail(p)}</div><div class="duo"><div>${annonce(p)}</div>${FLECHE}<div>${arrive(p)}</div></div></article>`,
+  2: p => `<article class="p"><div class="g"><h3>${p.titre}</h3><p></p>${annonce(p)}</div><div class="m"><span>au moins<b>${ecart(p)}</b>plus tard</span></div><div>${arrive(p)}${detail(p)}</div></article>`,
+  3: p => `<article class="p"><h3>${p.titre}</h3><div class="duo"><div class="a">${annonce(p)}</div><div class="ec">${BAS('M12 4v16M6 14l6 6 6-6')}au moins ${ecart(p)} plus tard</div><div>${arrive(p)}</div></div>${detail(p)}</article>`,
+  4: (p, i) => `<article class="p"><details name="preuve"${i % 3 ? '' : ' open'}><summary><h3>${p.titre}</h3><span class="d">${p.an}</span>${BAS('M5 9l7 7 7-7')}</summary><div class="duo"><div>${annonce(p)}</div><div>${arrive(p)}</div></div>${detail(p)}</details></article>`,
+};
+const main = document.getElementById('preuves'), vue = document.getElementById('vue'), plus = document.getElementById('plus'), lire = document.getElementById('lire'), choix = document.getElementById('choix');
+let montre = 3, forme = +new URLSearchParams(location.search).get('v') || 2;
+if (!VUES[forme]) forme = 2;
+function affiche() {
+  vue.className = 'v' + forme;
+  vue.innerHTML = PREUVES.slice(0, montre).map((p, i) => fin(VUES[forme](p, i))).join('');
+  plus.style.display = '';
+  choix.querySelectorAll('button').forEach(b => { b.setAttribute('aria-pressed', b.textContent == forme); b.setAttribute('aria-label', 'Mise en page ' + b.textContent); });
+}
+affiche();
+choix.onclick = e => {
+  const b = e.target.closest('button'); if (!b) return;
+  forme = +b.textContent; montre = 3; affiche();
+  history.replaceState(null, '', '?v=' + forme);
+  scrollTo(0, main.offsetTop);
+};
 plus.onclick = () => {
-  const rang = document.createElement('div');
-  rang.className = 'rang suite'; rang.tabIndex = -1;
-  rang.innerHTML = PREUVES.slice(montre, montre += 3).map(panneau).join('');
-  plus.before(rang);
-  if (montre >= PREUVES.length) plus.remove();
-  rang.focus({ preventScroll: true });
-  glisse(Math.min(rang.getBoundingClientRect().top + scrollY, document.documentElement.scrollHeight - innerHeight));
+  const n = montre; montre += 3;
+  vue.insertAdjacentHTML('beforeend', PREUVES.slice(n, montre).map((p, i) => fin(VUES[forme](p, n + i))).join(''));
+  plus.style.display = montre >= PREUVES.length ? 'none' : '';
+  const suivante = vue.children[n];
+  suivante.tabIndex = -1; suivante.focus({ preventScroll: true });
+  glisse(Math.min(suivante.getBoundingClientRect().top + scrollY - 20, document.documentElement.scrollHeight - innerHeight));
 };
 main.addEventListener('click', e => {
   const b = e.target.closest('[data-id]');
