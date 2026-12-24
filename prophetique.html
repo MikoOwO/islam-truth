@@ -33,21 +33,44 @@ h1{margin:0;font-stretch:104%;letter-spacing:-.045em;font-family:'Mona Sans',sys
 .axes a{padding:15px 26px;background:#fff;color:#1a100a;font-weight:600;transition:background .3s,color .3s}
 .axes a:hover{background:#EBCF94;color:#1a100a}
 
-/* Preuves */
-.preuves{max-width:1040px;margin:0 auto;padding:72px 24px 120px;min-height:100vh}
-.tete{max-width:640px;margin-bottom:44px}
-h2{margin:0;font-family:'Mona Sans',system-ui,sans-serif;font-weight:700;letter-spacing:-.03em;font-size:clamp(36px,4.4vw,58px);line-height:1.05;text-wrap:balance}
-.tete p{margin:14px 0 0;font-size:17px;line-height:1.6;color:#F0E4CF;text-wrap:balance}
-h3{margin:0;font-family:'Mona Sans',system-ui,sans-serif;font-weight:700;letter-spacing:-.02em;font-size:clamp(25px,2.6vw,34px);line-height:1.12;text-wrap:balance}
-.p{display:block;width:100%;font:inherit;color:inherit;text-align:left;background:rgba(30,18,10,.84);border:0;border-radius:0;padding:22px 26px;cursor:pointer;transition:background .25s}
-.p:hover{background:rgba(58,36,20,.92)}
-.p b{display:block;font-family:'Mona Sans',system-ui,sans-serif;font-weight:700;letter-spacing:-.015em;font-size:22px;line-height:1.15}
-.p .d{display:block;font-size:14px;font-weight:600;color:#EBCF94;font-variant-numeric:tabular-nums}
-.p .t{display:block;margin-top:6px;font-size:16px;line-height:1.5;color:#F3EADB}
-.pile{display:grid;gap:12px}
-.duo .p{display:grid;grid-template-columns:1fr 28px 1fr;gap:6px 22px;align-items:start}
-.duo .p b{grid-column:1/-1;margin-bottom:8px}
-.duo .fl{align-self:center;color:#EBCF94}
+/* Preuves : un écran = le titre, trois panneaux, « Lire plus » */
+.preuves{--barre:68px;--creme:#FBF6EC;--or:#EBCF94;--ease:cubic-bezier(.2,.8,.2,1)}
+.premier{display:grid;grid-template-rows:auto 1fr;height:calc(100vh - var(--barre));height:calc(100svh - var(--barre));min-height:560px}
+.tete{display:flex;align-items:baseline;justify-content:space-between;gap:8px 32px;flex-wrap:wrap;padding:clamp(18px,3vh,34px) clamp(20px,2vw,32px) clamp(16px,2.4vh,26px)}
+h2{margin:0;font-weight:800;font-stretch:90%;letter-spacing:-.035em;font-size:clamp(32px,3.4vw,52px);line-height:1}
+.tete p{margin:0;font-size:17px;line-height:1.4;color:#F0E4CF}
+h3{margin:0;font-weight:700;letter-spacing:-.02em;font-size:clamp(25px,2.6vw,34px);line-height:1.12;text-wrap:balance}
+.rang{display:grid;grid-template:1fr auto/repeat(3,1fr)}
+.p{position:relative;isolation:isolate;overflow:hidden;display:grid;grid-row:span 2;grid-template-rows:subgrid;min-width:0;background:#24150b;color:var(--creme)}
+.p+.p{border-left:1px solid rgba(251,246,236,.16)}
+/* la photo, la date, puis le premier plan de la photo par-dessus la date */
+.scene{position:absolute;inset:0;z-index:-1;container-type:size;overflow:hidden}
+.scene>div{position:absolute;top:0;left:50%;width:max(100cqw,66.667cqh);aspect-ratio:2/3;transform:translateX(-50%)}
+.scene img{position:absolute;left:0;top:0;width:100%;height:auto}
+.scene::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(26,14,6,0) 34%,rgba(26,14,6,.86) 56%,#1a0e06 78%)}
+.an{font-weight:800;font-stretch:82%;letter-spacing:-.035em;line-height:.72;font-variant-numeric:lining-nums}
+.scene .an{position:absolute;left:0;right:0;top:var(--crete);text-align:center;font-size:min(43cqw,25cqh);transform:translateY(-84%);transition:transform .7s var(--ease)}
+.bas{grid-row:2;padding:0 clamp(20px,2vw,32px) clamp(18px,3vh,32px)}
+.p h3{font-size:clamp(23px,1.9vw,29px)}
+.p .titre{all:unset;cursor:pointer;display:block;margin-top:clamp(12px,2.2vh,22px);font-size:16px;font-weight:600}
+.p .titre svg{vertical-align:-5px;margin-left:8px;transition:transform .3s var(--ease)}
+.p:hover .titre{color:var(--or)}.p:hover .titre svg{transform:translateX(5px)}
+.p .titre::after{content:"";position:absolute;inset:0}
+.p .titre:focus-visible::after{outline:2px solid var(--or);outline-offset:-6px}
+.p dl{margin:clamp(10px,1.8vh,18px) 0 0;display:grid;grid-template-columns:auto 1fr;gap:8px 16px;font-size:16px;line-height:1.4}
+.p dt{color:var(--or);font-weight:600}
+.p dt small{display:block;font-size:13px;font-weight:500;color:#E6D6B8}
+.p dd{margin:0;color:#F3EADB}
+.p dd a{position:relative;z-index:1;display:inline-block;padding:3px 0;font-size:15px;font-weight:600;text-decoration:underline;text-decoration-color:rgba(235,207,148,.55);text-underline-offset:4px}
+.p dd a:hover{color:var(--or)}
+/* rangs suivants : sans photo, la date en grand */
+.suite .p{background:rgba(30,18,10,.88);transition:background .3s;padding-top:clamp(28px,5vh,52px);min-height:min(560px,calc(100svh - var(--barre)))}
+.suite{border-top:1px solid rgba(251,246,236,.16);outline:none}
+.suite .an{padding:0 clamp(20px,2vw,32px) clamp(28px,6vh,64px);font-size:min(11.5vw,190px);margin-left:-.03em;color:var(--or)}
+.plus{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:12px;width:100%;height:var(--barre);background:#fff;color:#1a100a;font-weight:600;font-size:17px;text-align:center;transition:background .3s}
+.plus:hover{background:var(--or)}
+.plus:focus-visible{outline:3px solid #8a5a1c;outline-offset:-7px}
+@media(hover:hover){.p:hover .scene .an{transform:translateY(-94%)}.suite .p:hover{background:rgba(58,36,20,.94)}}
 /* Lecture */
 dialog{width:min(720px,100%);max-height:88vh;max-height:88dvh;margin:auto;padding:0;border:0;border-radius:0;background:#24160d;color:#F3EADB;overflow:auto;overscroll-behavior:contain}
 dialog::backdrop{background:rgba(18,9,3,.7)}
@@ -59,22 +82,27 @@ dialog::backdrop{background:rgba(18,9,3,.7)}
 .fermer:hover{background:#EBCF94;color:#1a100a}
 .ar,.fr,.cit,.hook{text-wrap:balance}
 .ar{font-family:Amiri,serif;direction:rtl;line-height:1.9;color:#FBEFD2}
-blockquote{margin:0 0 22px;padding:20px 22px;border-radius:10px;background:rgba(235,207,148,.1)}
+blockquote{margin:0 0 22px;padding:20px 22px;background:rgba(235,207,148,.1)}
 .lecture .ar{margin:0 0 8px;font-size:25px}
 .lecture .cit{margin:0;font-family:'Mona Sans',system-ui,sans-serif;font-weight:500;font-size:19px;line-height:1.5}
 .lecture .source{margin:10px 0 0;font-size:14px;line-height:1.5;color:#E6D0A2}
 .lecture a{text-decoration:underline;text-underline-offset:3px}
-.note{margin:56px 0 0;font-size:14px;color:#E6D6B8}
+.lecture h4{margin:26px 0 8px;font-size:17px;font-weight:700;color:#EBCF94}
+.lecture ul{margin:0;padding:0;list-style:none}.lecture li{padding:12px 0;border-top:1px solid rgba(251,246,236,.16);line-height:1.5}.lecture li a{font-weight:600}
 
-@media(max-width:700px){
+@media(max-width:860px){
   .retour{left:20px;top:10px}
-  .preuves{padding:56px 14px 110px}.tete,.note{padding:0 6px}
-  .p{padding:20px 18px}
-  .pile{gap:10px}.duo .p{grid-template-columns:1fr;gap:16px;position:relative}.duo .p b{margin:0}.duo .fl{display:none}
-  .duo .p>span{position:relative;padding-left:22px}.duo .p>span::before{content:'';position:absolute;left:0;top:5px;width:10px;height:10px;border-radius:50%;border:2px solid #EBCF94}.duo .p>span:last-child::before{background:#EBCF94}
-  .duo .p>.fl+span::after{content:'';position:absolute;left:4px;bottom:calc(100% - 3px);height:var(--fil,60px);width:2px;background:#EBCF94;opacity:.45}
+  .premier{display:block;height:auto;min-height:0}
+  .tete{padding:28px 20px 22px}
+  .rang{display:block}
+  .p{display:flex;flex-direction:column;justify-content:flex-end;min-height:min(82svh,640px)}
+  .p+.p{border-left:0;border-top:1px solid rgba(251,246,236,.16)}
+  .scene .an{font-size:min(40cqw,30cqh)}
+  .suite .p{min-height:0;padding-top:34px}
+  .suite .an{font-size:min(30vw,150px);padding-bottom:26px}
   .lecture{padding:26px 20px 32px}
 }
+@media(prefers-reduced-motion:reduce){.scene .an{transition:none}}
 </style>
 </head>
 <body>
@@ -94,9 +122,11 @@ blockquote{margin:0 0 22px;padding:20px 22px;border-radius:10px;background:rgba(
 </header>
 
 <main class="preuves" id="preuves" tabindex="-1">
-  <div class="tete"><h2>Annoncé, puis arrivé</h2><p>D'abord l'annonce, ensuite ce qui s'est passé. À toi de juger.</p></div>
-  <div id="vue"></div>
-  <p class="note">Textes d'exemple, en cours de rédaction et de relecture.</p>
+  <div class="premier">
+    <div class="tete"><h2>Annoncé, puis arrivé</h2><p>Vérifie par toi-même : chaque preuve a ses sources.</p></div>
+    <div class="rang" id="vue"></div>
+  </div>
+  <button class="plus" id="plus">Lire plus</button>
 </main>
 </div>
 
@@ -104,54 +134,110 @@ blockquote{margin:0 0 22px;padding:20px 22px;border-radius:10px;background:rgba(
 
 <script>
 /* ---------- Les preuves ---------- */
-const coran = (ar, fr, ref, url) => `<blockquote><p class="ar" lang="ar">${ar}</p><p class="cit">«~${fr}~»</p><p class="source"><a href="https://quran.com/${url}?translations=31">Coran, ${ref}, traduction Hamidullah</a></p></blockquote>`;
-const bible = (fr, ref) => `<blockquote><p class="cit">«~${fr}~»</p><p class="source">${ref}, traduction Louis Segond 1910</p></blockquote>`;
+/* Trois par rang, dans l'ordre d'affichage. `photo` : image + premier plan détouré ; `crete` : hauteur de la ligne derrière laquelle la date se lève.
+   islam : source de l'annonce ; verif : sources pour vérifier, la première est affichée sur le panneau. ~ = espace insécable */
+const coran = (ar, fr, ref, url) => `<blockquote><p class="ar" lang="ar">${ar}</p><p class="cit">«~${fr}~»</p><p class="source">Coran, ${ref}, traduction Hamidullah</p></blockquote>`;
+const hadith = (resume, ref) => `<blockquote><p class="cit">${resume}</p><p class="source">Résumé du hadith, ${ref}</p></blockquote>`;
 const PREUVES = [
-  { id: 'romains', titre: 'La victoire des Romains', annonceLe: 'Avant 622', annonce: 'Les Romains, vaincus par les Perses, l\'emporteront dans quelques années.', arriveLe: '627', arrive: 'L\'empereur Héraclius bat les Perses à Ninive.',
-    texte: coran('غُلِبَتِ ٱلرُّومُ ۝ فِىٓ أَدْنَى ٱلْأَرْضِ وَهُم مِّنۢ بَعْدِ غَلَبِهِمْ سَيَغْلِبُونَ ۝ فِى بِضْعِ سِنِينَ', 'Les Romains ont été vaincus, dans le pays voisins, et après leur défaite ils seront les vainqueurs, dans quelques années.', 'Ar-Rum 30:2-4 (extrait)', '30:2-4')
-      + `<p>Quand ces versets sont révélés à La Mecque, les Perses dominent les Romains d'Orient. Ils ont notamment pris Jérusalem en 614.</p><p>Ibn Kathir rapporte qu'Abou Bakr proclama ces versets dans La Mecque, et que des Quraychites parièrent contre lui. Héraclius reprit ensuite l'avantage, jusqu'à sa victoire de Ninive en 627.</p>` },
-  { id: 'feu', titre: 'Le feu du Hijaz', annonceLe: 'Avant 632', annonce: 'Un feu sortira de la terre du Hijaz, en Arabie.', arriveLe: '1256', arrive: 'Un volcan entre en éruption près de Médine pendant 52 jours.',
-    texte: `<blockquote><p class="cit">Le Prophète ﷺ annonce qu'un feu sortira de la terre du Hijaz, et que sa lueur atteindra le cou des chameaux à Bosra, en Syrie.</p><p class="source">Résumé du hadith, <a href="https://sunnah.com/bukhari:7118">Sahih al-Bukhari 7118</a></p></blockquote><p>Al-Bukhari, qui consigne cette parole dans son recueil, meurt en 870. Près de quatre siècles plus tard, en 1256, un volcan entre en éruption près de Médine, dans le Hijaz.</p><p>Le <a href="https://sgs.gov.sa/public/en/pages/historical-volcanism">service géologique saoudien</a> décrit une série de séismes, puis 52 jours d'activité et une coulée de lave arrivée à environ 12 km de la ville.</p>` },
-  { id: 'perse', titre: 'Les trésors de l\'empereur perse', annonceLe: 'Avant 632', annonce: 'Les trésors de Khosro, le roi de Perse, seront ouverts.', arriveLe: '637', arrive: 'Les musulmans prennent Ctésiphon, la capitale perse.',
-    texte: `<blockquote><p class="cit">Le Prophète ﷺ dit à 'Adi ibn Hatim que, s'il vit assez longtemps, il verra s'ouvrir les trésors de Khosro.</p><p class="source">Résumé du hadith, <a href="https://sunnah.com/bukhari:3595">Sahih al-Bukhari 3595</a></p></blockquote><p>La Perse est alors l'une des deux grandes puissances de la région. En 637, quelques années après la mort du Prophète ﷺ, sa capitale Ctésiphon tombe.</p><p>Dans le même récit, 'Adi raconte qu'il faisait partie de ceux qui ont ouvert ces trésors.</p>` },
-  { id: 'tours', titre: 'Les bergers et les tours', annonceLe: 'Avant 632', annonce: 'Des bergers pauvres et pieds nus rivaliseront dans la construction de hauts bâtiments.', arriveLe: 'Aujourd\'hui', arrive: 'L\'Arabie et le Golfe se disputent les plus hautes tours du monde.',
-    texte: `<blockquote><p class="cit">Parmi les signes de l'Heure, le Prophète ﷺ cite des bergers pauvres, aux pieds nus, qui rivalisent dans la construction de hauts bâtiments.</p><p class="source">Résumé du hadith, <a href="https://sunnah.com/muslim:8a">Sahih Muslim 8</a></p></blockquote><p>Muslim, qui consigne cette parole dans son recueil, meurt en 875. Beaucoup de musulmans la rapprochent de l'Arabie et du Golfe d'aujourd'hui, passés en quelques générations de la vie pastorale aux gratte-ciel.</p><p>La plus haute tour du monde, le Burj Khalifa de Dubaï, mesure 828 mètres. À Djeddah, une tour encore plus haute est en construction.</p>` },
-  { id: 'mosquee', titre: 'L\'entrée à La Mecque', annonceLe: '628', annonce: 'Les musulmans, refoulés de La Mecque, y entreront en sécurité.', arriveLe: '629', arrive: 'Ils entrent à La Mecque et accomplissent le petit pèlerinage.',
-    texte: coran('لَتَدْخُلُنَّ ٱلْمَسْجِدَ ٱلْحَرَامَ إِن شَآءَ ٱللَّهُ ءَامِنِينَ', '… vous entrerez dans la Mosquée Sacrée si Allah veut, en toute sécurité…', 'Al-Fath 48:27 (extrait)', '48:27')
-      + `<p>En l'an 6 de l'Hégire, les musulmans partent vers La Mecque, mais doivent faire demi-tour après la trêve de Hudaybiya. Certains compagnons sont déçus~: le Prophète ﷺ leur avait raconté s'être vu en rêve entrer à La Mecque.</p><p>Selon Ibn Kathir, l'annonce s'accomplit l'année suivante, en l'an 7.</p>` },
-  { id: 'badr', titre: 'La déroute de Quraych', annonceLe: 'Avant 622', annonce: 'Leur rassemblement sera mis en déroute.', arriveLe: '624', arrive: 'L\'armée de Quraych est vaincue à Badr.',
-    texte: coran('سَيُهْزَمُ ٱلْجَمْعُ وَيُوَلُّونَ ٱلدُّبُرَ', 'Leur rassemblement sera bientôt mis en déroute, et ils fuiront.', 'Al-Qamar 54:45', '54:45')
-      + `<p>Ce verset vise les Quraychites, sûrs de leur nombre et de leur force. 'Aïcha rapporte que le verset qui le suit fut révélé à La Mecque, alors qu'elle était encore une petite fille.</p><p>Des années plus tard, le jour de la bataille de Badr, le Prophète ﷺ sortit de sa tente en récitant ces versets. L'armée de Quraych fut vaincue ce jour-là. Ces deux récits sont rapportés par al-Bukhari et cités par Ibn Kathir.</p>` },
-  { id: 'moise', titre: 'Un prophète comme Moïse', annonceLe: 'Avant notre ère', annonce: 'Un prophète semblable à Moïse viendra du milieu de leurs frères.', arriveLe: 'VIIe siècle', arrive: 'Des auteurs musulmans y reconnaissent Muhammad ﷺ.',
-    texte: bible('Je leur susciterai du milieu de leurs frères un prophète comme toi…', 'Deutéronome 18:18')
-      + `<p>Dieu s'adresse ici à Moïse et lui annonce un prophète à venir. Des auteurs musulmans y reconnaissent Muhammad ﷺ~: les «~frères~» des enfants d'Israël seraient les descendants d'Ismaël, et les deux hommes ont reçu une loi, guidé un peuple et connu l'exil.</p><p>Les chrétiens appliquent ce verset à Jésus (Actes 3:22).</p>` },
-  { id: 'kedar', titre: 'Le serviteur et Kédar', annonceLe: 'Avant notre ère', annonce: 'Un serviteur apportera la justice aux nations, et les villages de Kédar élèveront la voix.', arriveLe: 'VIIe siècle', arrive: 'Des auteurs musulmans y voient une allusion à l\'Arabie.',
-    texte: bible('Voici mon serviteur, que je soutiendrai, Mon élu, en qui mon âme prend plaisir.', 'Ésaïe 42:1')
-      + `<p>Quelques versets plus loin (42:11), le texte invite le désert et les villages de Kédar à élever la voix. Or Kédar est, dans la Genèse (25:13), l'un des fils d'Ismaël. Des auteurs musulmans y voient donc une allusion à l'Arabie.</p><p>L'Évangile de Matthieu (12:18) applique ce passage à Jésus.</p>` },
-  { id: 'consolateur', titre: 'Un autre consolateur', annonceLe: 'Ier siècle', annonce: 'Jésus annonce la venue d\'un «~autre consolateur~» après lui.', arriveLe: 'VIIe siècle', arrive: 'Des auteurs musulmans y lisent l\'annonce d\'un messager à venir.',
-    texte: bible('Et moi, je prierai le Père, et il vous donnera un autre consolateur, afin qu\'il demeure éternellement avec vous', 'Jean 14:16')
-      + `<p>Des auteurs musulmans y lisent l'annonce d'un messager à venir, dont l'enseignement resterait.</p><p>La lecture chrétienne s'appuie sur Jean 14:26, qui identifie ce consolateur à l'Esprit saint.</p>` },
+  { id: 'romains', an: '627', photo: 'ruines', crete: 31.5, titre: 'La victoire des Romains',
+    avant: 'Avant 622', annonce: 'Les Romains, battus par les Perses, gagneront dans quelques années.', arrive: 'L\'empereur Héraclius bat l\'armée perse à Ninive.',
+    islam: ['Coran 30:2-4', 'https://quran.com/30:2-4?translations=31'],
+    verif: [['World History Encyclopedia', 'https://www.worldhistory.org/trans/fr/1-729/heraclius', 'Jérusalem perdue en 614, contre-attaque en 622, victoire de Ninive en 627.']],
+    texte: coran('غُلِبَتِ ٱلرُّومُ ۝ فِىٓ أَدْنَى ٱلْأَرْضِ وَهُم مِّنۢ بَعْدِ غَلَبِهِمْ سَيَغْلِبُونَ ۝ فِى بِضْعِ سِنِينَ', 'Les Romains ont été vaincus, dans le pays voisins, et après leur défaite ils seront les vainqueurs, dans quelques années.', 'Ar-Rum 30:2-4 (extrait)')
+      + `<p>Quand ces versets sont récités à La Mecque, l'Empire romain d'Orient s'effondre. Les Perses lui ont pris Jérusalem en 614, et ils atteindront l'Égypte en 618.</p><p>Le verset annonce pourtant un retournement, et donne un délai~: le mot arabe <i>bid'</i> désigne moins de dix ans, explique Ibn Kathir. Il rapporte aussi qu'Abou Bakr paria là-dessus avec des Mecquois.</p><p>Héraclius contre-attaque en 622 et bat l'armée perse à Ninive en 627.</p>`,
+    limite: 'La date exacte de la révélation nous vient de la tradition musulmane. Al-Tafsir al-Muyassar compte sept ans entre l\'annonce et la victoire.' },
+  { id: 'arabie', an: '2025', photo: 'sable', crete: 35, titre: 'L\'Arabie, terre de rivières',
+    avant: 'Avant 632', annonce: 'L\'Arabie redeviendra des prairies et des rivières.', verbe: 'Confirmé', arrive: 'Une étude dans Nature retrace le passé vert du désert d\'Arabie.',
+    islam: ['Sahih Muslim 157', 'https://sunnah.com/muslim:157c'],
+    verif: [['Étude de Nature', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC12018461', 'Plusieurs périodes humides en Arabie sur 8 millions d\'années (en anglais).'],
+      ['Institut Max Planck', 'https://www.mpg.de/24507964/the-wet-past-of-the-saharo-arabian-desert', 'Des fossiles de crocodiles et d\'hippopotames dans le désert (en anglais).'],
+      ['Université d\'Oxford', 'https://www.ox.ac.uk/news/2012-04-30-ancient-network-rivers-and-lakes-found-arabian-desert', 'D\'anciennes rivières et d\'anciens lacs repérés par satellite sous le sable (en anglais).']],
+    texte: hadith('Le Prophète ﷺ annonce que l\'Heure ne viendra pas avant que la terre d\'Arabie ne redevienne des prairies et des rivières.', 'Sahih Muslim 157')
+      + `<p>Tout est dans le mot «~redevienne~». Il suppose que l'un des plus grands déserts du monde a déjà été vert.</p><p>C'est ce que la science a établi. En 2025, une étude parue dans la revue Nature retrace plusieurs périodes humides en Arabie sur 8 millions d'années, avec des rivières, des lacs, des crocodiles et des hippopotames.</p>`,
+    limite: 'Seul le passé vert est confirmé. Le retour des rivières, lui, reste à venir~: les champs verts visibles aujourd\'hui dans le désert saoudien sont surtout irrigués avec de l\'<a href="https://science.nasa.gov/earth/earth-observatory/crop-circles-in-the-desert-77900/" target="_blank" rel="noopener">eau souterraine ancienne (NASA)</a>.' },
+  { id: 'tours', an: '2010', photo: 'tour', crete: 31.5, titre: 'Les bergers et les tours',
+    avant: 'Avant 632', annonce: 'Des bergers pauvres, pieds nus, rivaliseront de hauts bâtiments.', arrive: 'Dubaï achève la plus haute tour du monde~: 828 mètres.',
+    islam: ['Sahih Muslim 8', 'https://sunnah.com/muslim:8a'],
+    verif: [['Skyscraper Center', 'https://www.skyscrapercenter.com/building/burj-khalifa/3', 'Burj Khalifa~: 828 m, achevé en 2010, le plus haut du monde (en anglais).']],
+    texte: hadith('Parmi les signes de l\'Heure, le Prophète ﷺ cite des bergers pauvres, aux pieds nus, qui rivalisent dans la construction de hauts bâtiments.', 'Sahih Muslim 8')
+      + `<p>Muslim, qui consigne cette parole dans son recueil, meurt en 875. À cette époque, rien ne destine les bergers d'Arabie à bâtir les plus hautes tours du monde.</p><p>En quelques générations, les pays du Golfe passent pourtant de la vie pastorale aux gratte-ciel. Le Burj Khalifa de Dubaï culmine à 828 mètres, et une tour encore plus haute est en construction à Djeddah.</p>`,
+    limite: 'Le hadith ne nomme ni Dubaï ni le Golfe. Ce rapprochement est une lecture d\'aujourd\'hui.' },
+
+  { id: 'egypte', an: '642', titre: 'L\'Égypte bien traitée',
+    avant: 'Avant 632', annonce: 'Vous conquerrez l\'Égypte. Traitez bien ses habitants.', arrive: 'Alexandrie est prise. Le chef de l\'Église copte, caché depuis des années, peut rentrer.',
+    islam: ['Sahih Muslim 2543', 'https://sunnah.com/muslim:2543b'],
+    verif: [['Synaxaire copte', 'https://copticchurch.net/synaxarium/5_8.html', 'Le récit de l\'Église copte elle-même sur le pape Benjamin (en anglais).'],
+      ['Wikipédia, Benjamin Ier', 'https://en.wikipedia.org/wiki/Pope_Benjamin_I_of_Alexandria', 'Les dates et la persécution par Cyrus (en anglais).']],
+    texte: hadith('Le Prophète ﷺ annonce à ses compagnons qu\'ils conquerront l\'Égypte, et leur demande de bien traiter ses habitants, à cause d\'un pacte et d\'un lien de parenté.', 'Sahih Muslim 2543')
+      + `<p>L'Égypte est alors une province de l'Empire romain d'Orient. Le pape copte Benjamin Ier vit caché, persécuté par les autorités de l'Empire.</p><p>Après la conquête, le général musulman Amr ibn al-As lui garantit la sécurité par écrit. Benjamin revient après 13 ans de clandestinité, et ses églises lui sont rendues. C'est l'Église copte qui le raconte.</p>`,
+    limite: 'Le même récit copte dit aussi que des églises ont brûlé pendant les troubles de la conquête.' },
+  { id: 'perse', an: '637', titre: 'Les trésors de l\'empereur perse',
+    avant: 'Avant 632', annonce: 'Les trésors de Khosro, l\'empereur de Perse, seront ouverts.', arrive: 'Les musulmans prennent Ctésiphon, la capitale perse.',
+    islam: ['Bukhari 3595', 'https://sunnah.com/bukhari:3595'],
+    verif: [['Metropolitan Museum', 'https://www.metmuseum.org/essays/ctesiphon', 'La prise de Ctésiphon en mars 637 (en anglais).']],
+    texte: hadith('Le Prophète ﷺ dit à \'Adi ibn Hatim que, s\'il vit assez longtemps, il verra s\'ouvrir les trésors de Khosro.', 'Sahih al-Bukhari 3595')
+      + `<p>La Perse est alors l'une des deux grandes puissances de la région, et les musulmans une petite communauté d'Arabie.</p><p>En 637, cinq ans après la mort du Prophète ﷺ, la capitale perse tombe. Dans le même récit, 'Adi raconte qu'il faisait partie de ceux qui ont ouvert ces trésors.</p>`,
+    limite: 'La chute de la capitale est confirmée par les historiens. Le détail des trésors vient du récit de \'Adi.' },
+  { id: 'feu', an: '1256', titre: 'Le feu du Hijaz',
+    avant: 'Avant 632', annonce: 'Un feu sortira de la terre du Hijaz, en Arabie.', arrive: 'Un volcan entre en éruption près de Médine pendant 52 jours.',
+    islam: ['Bukhari 7118', 'https://sunnah.com/bukhari:7118'],
+    verif: [['Service géologique américain', 'https://www.usgs.gov/publications/eruptive-history-within-vicinity-al-madinah-northern-harrat-rahat-kingdom-saudi-arabia', 'L\'éruption de 1256 près de Médine, la plus récente du secteur (en anglais).'],
+      ['Service géologique saoudien', 'https://sgs.gov.sa/public/en/pages/historical-volcanism', '52 jours d\'activité, lave à environ 12 km de Médine (en anglais).']],
+    texte: hadith('Le Prophète ﷺ annonce qu\'un feu sortira de la terre du Hijaz, et que sa lueur atteindra le cou des chameaux à Bosra, en Syrie.', 'Sahih al-Bukhari 7118')
+      + `<p>Al-Bukhari, qui consigne cette parole dans son recueil, meurt en 870. L'annonce est donc écrite près de quatre siècles avant l'événement.</p><p>En 1256, après une série de séismes, un volcan s'ouvre près de Médine, dans le Hijaz. La lave coule pendant 52 jours et s'arrête à environ 12 km de la ville.</p>`,
+    limite: 'Les géologues confirment l\'éruption, pas la lueur vue depuis Bosra.' },
+
+  { id: 'chypre', an: '649', titre: 'Oum Haram et la mer',
+    avant: 'Avant 632', annonce: 'Des musulmans partiront en mer, et Oum Haram sera parmi les premiers.', arrive: 'Elle meurt au retour de la première expédition navale. Son tombeau est à Chypre.',
+    islam: ['Bukhari 2799', 'https://sunnah.com/bukhari:2799'],
+    verif: [['UNESCO', 'https://whc.unesco.org/fr/listesindicatives/6084/', 'Le tombeau de Hala Sultan Tekke, à Chypre, et la date de 649.']],
+    texte: hadith('Le Prophète ﷺ voit en rêve des musulmans naviguer sur la mer. Oum Haram lui demande de prier pour en faire partie~; il lui répond qu\'elle sera parmi les premiers.', 'Sahih al-Bukhari 2799')
+      + `<p>À ce moment-là, les musulmans n'ont pas de flotte. Des années plus tard, Oum Haram embarque avec son mari dans leur première expédition navale. Sur le retour, sa monture la fait tomber, et elle meurt.</p><p>Son tombeau se visite toujours, au bord du lac salé de Larnaca, à Chypre.</p>`,
+    limite: 'L\'annonce a été mise par écrit après l\'événement. L\'UNESCO présente la date de 649 et le lieu du tombeau comme une tradition.' },
+  { id: 'ammar', an: '657', titre: 'La mort de \'Ammar',
+    avant: 'Avant 632', annonce: '\'Ammar sera tué par un groupe rebelle.', arrive: 'Il est tué à la bataille de Siffin, entre deux armées musulmanes.',
+    islam: ['Bukhari 447', 'https://sunnah.com/bukhari:447'],
+    verif: [['Wikipédia, Ammar ibn Yasir', 'https://en.wikipedia.org/wiki/Ammar_ibn_Yasir', 'Sa mort à Siffin en 657, avec les travaux d\'historiens cités (en anglais).']],
+    texte: hadith('Pendant la construction de la mosquée de Médine, le Prophète ﷺ dit que \'Ammar sera tué par le groupe rebelle.', 'Sahih al-Bukhari 447')
+      + `<p>À cette époque, les musulmans sont unis. L'idée qu'un compagnon soit tué par d'autres musulmans est difficile à imaginer.</p><p>En 657, vingt-cinq ans après la mort du Prophète ﷺ, 'Ammar combat aux côtés de 'Ali à Siffin, contre l'armée de Mu'awiya. Il y est tué.</p>`,
+    limite: 'L\'annonce a été mise par écrit après l\'événement. Sunnites et chiites la rapportent tous les deux.' },
+  { id: 'hassan', an: '661', titre: 'La paix d\'al-Hasan',
+    avant: 'Avant 632', annonce: 'Mon petit-fils réconciliera peut-être deux grands groupes de musulmans.', arrive: 'Al-Hasan renonce au pouvoir et met fin à la guerre civile.',
+    islam: ['Bukhari 2704', 'https://sunnah.com/bukhari:2704'],
+    verif: [['Wikipédia, Hasan ibn Ali', 'https://en.wikipedia.org/wiki/Hasan_ibn_Ali', 'Le traité de 661, avec les travaux d\'historiens cités (en anglais).']],
+    texte: hadith('Le Prophète ﷺ, avec son petit-fils al-Hasan à ses côtés, dit que Dieu réconciliera peut-être par lui deux grands groupes de musulmans.', 'Sahih al-Bukhari 2704')
+      + `<p>Al-Hasan n'est alors qu'un enfant. Une trentaine d'années plus tard, les musulmans sont divisés et deux armées se font face.</p><p>En 661, al-Hasan dirige l'un des deux camps. Il choisit de céder le pouvoir à Mu'awiya plutôt que de se battre, et un traité de paix est conclu.</p>`,
+    limite: 'Le traité est un fait historique. L\'annonce, elle, a été mise par écrit après l\'événement.' },
 ];
 
 /* ---------- Affichage ---------- */
 const fin = t => t.replace(/~/g, '\u00a0');
-const vue = document.getElementById('vue'), lire = document.getElementById('lire');
-vue.innerHTML = fin(`<div class="duo pile">${PREUVES.map(p => `<button class="p" data-id="${p.id}"><b>${p.titre}</b><span><span class="d">${p.annonceLe}</span><span class="t">${p.annonce}</span></span><svg class="fl" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg><span><span class="d">${p.arriveLe}</span><span class="t">${p.arrive}</span></span></button>`).join('')}</div>`);
-vue.onclick = e => {
-  const b = e.target.closest('[data-id]');
-  if (b) {
-    const p = PREUVES.find(p => p.id === b.dataset.id);
-    document.getElementById('lecture').innerHTML = `<h3 id="lire-t">${p.titre}</h3>` + fin(p.texte);
-    document.documentElement.style.overflow = 'hidden';
-    lire.showModal(); lire.scrollTop = 0;
-  }
+const lien = ([nom, url]) => `<a href="${url}" target="_blank" rel="noopener">${nom}</a>`;
+const panneau = p => fin(`<article class="p">${p.photo
+  ? `<div class="scene" aria-hidden="true"><div style="--crete:${p.crete}%"><img src="prophetique/${p.photo}.webp" alt=""><div class="an">${p.an}</div><img src="prophetique/${p.photo}-avant.webp" alt=""></div></div>`
+  : `<div class="an" aria-hidden="true">${p.an}</div>`}<div class="bas"><h3>${p.titre}</h3><dl><dt><small>Annoncé</small>${p.avant}</dt><dd>${p.annonce} ${lien(p.islam)}</dd><dt><small>${p.verbe || 'Arrivé'}</small>${p.an}</dt><dd>${p.arrive} ${lien(p.verif[0])}</dd></dl><button class="titre" data-id="${p.id}" aria-haspopup="dialog" aria-label="Lire le détail~: ${p.titre.replace(/"/g, '')}">Lire le détail<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></button></div></article>`);
+const main = document.getElementById('preuves'), vue = document.getElementById('vue'), plus = document.getElementById('plus'), lire = document.getElementById('lire');
+let montre = 3;
+vue.innerHTML = PREUVES.slice(0, montre).map(panneau).join('');
+plus.onclick = () => {
+  const rang = document.createElement('div');
+  rang.className = 'rang suite'; rang.tabIndex = -1;
+  rang.innerHTML = PREUVES.slice(montre, montre += 3).map(panneau).join('');
+  plus.before(rang);
+  if (montre >= PREUVES.length) plus.remove();
+  rang.focus({ preventScroll: true });
+  glisse(Math.min(rang.getBoundingClientRect().top + scrollY, document.documentElement.scrollHeight - innerHeight));
 };
+main.addEventListener('click', e => {
+  const b = e.target.closest('[data-id]');
+  if (!b) return;
+  const p = PREUVES.find(p => p.id === b.dataset.id);
+  document.getElementById('lecture').innerHTML = fin(`<h3 id="lire-t">${p.titre}</h3>${p.texte}<h4>À savoir</h4><p>${p.limite}</p><h4>Sources</h4><ul><li>${lien(p.islam)}<br>Le texte de l'annonce.</li>${p.verif.map(v => `<li>${lien(v)}<br>${v[2]}</li>`).join('')}</ul>`);
+  document.documentElement.style.overflow = 'hidden';
+  lire.showModal(); lire.scrollTop = 0;
+});
 lire.addEventListener('close', () => document.documentElement.style.overflow = '');
 lire.onclick = e => { if (e.target === lire || e.target.closest('.fermer')) lire.close(); };
-
-/* longueur du fil entre les deux dates, sur téléphone */
-const fils = () => vue.querySelectorAll('.p').forEach(b => { const [x, y] = b.querySelectorAll(':scope>span'); b.style.setProperty('--fil', y.offsetTop - x.offsetTop - 14 + 'px'); });
-document.fonts.ready.then(fils); addEventListener('resize', fils);
 
 /* ---------- Désert animé ---------- */
 const CALME = matchMedia('(prefers-reduced-motion: reduce)').matches;
