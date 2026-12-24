@@ -74,7 +74,7 @@ h2>span{display:block;text-wrap:balance}h2>span+span{margin-top:.5em}
 <section class="deux" id="choix">
   <div class="texte"><h2><span>Le Coran vient‑il de Dieu&nbsp;?</span> <span>Mohammed&nbsp;<span class="saw" lang="ar" title="que la paix et le salut soient sur lui">ﷺ</span> est‑il Son prophète&nbsp;?</span> <span>L’islam est‑il la vérité&nbsp;?</span></h2><div class="rep"><p class="but">Comment savoir si une religion est vraie&nbsp;?</p><p>En regardant ses preuves, pas en suivant ses émotions ou ses habitudes. Ce site t’en présente deux sortes&nbsp;: ce que le Coran dit du monde, et ce qui a été annoncé avant d’arriver.</p></div></div>
   <nav class="portes" aria-label="Choisis ce que tu veux découvrir">
-    <a class="porte" data-cat="sci" href="#sci" data-relief='{"crete":0.179,"cache":0.17,"r":1.494,"oy":0}' style="--ox:51%;--oy:0%;color:#0c2230"><img src="images/sommets.webp" alt=""><h3>Scientifique</h3><img src="images/sommets-avant.webp" alt=""><p class="mot2">L’univers, l’embryon, les montagnes.</p></a>
+    <a class="porte" data-cat="sci" href="scientifique.html" data-relief='{"crete":0.179,"cache":0.17,"r":1.494,"oy":0}' style="--ox:51%;--oy:0%;color:#0c2230"><img src="images/sommets.webp" alt=""><h3>Scientifique</h3><img src="images/sommets-avant.webp" alt=""><p class="mot2">L’univers, l’embryon, les montagnes.</p></a>
     <a class="porte" data-cat="proph" href="prophetique.html" data-relief='{"crete":0.535,"cache":-0.13,"r":0.5696,"oy":0.55}' style="--ox:50%;--oy:55%"><img src="images/lisiere.jpg" alt=""><h3>Prophétique</h3><img src="images/lisiere-avant.webp" alt=""><p class="mot2">Annoncé avant d’arriver.</p></a>
   </nav>
 </section>
@@ -134,10 +134,6 @@ function diaporama({ noms, montrer, duree = 6500, premier, cycle }) {
     else if (y > 2 && y <= h + 2 && ['ArrowUp', 'PageUp', 'Home'].includes(e.key)) { e.preventDefault(); aller(false); }
   });
   document.querySelector('.suite').addEventListener('click', () => aller(true));
-
-  /* La page Scientifique n'existe pas encore : on le dit au clic */
-  const sci = document.querySelector('[data-cat=sci]'), mot = sci.querySelector('.mot2');
-  sci.addEventListener('click', e => { e.preventDefault(); const t = mot.textContent; if (t.startsWith('Cette')) return; mot.textContent = 'Cette page est en préparation.'; setTimeout(() => mot.textContent = t, 2600); });
 }
 
 {

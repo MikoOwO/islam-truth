@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scientifique · Preuves de la véracité de l'islam</title>
+<meta name="description" content="Des versets du VIIe siècle, face à ce que la science a observé depuis.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri&family=Mona+Sans:ital,wdth,wght@0,75..125,400..900;1,75..125,400..900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+html{background:#050d14}
+body{margin:0;color:#F3F8FB;font-family:'Mona Sans',system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid #A9DDF2;outline-offset:4px}
+
+/* Fonds fixes, empilés dans l'ordre de la descente */
+#fond{position:fixed;left:0;right:0;top:0;height:100vh;height:100lvh;overflow:hidden;background:#050d14}
+#fond>*{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;will-change:opacity,transform}
+#fond>:first-child{opacity:1}
+#f-voielactee{object-position:60% 40%}#f-nebuleuse{object-position:50% 45%}#f-sommets{object-position:55% 40%}#f-plage{object-position:75% 60%}
+#fond #f-terre{top:-18%;height:118%;object-position:50% 100%}
+/* La mer s'assombrit à mesure qu'on descend */
+#f-abysse{overflow:hidden}
+#f-abysse i{position:absolute;left:0;right:0;top:0;height:260%;background:url(scientifique/fond/rayons.webp) 50% 0/max(100%,1100px) 60% no-repeat,radial-gradient(60% 22% at 50% 0,rgba(214,246,250,.6),transparent),linear-gradient(180deg,#2f9db3 0,#136483 16%,#083a58 34%,#031a2c 55%,#01070d 80%)}
+#f-embryon{object-position:50% 30%}#f-neurones{object-position:50% 40%}
+#voile{opacity:1!important;background:linear-gradient(180deg,rgba(4,12,19,.34),rgba(4,12,19,.06) 45%,rgba(4,12,19,.4))}
+
+.contenu{position:relative}
+.retour{position:absolute;z-index:2;top:20px;left:32px;padding:12px 0;font-size:14px}
+.retour:hover{color:#A9DDF2}
+.ouverture{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:90px 24px}
+h1{margin:0;font-stretch:104%;letter-spacing:-.045em;font-weight:800;font-size:clamp(52px,10.5vw,168px);line-height:1;text-shadow:0 2px 30px rgba(4,12,19,.6)}
+.hook{margin:18px 0 0;max-width:560px;font-size:clamp(17px,1.5vw,20px);line-height:1.5;text-wrap:balance;text-shadow:0 1px 14px rgba(4,12,19,.9)}
+.voir{margin-top:38px;padding:15px 26px;background:#fff;color:#07131c;font-weight:600;transition:background .3s}
+.voir:hover{background:#A9DDF2}
+
+/* Une partie par écran, la carte posée en bas de la photo */
+section{min-height:100vh;min-height:100svh;display:flex;align-items:flex-end;justify-content:center;padding:80px 24px 11vh}
+.p{display:grid;grid-template-columns:1fr 28px 1fr;gap:6px 26px;align-items:start;width:100%;max-width:1040px;font:inherit;color:inherit;text-align:left;background:rgba(6,18,28,.84);border:0;border-radius:0;padding:28px 32px 30px;cursor:pointer;transition:background .25s}
+.p:hover{background:rgba(15,42,60,.93)}
+.p b{grid-column:1/-1;margin-bottom:12px;font-weight:700;letter-spacing:-.025em;font-size:clamp(25px,2.7vw,36px);line-height:1.1;text-wrap:balance}
+.p .d{display:block;font-size:14px;font-weight:600;color:#A9DDF2}
+.p .t{display:block;margin-top:6px;font-size:17px;line-height:1.5;color:#E6EFF4}
+.p .fl{align-self:center;color:#A9DDF2}
+.note{margin:0;padding:0 24px 40px;text-align:center;font-size:14px;color:#C9D8E0}
+.note a{text-decoration:underline;text-underline-offset:3px}
+
+/* Lecture */
+dialog{border:0;border-radius:0;padding:0;margin:auto;color:#E6EFF4;background:#0c1c28;overscroll-behavior:contain}
+dialog::backdrop{background:rgba(2,8,13,.76)}
+#lire{width:min(760px,100%);max-width:100%;max-height:90vh;max-height:90dvh;overflow:auto}
+.lecture{padding:36px 42px 42px;font-size:17px;line-height:1.68}
+.lecture h3{margin:0 56px 24px 0;color:#fff;font-weight:700;letter-spacing:-.025em;font-size:clamp(25px,3.4vw,34px);line-height:1.12;text-wrap:balance}
+.lecture p{margin:0 0 16px}
+.lecture a{color:#A9DDF2;text-decoration:underline;text-underline-offset:3px}
+.lecture sup{line-height:0}.lecture sup a{padding:0 1px;text-decoration:none;font-weight:600}
+.lecture .verset{margin:4px 0 22px;padding:20px 22px;background:rgba(169,221,242,.1);font-size:19px;line-height:1.5;color:#fff}
+.verset b{font-weight:500}.orn{font-family:Amiri,serif;color:#A9DDF2}
+.lecture .puces{padding-left:22px}.puce{font-size:9px;vertical-align:middle;margin-left:-20px;margin-right:8px;color:#A9DDF2}
+.lecture .dit{margin-top:30px}
+figure{margin:6px 0 26px}
+figure div{display:flex;justify-content:center;background:#fff;padding:14px;margin:0 0 10px}
+figure p+div{margin-top:10px}
+figure img,.cote img{display:block;max-width:100%;height:auto}
+.zoom{cursor:zoom-in}
+.lecture .leg{margin:0;font-size:14px;line-height:1.5;color:#BCCDD7}
+.cote{float:right;margin:4px 0 14px 22px;padding:8px;background:#fff}
+.lecture .suite{clear:both;margin:30px 0}.suite b{font-weight:600}
+.lecture .suite a{display:inline-block;padding:14px 20px;background:#A9DDF2;color:#07131c;text-decoration:none;line-height:1.35}
+.lecture .suite a:hover{background:#fff}
+.lecture .pieds{margin:0 0 8px;font-size:15px}
+.lecture .pied{margin:0 0 6px;font-size:14px;line-height:1.5;color:#BCCDD7}
+.lecture .pied>a:last-child{padding:0 8px;text-decoration:none}
+.lecture .origine{margin:26px 0 0;font-size:16px}
+.fermer{position:sticky;z-index:1;float:right;top:14px;margin:14px 14px 0 0;width:44px;height:44px;border-radius:50%;border:0;background:#1b3546;color:#fff;cursor:pointer;display:grid;place-items:center}
+.fermer:hover{background:#A9DDF2;color:#07131c}
+#grand{background:#fff;max-width:96vw;max-height:94vh;cursor:zoom-out}
+#grand img{display:block;width:min(900px,96vw);height:auto;max-height:94vh;object-fit:contain}
+
+@media(max-width:700px){
+  .retour{left:20px;top:10px}
+  #fond #f-terre{top:-26%;height:126%}
+  section{padding:70px 14px 8vh}
+  .p{grid-template-columns:1fr;gap:16px;padding:22px 20px 24px}.p b{margin:0}.p .fl{display:none}
+  .p>span+.fl+span{padding-top:16px;border-top:1px solid rgba(169,221,242,.3)}
+  .p .t{font-size:16px}
+  .lecture{padding:26px 20px 32px}
+  .cote{float:none;display:flex;justify-content:center;margin:14px 0}
+}
+</style>
+</head>
+<body>
+<div id="fond" aria-hidden="true">
+  <img id="f-voielactee" src="images/voielactee.webp" alt="">
+  <img id="f-nebuleuse" data-src="images/nebuleuse.webp" alt="">
+  <img id="f-landes" data-src="images/landes.webp" alt="">
+  <img id="f-sommets" data-src="images/sommets.webp" alt="">
+  <img id="f-plage" data-src="images/plage.webp" alt="">
+  <div id="f-abysse"><i></i></div>
+  <img id="f-embryon" data-src="scientifique/fond/embryon.jpg" alt="">
+  <img id="f-neurones" data-src="scientifique/fond/neurones.jpg" alt="">
+  <img id="f-terre" data-src="images/terre.webp" alt="">
+  <div id="voile"></div>
+</div>
+
+<div class="contenu">
+<a class="retour" href="index.html#choix">← Accueil</a>
+<header class="ouverture">
+  <h1>Scientifique</h1>
+  <p class="hook">Des versets du VIIe siècle, face à ce que la science a observé depuis.</p>
+  <a class="voir" href="#preuves">Voir les preuves</a>
+</header>
+<main id="preuves">
+<section data-fond="nebuleuse"><button class="p" data-id="c" lang="en"><b>The Quran on the Origin of the Universe</b><span><span class="d">Quran, 41:11</span><span class="t">Then He turned to the heaven when it was smoke...</span></span><svg class="fl" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg><span><span class="d">Modern cosmology</span><span class="t">at one point in time, the whole universe was nothing but a cloud of ‘smoke’ (i.e. an opaque highly dense and hot gaseous composition).</span></span></button></section>
+<section data-fond="landes"><button class="p" data-id="g" lang="en"><b>The Quran on Clouds</b><span><span class="d">Quran, 24:43</span><span class="t">Have you not seen how God makes the clouds move gently, then joins them together, then makes them into a stack, and then you see the rain come out of it....</span></span><svg class="fl" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg><span><span class="d">Meteorology</span><span class="t">When the small clouds join together, updrafts within the larger cloud increase.</span></span></button></section>
+<section data-fond="sommets"><button class="p" data-id="b" lang="en"><b>The Quran on Mountains</b><span><span class="d">Quran, 78:6-7</span><span class="t">Have We not made the earth as a bed, and the mountains as pegs?</span></span><svg class="fl" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg><span><span class="d">Earth sciences</span><span class="t">Modern earth sciences have proven that mountains have deep roots under the surface of the ground</span></span></button></section>
+<section data-fond="plage"><button class="p" data-id="e" lang="en"><b>The Quran on Seas and Rivers</b><span><span class="d">Quran, 55:19-20</span><span class="t">He has set free the two seas meeting together. There is a barrier between them. They do not transgress.</span></span><svg class="fl" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg><span><span class="d">Oceanography</span><span class="t">This barrier divides the two seas so that each sea has its own temperature, salinity, and density.</span></span></button></section>
+<section data-fond="abysse"><button class="p" data-id="f" lang="en"><b>The Quran on Deep Seas and Internal Waves</b><span><span class="d">Quran, 24:40</span><span class="t">It is covered by waves, above which are waves, above which are clouds. Darknesses, one above another.</span></span><svg class="fl" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg><span><span class="d">Oceanography</span><span class="t">Below a depth of 1000 meters there is no light at all.</span></span></button></section>
+<section data-fond="embryon"><button class="p" data-id="a" lang="en"><b>The Quran on Human Embryonic Development</b><span><span class="d">Quran, 23:12-14</span><span class="t">We created man from an extract of clay. Then We made him as a drop in a place of settlement, firmly fixed.</span></span><svg class="fl" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg><span><span class="d">Embryology</span><span class="t">Literally, the Arabic word alaqah has three meanings: (1) leech, (2) suspended thing, and (3) blood clot.</span></span></button></section>
+<section data-fond="neurones"><button class="p" data-id="d" lang="en"><b>The Quran on the Cerebrum</b><span><span class="d">Quran, 96:15-16</span><span class="t">No! If he does not stop, We will take him by the naseyah (front of the head), a lying, sinful naseyah (front of the head)!</span></span><svg class="fl" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg><span><span class="d">Physiology</span><span class="t">If we look into the skull at the front of the head, we will find the prefrontal area of the cerebrum</span></span></button></section>
+<section data-fond="terre"><button class="p" data-id="h" lang="en"><b>Scientists’ Comments on the Scientific Miracles in the Holy Quran</b><span><span class="d">This is the Truth</span><span class="t">The following are some comments of scientists on the scientific miracles in the Holy Quran.</span></span><svg class="fl" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg><span><span class="d">The question</span><span class="t">Could it be a coincidence that all this recently discovered scientific information from different fields was mentioned in the Quran, which was revealed fourteen centuries ago?</span></span></button></section>
+</main>
+<p class="note">Version de test. Textes en anglais, repris tels quels de <a href="https://www.islam-guide.com">www.islam-guide.com</a>.</p>
+</div>
+
+<dialog id="lire" aria-labelledby="lire-t"><button class="fermer" aria-label="Fermer"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div class="lecture" id="lecture" lang="en"></div></dialog>
+<dialog id="grand" aria-label="Image agrandie"><img alt=""></dialog>
+
+<!-- Articles complets, textes d'origine : ne rien modifier (condition de reproduction) -->
+<template id="t-c">
+<h3 id="lire-t">C) The Quran on the Origin of the Universe:</h3>
+<p>The science of modern cosmology, observational and theoretical, clearly indicates that, at one point in time, the whole universe was nothing but a cloud of ‘smoke’ (i.e. an opaque highly dense and hot gaseous composition).<sup><a id="c-bf1" href="#c-footnote1">1</a></sup> This is one of the undisputed principles of standard modern cosmology. Scientists now can observe new stars forming out of the remnants of that ‘smoke’ (see figures 10 and 11).</p>
+<figure><div><img src="scientifique/fig/ch1-1-c-img1.jpg" alt="Figure 10" width="316" height="242" loading="lazy"></div><p class="leg"><b>Figure 10:</b> A new star forming out of a cloud of gas and dust (nebula), which is one of the remnants of the ‘smoke’ that was the origin of the whole universe. (<i>The Space Atlas</i>, Heather and Henbest, p. 50.)</p></figure>
+<figure><div><a class="zoom" href="scientifique/fig/ch1-1-c-img2-big.jpg"><img src="scientifique/fig/ch1-1-c-img2.jpg" alt="Figure 11" width="350" height="320" loading="lazy"></a></div><p class="leg"><b>Figure 11:</b> The Lagoon nebula is a cloud of gas and dust, about 60 light years in diameter. It is excited by the ultraviolet radiation of the hot stars that have recently formed within its bulk. (<i>Horizons, Exploring the Universe</i>, Seeds, plate 9, from Association of Universities for Research in Astronomy, Inc.) (Click on the image to enlarge it.)</p></figure>
+<p>The illuminating stars we see at night were, just as was the whole universe, in that ‘smoke’ material. God has said in the Quran:</p>
+<p class="verset"><b><span class="orn">﴾</span>  Then He turned to the heaven when it was smoke...  <span class="orn">﴿</span> </b>(Quran, 41:11)</p>
+<p>Because the earth and the heavens above (the sun, the moon, stars, planets, galaxies, etc.) have been formed from this same ‘smoke,’ we conclude that the earth and the heavens were one connected entity. Then out of this homogeneous ‘smoke,’ they formed and separated from each other. God has said in the Quran:</p>
+<p class="verset"><b><span class="orn">﴾</span>  Have not those who disbelieved known that the heavens and the earth were one connected entity, then We separated them?...  <span class="orn">﴿</span> </b>(Quran, 21:30)</p>
+<p>Dr. Alfred Kroner is one of the world’s renowned geologists. He is Professor of Geology and the Chairman of the Department of Geology at the Institute of Geosciences, Johannes Gutenberg University, Mainz, Germany. He said: “Thinking where Muhammad came from . . . I think it is almost impossible that he could have known about things like the common origin of the universe, because scientists have only found out within the last few years, with very complicated and advanced technological methods, that this is the case.”<a id="c-bf2" href="#c-footnote2"><sup>2</sup></a> (<a href="https://www.islam-guide.com/video/kroner-1.ram">To view the RealPlayer video of this comment click here </a>). Also he said: “Somebody who did not know something about nuclear physics fourteen hundred years ago could not, I think, be in a position to find out from his own mind, for instance, that the earth and the heavens had the same origin.”<a id="c-bf3" href="#c-footnote3"><sup>3</sup></a> (<a href="https://www.islam-guide.com/video/kroner-2.ram">View the RealPlayer video of this comment </a>).</p>
+<p class="suite"><b><a data-suite="d" href="https://www.islam-guide.com/ch1-1-d.htm">Next: The Quran on the Cerebrum</a></b></p>
+<p class="pieds"><b>Footnotes:</b></p>
+<p class="pied"><span id="c-footnote1">(1)</span> <i>The First Three Minutes, a Modern View of the Origin of the Universe</i>, Weinberg, pp. 94-105. <a href="#c-bf1">↑</a></p>
+<p class="pied"><span id="c-footnote2">(2)</span> The reference for this saying is <i>This is the Truth</i> (videotape). For a copy of this videotape, please visit <a href="https://www.islam-guide.com/truth.htm">this page</a>. <a href="#c-bf2">↑</a></p>
+<p class="pied"><span id="c-footnote3">(3)</span> <i>This is the Truth</i> (videotape). <a href="#c-bf3">↑  </a></p>
+<p class="origine">The source of this article is <a href="https://www.islam-guide.com">www.islam-guide.com</a></p>
+</template>
+<template id="t-g">
+<h3 id="lire-t">G) The Quran on Clouds:</h3>
+<p>Scientists have studied cloud types and have realized that rain clouds are formed and shaped according to definite systems and certain steps connected with certain types of wind and clouds.</p>
+<p>One kind of rain cloud is the cumulonimbus cloud. Meteorologists have studied how cumulonimbus clouds are formed and how they produce rain, hail, and lightning.</p>
+<p>They have found that cumulonimbus clouds go through the following steps to produce rain:</p>
+<p class="puces"><b>1) The clouds are pushed by the wind:</b> Cumulonimbus clouds begin to form when wind pushes some small pieces of clouds (cumulus clouds) to an area where these clouds converge (see figures 17 and 18).</p>
+<figure><div><a class="zoom" href="scientifique/fig/ch1-1-g-img1-big.jpg"><img src="scientifique/fig/ch1-1-g-img1.jpg" alt="Figure 17" width="310" height="219" loading="lazy"></a></div><p class="leg"><b>Figure 17:</b> Satellite photo showing the clouds moving towards the convergence areas B, C, and D. The arrows indicate the directions of the wind. (<i>The Use of Satellite Pictures in Weather Analysis and Forecasting</i>, Anderson and others, p. 188.) (Click on the image to enlarge it.)</p></figure>
+<figure><div><a class="zoom" href="scientifique/fig/ch1-1-g-img2-big.jpg"><img src="scientifique/fig/ch1-1-g-img2.jpg" alt="Figure 18" width="298" height="253" loading="lazy"></a></div><p class="leg"><b>Figure 18:</b> Small pieces of clouds (cumulus clouds) moving towards a convergence zone near the horizon, where we can see a large cumulonimbus cloud. (<i>Clouds and Storms</i>, Ludlam, plate 7.4.) (Click on the image to enlarge it.)</p></figure>
+<p class="puces"><b>2) Joining:</b> Then the small clouds join together forming a larger cloud<sup><a id="g-bf1" href="#g-footnote1">1</a></sup> (see figures 18 and 19).</p>
+<figure><div><a class="zoom" href="scientifique/fig/ch1-1-g-img3-big.jpg"><img src="scientifique/fig/ch1-1-g-img3.jpg" alt="Figure 19" width="429" height="178" loading="lazy"></a></div><p class="leg"><b>Figure 19:</b> (A) Isolated small pieces of clouds (cumulus clouds). (B) When the small clouds join together, updrafts within the larger cloud increase, so the cloud is stacked up. Water drops are indicated by <b>·</b>. (<i>The Atmosphere</i>, Anthes and others, p. 269.) (Click on the image to enlarge it.)</p></figure>
+<p class="puces"><b>3) Stacking:</b> When the small clouds join together, updrafts within the larger cloud increase. The updrafts near the center of the cloud are stronger than those near the edges.<sup><a id="g-bf2" href="#g-footnote2">2</a></sup> These updrafts cause the cloud body to grow vertically, so the cloud is stacked up (see figures 19 (B), 20, and 21). This vertical growth causes the cloud body to stretch into cooler regions of the atmosphere, where drops of water and hail formulate and begin to grow larger and larger. When these drops of water and hail become too heavy for the updrafts to support them, they begin to fall from the cloud as rain, hail, etc.<sup><a id="g-bf3" href="#g-footnote3">3</a></sup></p>
+<figure><p class="leg"><b>Figure 20:</b> A cumulonimbus cloud. After the cloud is stacked up, rain comes out of it. (<i>Weather and Climate</i>, Bodin, p.123.)</p><div><img src="scientifique/fig/ch1-1-g-img4.jpg" alt="Figure 20" width="226" height="260" loading="lazy"></div></figure>
+<figure><div><img src="scientifique/fig/ch1-1-g-img5.jpg" alt="Figure 21" width="310" height="203" loading="lazy"></div><p class="leg"><b>Figure 21:</b> A cumulonimbus cloud. (<i>A Colour Guide to Clouds</i>, Scorer and Wexler, p. 23.)</p></figure>
+<p>God has said in the Quran:</p>
+<p class="verset"><b><span class="orn">﴾</span>  Have you not seen how God makes the clouds move gently, then joins them together, then makes them into a stack, and then you see the rain come out of it....  <span class="orn">﴿</span></b> (Quran, 24:43)</p>
+<p>Meteorologists have only recently come to know these details of cloud formation, structure, and function by using advanced equipment like planes, satellites, computers, balloons, and other equipment, to study wind and its direction, to measure humidity and its variations, and to determine the levels and variations of atmospheric pressure.<sup><a id="g-bf4" href="#g-footnote4">4</a></sup></p>
+<p>The preceding verse, after mentioning clouds and rain, speaks about hail and lightning:</p>
+<p class="verset"><b><span class="orn">﴾</span>  ....And He sends down hail from mountains (clouds) in the sky, and He strikes with it whomever He wills, and turns it from whomever He wills. The vivid flash of its lightning nearly blinds the sight.  <span class="orn">﴿</span></b> (Quran, 24:43)</p>
+<p>Meteorologists have found that these cumulonimbus clouds, that shower hail, reach a height of 25,000 to 30,000 ft (4.7 to 5.7 miles),<sup><a id="g-bf5" href="#g-footnote5">5</a></sup> like mountains, as the Quran said, <b>“...And He sends down hail from mountains (clouds) in the sky...”</b> (see figure 21 above).</p>
+<p>This verse may raise a question. Why does the verse say <b> “its lightning”</b> in a reference to the hail? Does this mean that hail is the major factor in producing lightning? Let us see what the book entitled <i>Meteorology Today</i> says about this. It says that a cloud becomes electrified as hail falls through a region in the cloud of supercooled droplets and ice crystals. <span class="cote"><img src="scientifique/fig/ch1-1-g-img6.jpg" alt="" width="200" height="273" loading="lazy"></span>As liquid droplets collide with a hailstone, they freeze on contact and release latent heat. This keeps the surface of the hailstone warmer than that of the surrounding ice crystals. When the hailstone comes in contact with an ice crystal, an important phenomenon occurs: electrons flow from the colder object toward the warmer object. Hence, the hailstone becomes negatively charged. The same effect occurs when supercooled droplets come in contact with a hailstone and tiny splinters of positively charged ice break off. These lighter positively charged particles are then carried to the upper part of the cloud by updrafts. The hail, left with a negative charge, falls towards the bottom of the cloud, thus the lower part of the cloud becomes negatively charged. These negative charges are then discharged as lightning.<sup><a id="g-bf6" href="#g-footnote6">6</a></sup> We conclude from this that hail is the major factor in producing lightning.</p>
+<p>This information on lightning was discovered recently. Until 1600 AD, Aristotle’s ideas on meteorology were dominant. For example, he said that the atmosphere contains two kinds of exhalation, moist and dry. He also said that thunder is the sound of the collision of the dry exhalation with the neighboring clouds, and lightning is the inflaming and burning of the dry exhalation with a thin and faint fire.<sup><a id="g-bf7" href="#g-footnote7">7</a></sup> These are some of the ideas on meteorology that were dominant at the time of the Quran’s revelation, fourteen centuries ago.</p>
+<p class="suite"><b><a data-suite="h" href="https://www.islam-guide.com/ch1-1-h.htm">Next: Scientists’ Comments on the Scientific Miracles in the Holy Quran</a></b></p>
+<p class="pieds"><b>Footnotes:</b></p>
+<p class="pied"><span id="g-footnote1">(1)</span> See <i>The Atmosphere</i>, Anthes and others, pp. 268-269, and <i>Elements of Meteorology</i>, Miller and Thompson, p. 141. <a href="#g-bf1">↑</a></p>
+<p class="pied"><span id="g-footnote2">(2)</span> The updrafts near the center are stronger, because they are protected from the cooling effects by the outer portion of the cloud. <a href="#g-bf2">↑</a></p>
+<p class="pied"><span id="g-footnote3">(3)</span> See <i>The Atmosphere</i>, Anthes and others, p. 269, and <i>Elements of Meteorology</i>, Miller and Thompson, pp. 141-142. <a href="#g-bf3">↑</a></p>
+<p class="pied"><span id="g-footnote4">(4)</span> See <i>Ee</i>’<i>jaz al-Quran al-Kareem fee Wasf Anwa</i>’<i> al-Riyah, al-Sohob, al-Matar</i>, Makky and others, p. 55. <a href="#g-bf4">↑</a></p>
+<p class="pied"><span id="g-footnote5">(5)</span> <i>Elements of Meteorology</i>, Miller and Thompson, p. 141. <a href="#g-bf5">↑</a></p>
+<p class="pied"><span id="g-footnote6">(6)</span> <i>Meteorology Today</i>, Ahrens, p. 437. <a href="#g-bf6">↑</a></p>
+<p class="pied"><span id="g-footnote7">(7)</span> <i>The Works of Aristotle Translated into English: Meteorologica</i>, vol. 3, Ross and others, pp. 369a-369b. <a href="#g-bf7">↑  </a></p>
+<p class="origine">The source of this article is <a href="https://www.islam-guide.com">www.islam-guide.com</a></p>
+</template>
+<template id="t-b">
+<h3 id="lire-t">B) The Quran on Mountains:</h3>
+<p>A book entitled <i>Earth</i> is a basic reference textbook in many universities around the world. One of its two authors is Professor Emeritus Frank Press. He was the Science Advisor to former US President Jimmy Carter, and for 12 years was the President of the National Academy of Sciences, Washington, DC. His book says that mountains have underlying roots.<sup><a id="b-bf1" href="#b-footnote1">1</a></sup> These roots are deeply embedded in the ground, thus, mountains have a shape like a peg (see figures 7, 8, and 9).</p>
+<figure><div><img src="scientifique/fig/ch1-1-b-img1.jpg" alt="Figure 7" width="431" height="156" loading="lazy"></div><p class="leg"><b>Figure 7:</b> Mountains have deep roots under the surface of the ground. (<i>Earth</i>, Press and Siever, p. 413.)</p></figure>
+<figure><div><a class="zoom" href="scientifique/fig/ch1-1-b-img2-big.jpg"><img src="scientifique/fig/ch1-1-b-img2.jpg" alt="Figure 8" width="429" height="203" loading="lazy"></a></div><p class="leg"><b>Figure 8:</b> Schematic section. The mountains, like pegs, have deep roots embedded in the ground. (<i>Anatomy of the Earth</i>, Cailleux, p. 220.) (Click on the image to enlarge it.)</p></figure>
+<figure><div><a class="zoom" href="scientifique/fig/ch1-1-b-img3-big.jpg"><img src="scientifique/fig/ch1-1-b-img3.jpg" alt="Figure 9" width="429" height="129" loading="lazy"></a></div><p class="leg"><b>Figure 9:</b> Another illustration shows how the mountains are peg-like in shape, due to their deep roots. (<i>Earth Science</i>, Tarbuck and Lutgens, p. 158.) (Click on the image to enlarge it.)</p></figure>
+<p>This is how the Quran has described mountains. God has said in the Quran:</p>
+<p class="verset"><b><span class="orn">﴾</span>  Have We not made the earth as a bed, and the mountains as pegs?  <span class="orn">﴿</span> </b> (Quran, 78:6-7)</p>
+<p>Modern earth sciences have proven that mountains have deep roots under the surface of the ground (see figure 9) and that these roots can reach several times their elevations above the surface of the ground.<sup><a id="b-bf2" href="#b-footnote2">2</a></sup> So the most suitable word to describe mountains on the basis of this information is the word ‘peg,’ since most of a properly set peg is hidden under the surface of the ground. The history of science tells us that the theory of mountains having deep roots was introduced only in the latter half of the nineteenth century.<sup><a id="b-bf3" href="#b-footnote3">3</a></sup></p>
+<p>Mountains also play an important role in stabilizing the crust of the earth.<sup><a id="b-bf4" href="#b-footnote4">4</a></sup> They hinder the shaking of the earth. God has said in the Quran:</p>
+<p class="verset"><b><span class="orn">﴾</span>  And He has set firm mountains in the earth so that it would not shake with you...  <span class="orn">﴿</span> </b> (Quran, 16:15)</p>
+<p>Likewise, the modern theory of plate tectonics holds that mountains work as stabilizers for the earth. This knowledge about the role of mountains as stabilizers for the earth has just begun to be understood in the framework of plate tectonics since the late 1960’s.<sup><a id="b-bf5" href="#b-footnote5">5</a></sup></p>
+<p>Could anyone during the time of the Prophet Muhammad ﷺ have known of the true shape of mountains? <span class="cote"><img src="scientifique/fig/ch1-1-b-img4.jpg" alt="" width="228" height="171" loading="lazy"></span>Could anyone imagine that the solid massive mountain which he sees before him actually extends deep into the earth and has a root, as scientists assert? A large number of books of geology, when discussing mountains, only describe that part which is above the surface of the earth. This is because these books were not written by specialists in geology. However, modern geology has confirmed the truth of the Quranic verses.</p>
+<p class="suite"><b><a data-suite="c" href="https://www.islam-guide.com/ch1-1-c.htm">Next: The Quran on the Origin of the Universe</a></b></p>
+<p class="pieds"><b>Footnotes:</b></p>
+<p class="pied"><span id="b-footnote1">(1)</span> <i>Earth</i>, Press and Siever, p. 435. Also see <i>Earth Science</i>, Tarbuck and Lutgens, p. 157. <a href="#b-bf1">↑</a></p>
+<p class="pied"><span id="b-footnote2">(2)</span> <i>The Geological Concept of Mountains in the Quran</i>, El-Naggar, p. 5. <a href="#b-bf2">↑</a></p>
+<p class="pied"><span id="b-footnote3">(3)</span> <i>The Geological Concept of Mountains in the Quran</i>, p. 5. <a href="#b-bf3">↑</a></p>
+<p class="pied"><span id="b-footnote4">(4)</span> <i>The Geological Concept of Mountains in the Quran</i>, pp. 44-45. <a href="#b-bf4">↑</a></p>
+<p class="pied"><span id="b-footnote5">(5)</span> <i>The Geological Concept of Mountains in the Quran</i>, p. 5. <a href="#b-bf5">↑  </a></p>
+<p class="origine">The source of this article is <a href="https://www.islam-guide.com">www.islam-guide.com</a></p>
+</template>
+<template id="t-e">
+<h3 id="lire-t">E) The Quran on Seas and Rivers:</h3>
+<p>Modern Science has discovered that in the places where two different seas meet, there is a barrier between them. This barrier divides the two seas so that each sea has its own temperature, salinity, and density.<sup><a id="e-bf1" href="#e-footnote1">1</a></sup> For example, Mediterranean sea water is warm, saline, and less dense, compared to Atlantic ocean water. When Mediterranean sea water enters the Atlantic over the Gibraltar sill, it moves several hundred kilometers into the Atlantic at a depth of about 1000 meters with its own warm, saline, and less dense characteristics. The Mediterranean water stabilizes at this depth<sup><a id="e-bf2" href="#e-footnote2">2</a></sup> (see figure 13).</p>
+<figure><div><a class="zoom" href="scientifique/fig/ch1-1-e-img1-big.jpg"><img src="scientifique/fig/ch1-1-e-img1.jpg" alt="Figure 13" width="429" height="192" loading="lazy"></a></div><p class="leg"><b>Figure 13:</b> The Mediterranean sea water as it enters the Atlantic over the Gibraltar sill with its own warm, saline, and less dense characteristics, because of the barrier that distinguishes between them. Temperatures are in degrees Celsius (C°). (<i>Marine Geology</i>, Kuenen, p. 43, with a slight enhancement.) (Click on the image to enlarge it.)</p></figure>
+<p>Although there are large waves, strong currents, and tides in these seas, they do not mix or transgress this barrier.</p>
+<p>The Holy Quran mentioned that there is a barrier between two seas that meet and that they do not transgress. God has said:</p>
+<p class="verset"><b><span class="orn">﴾</span>  He has set free the two seas meeting together. There is a barrier between them. They do not transgress.  <span class="orn">﴿</span></b> (Quran, 55:19-20)</p>
+<p>But when the Quran speaks about the divider between fresh and salt water, it mentions the existence of “a forbidding partition” with the barrier. God has said in the Quran:</p>
+<p class="verset"><b><span class="orn">﴾</span>  He is the one who has set free the two kinds of water, one sweet and palatable, and the other salty and bitter. And He has made between them a barrier and a forbidding partition.  <span class="orn">﴿</span></b> (Quran, 25:53)</p>
+<p>One may ask, why did the Quran mention the partition when speaking about the divider between fresh and salt water, but did not mention it when speaking about the divider between the two seas?</p>
+<p>Modern science has discovered that in estuaries, where fresh (sweet) and salt water meet, the situation is somewhat different from what is found in places where two seas meet. It has been discovered that what distinguishes fresh water from salt water in estuaries is a “pycnocline zone with a marked density discontinuity separating the two layers.”<sup><a id="e-bf3" href="#e-footnote3">3</a></sup> This partition (zone of separation) has a different salinity from the fresh water and from the salt water<sup><a id="e-bf4" href="#e-footnote4">4</a></sup> (see figure 14).</p>
+<figure><div><a class="zoom" href="scientifique/fig/ch1-1-e-img2-big.jpg"><img src="scientifique/fig/ch1-1-e-img2.jpg" alt="Figure 14" width="429" height="144" loading="lazy"></a></div><p class="leg"><b>Figure 14:</b> Longitudinal section showing salinity (parts per thousand ‰) in an estuary. We can see here the partition (zone of separation) between the fresh and the salt water. (<i>Introductory Oceanography</i>, Thurman, p. 301, with a slight enhancement.) (Click on the image to enlarge it.)</p></figure>
+<p>This information has been discovered only recently, using advanced equipment to measure temperature, salinity, density, oxygen dissolubility, etc. The human eye cannot see the difference between the two seas that meet, rather the two seas appear to us as one homogeneous sea. Likewise, the human eye cannot see the division of water in estuaries into the three kinds: fresh water, salt water, and the partition (zone of separation).</p>
+<p class="suite"><b><a data-suite="f" href="https://www.islam-guide.com/ch1-1-f.htm">Next: The Quran on Deep Seas and Internal Waves</a></b></p>
+<p class="pieds"><b>Footnotes:</b></p>
+<p class="pied"><span id="e-footnote1">(1)</span> <i>Principles of Oceanography</i>, Davis, pp. 92-93. <a href="#e-bf1">↑</a></p>
+<p class="pied"><span id="e-footnote2">(2)</span> <i>Principles of Oceanography</i>, Davis, p. 93. <a href="#e-bf2">↑</a></p>
+<p class="pied"><span id="e-footnote3">(3)</span> <i>Oceanography</i>, Gross, p. 242. Also see <i> Introductory Oceanography</i>, Thurman, pp. 300-301. <a href="#e-bf3">↑</a></p>
+<p class="pied"><span id="e-footnote4">(4)</span> <i>Oceanography</i>, Gross, p. 244, and <i>Introductory Oceanography</i>, Thurman, pp. 300-301. <a href="#e-bf4">↑  </a></p>
+<p class="origine">The source of this article is <a href="https://www.islam-guide.com">www.islam-guide.com</a></p>
+</template>
+<template id="t-f">
+<h3 id="lire-t">F) The Quran on Deep Seas and Internal Waves:</h3>
+<p>God has said in the Quran:</p>
+<p class="verset"><b><span class="orn">﴾</span>  Or (the unbelievers’ state) is like the darkness in a deep sea. It is covered by waves, above which are waves, above which are clouds. Darknesses, one above another. If a man stretches out his hand, he cannot see it....  <span class="orn">﴿</span></b> (Quran, 24:40)</p>
+<p>This verse mentions the darkness found in deep seas and oceans, where if a man stretches out his hand, he cannot see it. The darkness in deep seas and oceans is found around a depth of 200 meters and below. At this depth, there is almost no light (see figure 15). Below a depth of 1000 meters there is no light at all.<sup><a id="f-bf1" href="#f-footnote1">1</a></sup> Human beings are not able to dive more than forty meters without the aid of submarines or special equipment. Human beings cannot survive unaided in the deep dark part of the oceans, such as at a depth of 200 meters.</p>
+<figure><div><img src="scientifique/fig/ch1-1-f-img1.jpg" alt="Figure 15" width="431" height="344" loading="lazy"></div><p class="leg"><b>Figure 15:</b> Between 3 and 30 percent of the sunlight is reflected at the sea surface. Then almost all of the seven colors of the light spectrum are absorbed one after another in the first 200 meters, except the blue light. (<i>Oceans</i>, Elder and Pernetta, p. 27.)</p></figure>
+<p>Scientists have recently discovered this darkness by means of special equipment and submarines that have enabled them to dive into the depths of the oceans.</p>
+<p>We can also understand from the following sentences in the previous verse, <b> “...in a deep sea. It is covered by waves, above which are waves, above which are clouds....”</b>, that the deep waters of seas and oceans are covered by waves, and above these waves are other waves. It is clear that the second set of waves are the surface waves that we see, because the verse mentions that above the second waves there are clouds. But what about the first waves? Scientists have recently discovered that there are internal waves which “occur on density interfaces between layers of different densities.”<sup><a id="f-bf2" href="#f-footnote2">2</a></sup> (see figure 16).</p>
+<figure><div><img src="scientifique/fig/ch1-1-f-img2.jpg" alt="Figure 16" width="431" height="306" loading="lazy"></div><p class="leg"><b>Figure 16:</b> Internal waves at interface between two layers of water of different densities. One is dense (the lower one), the other one is less dense (the upper one). (<i>Oceanography</i>, Gross, p. 204.)</p></figure>
+<p>The internal waves cover the deep waters of seas and oceans because the deep waters have a higher density than the waters above them. Internal waves act like surface waves. They can also break, just like surface waves. Internal waves cannot be seen by the human eye, but they can be detected by studying temperature or salinity changes at a given location.<sup><a id="f-bf3" href="#f-footnote3">3</a></sup></p>
+<p class="suite"><b><a data-suite="g" href="https://www.islam-guide.com/ch1-1-g.htm">Next: The Quran on Clouds</a></b></p>
+<p class="pieds"><b>Footnotes:</b></p>
+<p class="pied"><span id="f-footnote1">(1)</span> <i>Oceans</i>, Elder and Pernetta, p. 27. <a href="#f-bf1">↑</a></p>
+<p class="pied"><span id="f-footnote2">(2)</span> <i>Oceanography</i>, Gross, p. 205. <a href="#f-bf2">↑</a></p>
+<p class="pied"><span id="f-footnote3">(3)</span> <i>Oceanography</i>, Gross, p. 205. <a href="#f-bf3">↑  </a></p>
+<p class="origine">The source of this article is <a href="https://www.islam-guide.com">www.islam-guide.com</a></p>
+</template>
+<template id="t-a">
+<h3 id="lire-t">A) The Quran on Human Embryonic Development:</h3>
+<p>In the Holy Quran, God speaks about the stages of man’s embryonic development:</p>
+<p class="verset"><b><span class="orn">﴾</span>  We created man from an extract of clay. Then We made him as a drop in a place of settlement, firmly fixed. Then We made the drop into an <i>alaqah</i> (leech, suspended thing, and blood clot), then We made the <i>alaqah</i> into a <i>mudghah</i> (chewed substance)...  <span class="orn">﴿</span></b><sup><a id="a-bf1" href="#a-footnote1">1</a></sup> (Quran, 23:12-14)</p>
+<p>Literally, the Arabic word <i> alaqah </i> has three meanings: (1) leech, (2) suspended thing, and (3) blood clot.</p>
+<p>In comparing a leech to an embryo in the <i> alaqah </i> stage, we find similarity between the two<sup><a id="a-bf2" href="#a-footnote2">2</a></sup> as we can see in figure 1. Also, the embryo at this stage obtains nourishment from the blood of the mother, similar to the leech, which feeds on the blood of others.<sup><a id="a-bf3" href="#a-footnote3">3</a></sup></p>
+<figure><div><img src="scientifique/fig/ch1-1-a-img1.jpg" alt="Figure 1" width="350" height="181" loading="lazy"></div><p class="leg"><b>Figure 1:</b> Drawings illustrating the similarities in appearance between a leech and a human embryo at the <i>alaqah</i> stage. (Leech drawing from <i>Human Development as Described in the Quran and Sunnah</i>, Moore and others, p. 37, modified from <i>Integrated Principles of Zoology</i>, Hickman and others. Embryo drawing from <i>The Developing Human</i>, Moore and Persaud, 5th ed., p. 73.)</p></figure>
+<p>The second meaning of the word <i> alaqah </i> is “suspended thing.” This is what we can see in figures 2 and 3, the suspension of the embryo, during the <i> alaqah </i> stage, in the womb of the mother.</p>
+<figure><p class="leg"><b>Figure 2:</b> We can see in this diagram the suspension of an embryo during the <i>alaqah</i> stage in the womb (uterus) of the mother. (<i>The Developing Human</i>, Moore and Persaud, 5th ed., p. 66.) (Click on the image to enlarge it.)</p><div><a class="zoom" href="scientifique/fig/ch1-1-a-img2-big.jpg"><img src="scientifique/fig/ch1-1-a-img2.jpg" alt="Figure 2" width="250" height="170" loading="lazy"></a></div></figure>
+<figure><p class="leg"><b>Figure 3:</b> In this photomicrograph, we can see the suspension of an embryo (marked B) during the <i>alaqah</i> stage (about 15 days old) in the womb of the mother. The actual size of the embryo is about 0.6 mm. (<i>The Developing Human</i>, Moore, 3rd ed., p. 66, from <i>Histology</i>, Leeson and Leeson.)</p><div><img src="scientifique/fig/ch1-1-a-img3.jpg" alt="Figure 3" width="225" height="217" loading="lazy"></div></figure>
+<p>The third meaning of the word <i> alaqah </i> is “blood clot.” We find that the external appearance of the embryo and its sacs during the <i> alaqah </i> stage is similar to that of a blood clot. This is due to the presence of relatively large amounts of blood present in the embryo during this stage<sup><a id="a-bf4" href="#a-footnote4">4</a></sup> (see figure 4). Also during this stage, the blood in the embryo does not circulate until the end of the third week.<sup><a id="a-bf5" href="#a-footnote5">5</a></sup> Thus, the embryo at this stage is like a clot of blood.</p>
+<figure><p class="leg"><b>Figure 4:</b> Diagram of the primitive cardiovascular system in an embryo during the <i>alaqah</i> stage. The external appearance of the embryo and its sacs is similar to that of a blood clot, due to the presence of relatively large amounts of blood present in the embryo. (<i>The Developing Human</i>, Moore, 5th ed., p. 65.) (Click on the image to enlarge it.)</p><p><a href="https://www.islam-guide.com/ch1-1-a-img4-big.htm"><span class="cote"><a class="zoom" href="scientifique/fig/ch1-1-a-img4-big.jpg"><img src="scientifique/fig/ch1-1-a-img4.jpg" alt="Figure 4" width="250" height="162" loading="lazy"></a></span></a></p></figure>
+<p>So the three meanings of the word <i> alaqah </i> correspond accurately to the descriptions of the embryo at the <i> alaqah </i> stage.</p>
+<p>The next stage mentioned in the verse is the <i> mudghah </i> stage. The Arabic word <i> mudghah </i> means “chewed substance.” If one were to take a piece of gum and chew it in his or her mouth and then compare it with an embryo at the <i> mudghah </i> stage, we would conclude that the embryo at the <i> mudghah </i> stage acquires the appearance of a chewed substance. This is because of the somites at the back of the embryo that “somewhat resemble teethmarks in a chewed substance.”<sup><a id="a-bf6" href="#a-footnote6">6</a></sup> (see figures 5 and 6).</p>
+<figure><p class="leg"><b>Figure 5:</b> Photograph of an embryo at the <i>mudghah</i> stage (28 days old). The embryo at this stage acquires the appearance of a chewed substance, because the somites at the back of the embryo somewhat resemble teeth marks in a chewed substance. The actual size of the embryo is 4 mm. (<i>The Developing Human</i>, Moore and Persaud, 5th ed., p. 82, from Professor Hideo Nishimura, Kyoto University, Kyoto, Japan.)</p><div><img src="scientifique/fig/ch1-1-a-img5.jpg" alt="Figure 5" width="250" height="283" loading="lazy"></div></figure>
+<figure><p class="leg"><b>Figure 6:</b> When comparing the appearance of an embryo at the <i>mudghah</i> stage with a piece of gum that has been chewed, we find similarity between the two.  <b>A)</b> Drawing of an embryo at the <i>mudghah</i> stage. We can see here the somites at the back of the embryo that look like teeth marks. (<i>The Developing Human</i>, Moore and Persaud, 5th ed., p. 79.)  <b>B)</b> Photograph of a piece of gum that has been chewed.  (Click on the image to enlarge it.)</p><div><a class="zoom" href="scientifique/fig/ch1-1-a-img6-big.jpg"><img src="scientifique/fig/ch1-1-a-img6.jpg" alt="Figure 6" width="226" height="315" loading="lazy"></a></div></figure>
+<p>How could Muhammad ﷺ have possibly known all this 1400 years ago, when scientists have only recently discovered this using advanced equipment and powerful microscopes which did not exist at that time? Hamm and Leeuwenhoek were the first scientists to observe human sperm cells (spermatozoa) using an improved microscope in 1677 (more than 1000 years after Muhammad ﷺ). They mistakenly thought that the sperm cell contained a miniature preformed human being that grew when it was deposited in the female genital tract.<sup><a id="a-bf7" href="#a-footnote7">7</a></sup></p>
+<p>Professor Emeritus Keith L. Moore<sup><a id="a-bf8" href="#a-footnote8">8</a></sup> is one of the world’s most prominent scientists in the fields of anatomy and embryology and is the author of the book entitled <i> The Developing Human</i>, which has been translated into eight languages. This book is a scientific reference work and was chosen by a special committee in the United States as the best book authored by one person. Dr. Keith Moore is Professor Emeritus of Anatomy and Cell Biology at the University of Toronto, Toronto, Canada. There, he was Associate Dean of Basic Sciences at the Faculty of Medicine and for 8 years was the Chairman of the Department of Anatomy. In 1984, he received the most distinguished award presented in the field of anatomy in Canada, the J.C.B. Grant Award from the Canadian Association of Anatomists. He has directed many international associations, such as the Canadian and American Association of Anatomists and the Council of the Union of Biological Sciences.</p>
+<p>In 1981, during the Seventh Medical Conference in Dammam, Saudi Arabia, Professor Moore said: “It has been a great pleasure for me to help clarify statements in the Quran about human development. It is clear to me that these statements must have come to Muhammad from God, because almost all of this knowledge was not discovered until many centuries later. This proves to me that Muhammad must have been a messenger of God.”<sup><a id="a-bf9" href="#a-footnote9">9</a></sup> (<a href="https://www.islam-guide.com/video/moore-1.ram">To view the RealPlayer video of this comment click here </a>).</p>
+<p>Consequently, Professor Moore was asked the following question: “Does this mean that you believe that the Quran is the word of God?” He replied: “I find no difficulty in accepting this.”<sup><a id="a-bf10" href="#a-footnote10">10</a></sup></p>
+<p>During one conference, Professor Moore stated: “....Because the staging of human embryos is complex, owing to the continuous process of change during development, it is proposed that a new system of classification could be developed using the terms mentioned in the Quran and <i> Sunnah </i> (what Muhammad ﷺ said, did, or approved of). The proposed system is simple, comprehensive, and conforms with present embryological knowledge. The intensive studies of the Quran and <i> hadeeth </i> (reliably transmitted reports by the Prophet Muhammad’s ﷺ companions of what he said, did, or approved of) in the last four years have revealed a system for classifying human embryos that is amazing since it was recorded in the seventh century A.D. Although Aristotle, the founder of the science of embryology, realized that chick embryos developed in stages from his studies of hen’s eggs in the fourth century B.C., he did not give any details about these stages. As far as it is known from the history of embryology, little was known about the staging and classification of human embryos until the twentieth century. For this reason, the descriptions of the human embryo in the Quran cannot be based on scientific knowledge in the seventh century. The only reasonable conclusion is: these descriptions were revealed to Muhammad from God. He could not have known such details because he was an illiterate man with absolutely no scientific training.”<sup><a id="a-bf11" href="#a-footnote11">11</a></sup> (<a href="https://www.islam-guide.com/video/moore-2.ram">View the RealPlayer video of this comment </a>).</p>
+<p class="suite"><b><a data-suite="b" href="https://www.islam-guide.com/ch1-1-b.htm">Next: The Quran on Mountains</a></b></p>
+<p class="pieds"><b>Footnotes:</b></p>
+<p class="pied"><span id="a-footnote1">(1)</span> Please note that what is between these special brackets <span class="orn">﴾</span>  ...  <span class="orn">﴿</span> in this web site is only a translation of the meaning of the Quran. It is not the Quran itself, which is in Arabic. <a href="#a-bf1">↑</a></p>
+<p class="pied"><span id="a-footnote2">(2)</span> <i>The Developing Human</i>, Moore and Persaud, 5th ed., p. 8. <a href="#a-bf2">↑</a></p>
+<p class="pied"><span id="a-footnote3">(3)</span> <i>Human Development as Described in the Quran and Sunnah</i>, Moore and others, p. 36. <a href="#a-bf3">↑</a></p>
+<p class="pied"><span id="a-footnote4">(4)</span> <i>Human Development as Described in the Quran and Sunnah</i>, Moore and others, pp. 37-38. <a href="#a-bf4">↑</a></p>
+<p class="pied"><span id="a-footnote5">(5)</span> <i>The Developing Human</i>, Moore and Persaud, 5th ed., p. 65. <a href="#a-bf5">↑</a></p>
+<p class="pied"><span id="a-footnote6">(6)</span> <i>The Developing Human</i>, Moore and Persaud, 5th ed., p. 8. <a href="#a-bf6">↑</a></p>
+<p class="pied"><span id="a-footnote7">(7)</span> <i>The Developing Human</i>, Moore and Persaud, 5th ed., p. 9. <a href="#a-bf7">↑</a></p>
+<p class="pied"><span id="a-footnote8">(8)</span> Note: The occupations of all the scientists mentioned in this web site were last updated in 1997. <a href="#a-bf8">↑</a></p>
+<p class="pied"><span id="a-footnote9">(9)</span> The reference for this saying is <i> This is the Truth </i> (videotape). For a copy of this videotape, please visit <a href="https://www.islam-guide.com/truth.htm">this page</a>. <a href="#a-bf9">↑</a></p>
+<p class="pied"><span id="a-footnote10">(10)</span> <i>This is the Truth </i> (videotape). <a href="#a-bf10">↑</a></p>
+<p class="pied"><span id="a-footnote11">(11)</span> <i>This is the Truth </i> (videotape). For a copy, see footnote no. 9. <a href="#a-bf11">↑</a></p>
+<p class="origine">The source of this article is <a href="https://www.islam-guide.com">www.islam-guide.com</a></p>
+</template>
+<template id="t-d">
+<h3 id="lire-t">D) The Quran on the Cerebrum:</h3>
+<p>God has said in the Quran about one of the evil unbelievers who forbade the Prophet Muhammad ﷺ from praying at the Kaaba:</p>
+<p class="verset"><b><span class="orn">﴾</span>  No! If he does not stop, We will take him by the <i> naseyah</i> (front of the head), a lying, sinful <i>naseyah</i> (front of the head)!  <span class="orn">﴿</span> </b>(Quran, 96:15-16)</p>
+<p>Why did the Quran describe the front of the head as being lying and sinful? Why didn’t the Quran say that the person was lying and sinful? What is the relationship between the front of the head and lying and sinfulness?</p>
+<p>If we look into the skull at the front of the head, we will find the prefrontal area of the cerebrum (see figure 12). What does physiology tell us about the function of this area? A book entitled <i> Essentials of Anatomy &amp; Physiology</i> says about this area, “The motivation and the foresight to plan and initiate movements occur in the anterior portion of the frontal lobes, the prefrontal area. This is a region of association cortex...”<sup><a id="d-bf1" href="#d-footnote1">1</a></sup> Also the book says, “In relation to its involvement in motivation, the prefrontal area is also thought to be the functional center for aggression....”<a id="d-bf2" href="#d-footnote2"><sup>2</sup></a></p>
+<figure><div><a class="zoom" href="scientifique/fig/ch1-1-d-img1-big.jpg"><img src="scientifique/fig/ch1-1-d-img1.jpg" alt="Figure 12" width="429" height="306" loading="lazy"></a></div><p class="leg"><b>Figure 12:</b> Functional regions of the left hemisphere of the cerebral cortex. The prefrontal area is located at the front of the cerebral cortex. (<i>Essentials of Anatomy &amp; Physiology</i>, Seeley and others, p. 210.) (Click on the image to enlarge it.)</p></figure>
+<p>So, this area of the cerebrum is responsible for planning, motivating, and initiating good and sinful behavior and is responsible for the telling of lies and the speaking of truth. Thus, it is proper to describe the front of the head as lying and sinful when someone lies or commits a sin, as the Quran has said, <b>“...A lying, sinful <i> naseyah</i> (front of the head)!”</b></p>
+<p>Scientists have only discovered these functions of the prefrontal area in the last sixty years, according to Professor Keith L. Moore.<a id="d-bf3" href="#d-footnote3"><sup>3</sup></a></p>
+<p class="suite"><b><a data-suite="e" href="https://www.islam-guide.com/ch1-1-e.htm">Next: The Quran on Seas and Rivers</a></b></p>
+<p class="pieds"><b>Footnotes:</b></p>
+<p class="pied"><span id="d-footnote1">(1)</span> <i>Essentials of Anatomy &amp; Physiology</i>, Seeley and others, p. 211. Also see <i> The Human Nervous System</i>, Noback and others, pp. 410-411. <a href="#d-bf1">↑</a></p>
+<p class="pied"><span id="d-footnote2">(2)</span> <i>Essentials of Anatomy &amp; Physiology</i>, Seeley and others, p. 211. <a href="#d-bf2">↑</a></p>
+<p class="pied"><span id="d-footnote3">(3)</span> <i>Al-E</i>’<i>jaz al-Elmy fee al-Naseyah</i> (The Scientific Miracles in the Front of the Head), Moore and others, p. 41. <a href="#d-bf3">↑  </a></p>
+<p class="origine">The source of this article is <a href="https://www.islam-guide.com">www.islam-guide.com</a></p>
+</template>
+<template id="t-h">
+<h3 id="lire-t">H) Scientists’ Comments on the Scientific Miracles in the Holy Quran:</h3>
+<p>The following are some comments of scientists<sup><a id="h-bf1" href="#h-footnote1">1</a></sup> on the scientific miracles in the Holy Quran. All of these comments have been taken from the videotape entitled <i>This is the Truth</i>. In this videotape, you can see and hear the scientists while they are giving the following comments. (To view the RealPlayer video of a comment, click on the link at the end of that comment. For a copy of this videotape, please visit <a href="https://www.islam-guide.com/truth.htm">this page</a>.)</p>
+<p class="dit"><b>1)</b> Dr. T. V. N. Persaud is Professor of Anatomy, Professor of Pediatrics and Child Health, and Professor of Obstetrics, Gynecology, and Reproductive Sciences at the University of Manitoba, Winnipeg, Manitoba, Canada. There, he was the Chairman of the Department of Anatomy for 16 years. He is well-known in his field. He is the author or editor of 22 textbooks and has published over 181 scientific papers. In 1991, he received the most distinguished award presented in the field of anatomy in Canada, the J.C.B. Grant Award from the Canadian Association of Anatomists. When he was asked about the scientific miracles in the Quran which he has researched, he stated the following:</p>
+<p>“The way it was explained to me is that Muhammad was a very ordinary man. He could not read, didn’t know [how] to write. In fact, he was an illiterate. And we’re talking about twelve [actually about fourteen] hundred years ago. You have someone illiterate making profound pronouncements and statements and that are amazingly accurate about scientific nature. And I personally can’t see how this could be a mere chance. There are too many accuracies and, like Dr. Moore, I have no difficulty in my mind that this is a divine inspiration or revelation which led him to these statements.” (<a href="https://www.islam-guide.com/video/persaud-1.ram">View the RealPlayer video of this comment </a>)</p>
+<p>Professor Persaud has included some Quranic verses and sayings of the Prophet Muhammad ﷺ in some of his books. He has also presented these verses and sayings of the Prophet Muhammad ﷺ at several conferences.</p>
+<p class="dit"><b>2)</b> Dr. Joe Leigh Simpson is the Chairman of the Department of Obstetrics and Gynecology, Professor of Obstetrics and Gynecology, and Professor of Molecular and Human Genetics at the Baylor College of Medicine, Houston, Texas, USA. Formerly, he was Professor of Ob-Gyn and the Chairman of the Department of Ob-Gyn at the University of Tennessee, Memphis, Tennessee, USA. He was also the President of the American Fertility Society. He has received many awards, including the Association of Professors of Obstetrics and Gynecology Public Recognition Award in 1992. Professor Simpson studied the following two sayings of the Prophet Muhammad ﷺ:</p>
+<p>{<b>In every one of you, all components of your creation are collected together in your mother’s womb by forty days...</b>}<sup><a id="h-bf2" href="#h-footnote2">2</a></sup></p>
+<p>{<b>If forty-two nights have passed over the embryo, God sends an angel to it, who shapes it and creates its hearing, vision, skin, flesh, and bones....</b>}<sup><a id="h-bf3" href="#h-footnote3">3</a></sup></p>
+<p>He studied these two sayings of the Prophet Muhammad ﷺ extensively, noting that the first forty days constitute a clearly distinguishable stage of embryo-genesis. He was particularly impressed by the absolute precision and accuracy of those sayings of the Prophet Muhammad ﷺ. Then, during one conference, he gave the following opinion:</p>
+<p>“So that the two <i> hadeeths</i> (the sayings of the Prophet Muhammad ﷺ) that have been noted provide us with a specific time table for the main embryological development before forty days. Again, the point has been made, I think, repeatedly by other speakers this morning: these <i> hadeeths</i> could not have been obtained on the basis of the scientific knowledge that was available [at] the time of their writing . . . . It follows, I think, that not only there is no conflict between genetics and religion but, in fact, religion can guide science by adding revelation to some of the traditional scientific approaches, that there exist statements in the Quran shown centuries later to be valid, which support knowledge in the Quran having been derived from God.” (<a href="https://www.islam-guide.com/video/simpson-1.ram">View the RealPlayer video of this comment </a>)</p>
+<p class="dit"><b>3)</b> Dr. E. Marshall Johnson is Professor Emeritus of Anatomy and Developmental Biology at Thomas Jefferson University, Philadelphia, Pennsylvania, USA. There, for 22 years he was Professor of Anatomy, the Chairman of the Department of Anatomy, and the Director of the Daniel Baugh Institute. He was also the President of the Teratology Society. He has authored more than 200 publications. In 1981, during the Seventh Medical Conference in Dammam, Saudi Arabia, Professor Johnson said in the presentation of his research paper:</p>
+<p>“Summary: The Quran describes not only the development of external form, but emphasizes also the internal stages, the stages inside the embryo, of its creation and development, emphasizing major events recognized by contemporary science.” (<a href="https://www.islam-guide.com/video/johnson-1.ram">View the RealPlayer video of this comment </a>)</p>
+<p>Also he said: “As a scientist, I can only deal with things which I can specifically see. I can understand embryology and developmental biology. I can understand the words that are translated to me from the Quran. As I gave the example before, if I were to transpose myself into that era, knowing what I knew today and describing things, I could not describe the things which were described. I see no evidence for the fact to refute the concept that this individual, Muhammad, had to be developing this information from some place. So I see nothing here in conflict with the concept that divine intervention was involved in what he was able to write.”<sup><a id="h-bf4" href="#h-footnote4">4</a></sup> (<a href="https://www.islam-guide.com/video/johnson-2.ram">View the RealPlayer video of this comment </a>)</p>
+<p class="dit"><b>4)</b> Dr. William W. Hay is a well-known marine scientist. He is Professor of Geological Sciences at the University of Colorado, Boulder, Colorado, USA. He was formerly the Dean of the Rosenstiel School of Marine and Atmospheric Science at the University of Miami, Miami, Florida, USA. After a discussion with Professor Hay about the Quran’s mention of recently discovered facts on seas, he said:</p>
+<p>“I find it very interesting that this sort of information is in the ancient scriptures of the Holy Quran, and I have no way of knowing where they would come from, but I think it is extremely interesting that they are there and that this work is going on to discover it, the meaning of some of the passages.” And when he was asked about the source of the Quran, he replied: “Well, I would think it must be the divine being.” (<a href="https://www.islam-guide.com/video/hay-1.ram">View the RealPlayer video of this comment  </a>)</p>
+<p class="dit"><b>5)</b> Dr. Gerald C. Goeringer is Course Director and Associate Professor of Medical Embryology at the Department of Cell Biology, School of Medicine, Georgetown University, Washington, DC, USA. During the Eighth Saudi Medical Conference in Riyadh, Saudi Arabia, Professor Goeringer stated the following in the presentation of his research paper:</p>
+<p>“In a relatively few <i> aayahs</i> (Quranic verses) is contained a rather comprehensive description of human development from the time of commingling of the gametes through organogenesis. No such distinct and complete record of human development, such as classification, terminology, and description, existed previously. In most, if not all, instances, this description antedates by many centuries the recording of the various stages of human embryonic and fetal development recorded in the traditional scientific literature.” (<a href="https://www.islam-guide.com/video/goeringer-1.ram">View the RealPlayer video of this comment </a>)</p>
+<p class="dit"><b>6)</b> Dr. Yoshihide Kozai is Professor Emeritus at Tokyo University, Hongo, Tokyo, Japan, and was the Director of the National Astronomical Observatory, Mitaka, Tokyo, Japan. He said:</p>
+<p>“I am very much impressed by finding true astronomical facts in [the] Quran, and for us the modern astronomers have been studying very small pieces of the universe. We’ve concentrated our efforts for understanding of [a] very small part. Because by using telescopes, we can see only very few parts [of] the sky without thinking [about the] whole universe. So, by reading [the] Quran and by answering to the questions, I think I can find my future way for investigation of the universe.” (<a href="https://www.islam-guide.com/video/kozai-1.ram">View the RealPlayer video of this comment </a>)</p>
+<p class="dit"><b>7)</b> Professor Tejatat Tejasen is the Chairman of the Department of Anatomy at Chiang Mai University, Chiang Mai, Thailand. Previously, he was the Dean of the Faculty of Medicine at the same university. During the Eighth Saudi Medical Conference in Riyadh, Saudi Arabia, Professor Tejasen stood up and said:</p>
+<p>“During the last three years, I became interested in the Quran . . . . From my study and what I have learned from this conference, I believe that everything that has been recorded in the Quran fourteen hundred years ago must be the truth, that can be proved by the scientific means. Since the Prophet Muhammad could neither read nor write, Muhammad must be a messenger who relayed this truth, which was revealed to him as an enlightenment by the one who is eligible [as the] creator. This creator must be God. Therefore, I think this is the time to say <i> La ilaha illa Allah</i>, there is no god to worship except Allah (God), <i> Muhammadur rasoolu Allah</i>, Muhammad is Messenger (Prophet) of Allah (God). Lastly, I must congratulate for the excellent and highly successful arrangement for this conference . . . . I have gained not only from the scientific point of view and religious point of view but also the great chance of meeting many well-known scientists and making many new friends among the participants. The most precious thing of all that I have gained by coming to this place is <i> La ilaha illa Allah, Muhammadur rasoolu Allah</i>, and to have become a Muslim.” (<a href="https://www.islam-guide.com/video/tejasen-1.ram">View the RealPlayer video of this comment </a>)</p>
+<p>After all these examples we have seen about the scientific miracles in the Holy Quran and all these scientists’ comments on this, let us ask ourselves these questions:</p>
+<p class="puces"><span class="puce">■</span> Could it be a coincidence that all this recently discovered scientific information from different fields was mentioned in the Quran, which was revealed fourteen centuries ago?</p>
+<p class="puces"><span class="puce">■</span> Could this Quran have been authored by Muhammad ﷺ or by any other human being?</p>
+<p>The only possible answer is that this Quran must be the literal word of God, revealed by Him.</p>
+<p class="suite"><b><a href="https://www.islam-guide.com/ch1-2.htm">Next: The Great Challenge to Produce One Chapter Like the Chapters of the Holy Quran</a></b></p>
+<p class="pieds"><b>Footnotes:</b></p>
+<p class="pied"><span id="h-footnote1">(1)</span> Note: The occupations of all the scientists mentioned in this web site were last updated in 1997. <a href="#h-bf1">↑</a></p>
+<p class="pied"><span id="h-footnote2">(2)</span> Narrated in <i> Saheeh Muslim</i>, #2643, and <i> Saheeh Al-Bukhari</i>, #3208.  Note: What is between these special brackets {...} in this guide is a translation of what the Prophet Muhammad ﷺ   said. Also note that this symbol # used in the footnotes, indicates the number of the <i> hadeeth</i>. A <i> hadeeth</i> is a reliably transmitted report by the Prophet Muhammad’s ﷺ   companions of what he said, did, or approved of. <a href="#h-bf2">↑</a></p>
+<p class="pied"><span id="h-footnote3">(3)</span> Narrated in <i>Saheeh Muslim</i>, #2645. <a href="#h-bf3">↑</a></p>
+<p class="pied"><span id="h-footnote4">(4)</span> The Prophet Muhammad ﷺ   was illiterate. He could not read nor write, but he dictated the Quran to his Companions and commanded some of them to write it down. <a href="#h-bf4">↑</a></p>
+<p class="origine">The source of this article is <a href="https://www.islam-guide.com">www.islam-guide.com</a></p>
+</template>
+
+<script>
+{
+const $ = s => document.querySelector(s);
+const lire = $('#lire'), lecture = $('#lecture'), grand = $('#grand');
+const CALME = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const borne = x => Math.min(1, Math.max(0, x));
+
+/* ---------- Lecture ---------- */
+const ouvre = id => {
+  lecture.replaceChildren($('#t-' + id).content.cloneNode(true));
+  if (!lire.open) { document.documentElement.style.overflow = 'hidden'; lire.showModal(); }
+  lire.scrollTop = 0;
+};
+$('#preuves').addEventListener('click', e => { const b = e.target.closest('[data-id]'); if (b) ouvre(b.dataset.id); });
+lire.addEventListener('close', () => { document.documentElement.style.overflow = ''; });
+lire.addEventListener('click', e => {
+  if (e.target === lire || e.target.closest('.fermer')) return lire.close();
+  const a = e.target.closest('a'); if (!a) return;
+  const h = a.getAttribute('href');
+  if (a.dataset.suite) { e.preventDefault(); ouvre(a.dataset.suite); }
+  else if (a.classList.contains('zoom')) { e.preventDefault(); const i = grand.firstChild; i.src = h; i.alt = a.firstChild.alt; grand.showModal(); }
+  else if (h.startsWith('#')) { e.preventDefault(); document.getElementById(h.slice(1))?.scrollIntoView({ block: 'center' }); }
+});
+grand.addEventListener('click', () => grand.close());
+
+/* ---------- Fonds : fondu et léger zoom ---------- */
+const parties = [...document.querySelectorAll('section')];
+const couches = [$('#f-voielactee')];
+const plages = [[0, 1]];                       // première et dernière partie de chaque fond
+parties.forEach((s, i) => {
+  const c = $('#f-' + s.dataset.fond);
+  if (couches.at(-1) === c) plages.at(-1)[1] = i + 2; else { couches.push(c); plages.push([i + 1, i + 2]); }
+});
+const mer = $('#f-abysse i');
+let prevu = false;
+const peint = () => {
+  prevu = false;
+  const y = scrollY / parties[0].offsetTop <= 1 ? scrollY / parties[0].offsetTop : 1 + parties.reduce((n, s) => n + borne((scrollY - s.offsetTop) / s.offsetHeight), 0);
+  couches.forEach((c, i) => {
+    const [a, b] = plages[i], avance = borne((y - a + .7) / (b - a + .4));
+    c.style.opacity = i ? borne((y - a + .7) / .5) : 1;
+    if (!CALME && c.id !== 'f-abysse') c.style.transform = `scale(${1 + avance * .09})`;
+    if (c.id === 'f-abysse') mer.style.transform = `translateY(${-(CALME ? .5 : avance) * 34}%)`;
+  });
+};
+const demande = () => { if (!prevu) { prevu = true; requestAnimationFrame(peint); } };
+addEventListener('scroll', demande, { passive: true });
+addEventListener('resize', demande);
+document.querySelectorAll('#fond [data-src]').forEach(i => { i.src = i.dataset.src; });
+$('.voir').addEventListener('click', e => { e.preventDefault(); $('#preuves').scrollIntoView({ behavior: CALME ? 'auto' : 'smooth' }); });
+peint();
+}
+</script>
+</body>
+</html>
