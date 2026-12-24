@@ -57,11 +57,11 @@ h1{font-size:min(7.4vw,17vh,132px);line-height:.92;max-width:12em}
 [data-fond="brume"] .card,[data-fond="aube"] .card{border-color:rgba(16,23,42,.12);box-shadow:0 34px 60px -34px rgba(16,23,42,.55)}
 /* grain très fin : évite les bandes visibles dans les dégradés */
 .choix::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.05;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
-.hero{position:relative;text-align:center;margin:0 auto clamp(18px,3.4vh,38px);max-width:900px}
-.hero h2{font-size:clamp(32px,min(4.2vw,7.4vh),60px);line-height:1.05;letter-spacing:-.01em;text-wrap:balance;color:var(--t1)}
-#verse{margin:clamp(14px,2.4vh,26px) auto 0}
-#verse .ar{font-family:'Amiri',serif;direction:rtl;font-size:clamp(21px,2.1vw,30px);line-height:1.8;color:var(--ar)}
-#verse .fr{margin:4px auto 6px;max-width:740px;text-wrap:balance;font-family:'Cormorant Garamond',serif;font-style:italic;font-size:clamp(18px,1.6vw,22px);line-height:1.35;color:var(--t2)}
+.hero{position:relative;text-align:center;margin:0 auto clamp(12px,2.2vh,24px);max-width:1080px}
+.hero h2{margin-top:clamp(18px,3.6vh,40px);font:500 16px/1.4 Inter,system-ui,sans-serif;color:var(--t2)}
+#verse{margin:0 auto}
+#verse .ar{font-family:'Amiri',serif;direction:rtl;font-size:clamp(27px,min(3.3vw,6vh),50px);line-height:1.75;text-wrap:balance;color:var(--ar)}
+#verse .fr{margin:6px auto 8px;max-width:820px;text-wrap:balance;font-family:'Cormorant Garamond',serif;font-style:italic;font-size:clamp(19px,min(1.9vw,3.5vh),27px);line-height:1.35;color:var(--t2)}
 #verse .ref{font-size:13px;color:var(--t3)}
 .duo{position:relative;flex:1;min-height:0;display:grid;grid-template-columns:repeat(2,minmax(0,640px));justify-content:center;gap:clamp(18px,2.4vw,36px)}
 .card{position:relative;color:#F4F1EA;isolation:isolate;display:flex;flex-direction:column;justify-content:flex-end;min-height:300px;border-radius:32px;overflow:hidden;border:1px solid rgba(255,255,255,.16);box-shadow:0 40px 80px -30px rgba(0,0,0,.9);transition:transform .6s var(--ease),border-color .4s,box-shadow .6s,filter .45s}
@@ -72,13 +72,10 @@ h1{font-size:min(7.4vw,17vh,132px);line-height:.92;max-width:12em}
 .card.active .img{transform:scale(1.05)}
 .duo:has(.active) .card:not(.active){filter:brightness(.45)}
 .meta{padding:0 clamp(24px,3vw,38px) clamp(22px,2.8vw,34px)}
-.tag{display:block;font-size:11px;letter-spacing:.32em;text-transform:uppercase;color:#E2C88F;margin-bottom:10px}
 .title{display:flex;justify-content:space-between;align-items:center;gap:14px;font-family:'Cormorant Garamond',serif;font-size:clamp(38px,3.6vw,54px);font-weight:500;line-height:1;color:var(--ivoire)}
 .arrow{flex:0 0 48px;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;border:1px solid rgba(255,255,255,.35);transition:background .4s,transform .4s,color .4s,border-color .4s}
 .card:hover .arrow,.card:focus-visible .arrow,.card.active .arrow{background:var(--or);border-color:var(--or);color:#0b0f1d;transform:rotate(-45deg)}
 .hook{margin:12px 0 0;font-size:16px;line-height:1.5;color:rgba(250,246,238,.92);max-width:420px;text-wrap:balance}
-.info{display:flex;flex-wrap:wrap;gap:6px 18px;margin:14px 0 0;padding-top:13px;border-top:1px solid rgba(255,255,255,.16);font-size:13px;color:rgba(250,246,238,.78)}
-.info span{display:inline-flex;align-items:center;gap:7px}
 
 /* ================= Chargement ================= */
 #loader{position:fixed;inset:0;z-index:50;display:grid;place-items:center;background:var(--nuit);transition:opacity .9s ease,visibility .9s}
@@ -92,10 +89,11 @@ body:not(.ready) .titre{opacity:0;transform:translateX(-48px)}
 .maq{position:fixed;z-index:40;right:16px;top:14px;display:flex;align-items:center;gap:2px;padding:4px 6px 4px 14px;border-radius:999px;background:rgba(9,12,22,.9);color:#fff;font-size:13px;opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s}
 .deux .maq{opacity:1;visibility:visible}
 .maq output{min-width:76px}
+@media (min-width:1241px){.maq{padding:2px 5px}.maq output{display:none}.maq button{width:28px;height:32px}.maq i{width:18px;height:18px}}
 .maq button{width:32px;height:36px;padding:0;border:0;background:none;display:grid;place-items:center}
 .maq i{width:22px;height:22px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(255,255,255,.35)}
 .maq button[aria-pressed="true"] i{box-shadow:0 0 0 2px #090c16,0 0 0 4px var(--or)}
-@media (max-width:1180px){.maq{top:auto;bottom:12px;right:auto;left:50%;transform:translateX(-50%)}}
+@media (max-width:1240px){.maq{top:auto;bottom:12px;right:auto;left:50%;transform:translateX(-50%)}}
 
 @media (min-width:761px){.choix{height:100vh;height:100svh;min-height:580px}.card{min-height:0}}
 @media (max-width:760px){
@@ -129,30 +127,26 @@ body:not(.ready) .titre{opacity:0;transform:translateX(-48px)}
 
 <section class="choix" id="choix" data-fond="nuit">
   <header class="hero">
-    <h2>Choisis ce que tu veux découvrir</h2>
     <div id="verse">
       <div class="ar" lang="ar">سَنُرِيهِمْ ءَايَٰتِنَا فِى ٱلْءَافَاقِ وَفِىٓ أَنفُسِهِمْ حَتَّىٰ يَتَبَيَّنَ لَهُمْ أَنَّهُ ٱلْحَقُّ</div>
       <div class="fr">«&nbsp;Nous leur montrerons Nos signes dans l'univers et en <span style="white-space:nowrap">eux-mêmes</span>, jusqu'à ce qu'il leur devienne évident que c'est cela (le Coran), la vérité.&nbsp;»</div>
       <div class="ref">Coran, Fussilat 41:53 · traduction Hamidullah</div>
     </div>
+    <h2>Choisis ce que tu veux découvrir</h2>
   </header>
   <nav class="duo" aria-label="Catégories">
     <a href="#sci" class="card" data-cat="sci">
       <div class="img on"></div><div class="img"></div>
       <div class="meta">
-        <span class="tag">Science</span>
         <span class="title">Scientifique<span class="arrow" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span>
-        <p class="hook">L'univers, l'embryon, les montagnes&nbsp;: décrits il y a quatorze siècles.</p>
-        <p class="info"><span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 7h14M5 12h14M5 17h10"/></svg>7 découvertes</span><span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>12 min de lecture</span></p>
+        <p class="hook">L'univers, l'embryon, les montagnes.</p>
       </div>
     </a>
     <a href="prophetique.html" class="card" data-cat="proph">
       <div class="img on"></div><div class="img"></div>
       <div class="meta">
-        <span class="tag">Annonces</span>
         <span class="title">Prophétique<span class="arrow" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span>
-        <p class="hook">Des événements annoncés bien avant qu'ils n'arrivent.</p>
-        <p class="info"><span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 7h14M5 12h14M5 17h10"/></svg>2 axes&nbsp;: la Bible et le Coran</span><span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>8 min de lecture</span></p>
+        <p class="hook">Annoncé avant d'arriver.</p>
       </div>
     </a>
   </nav>
